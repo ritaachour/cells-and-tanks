@@ -1,22 +1,14 @@
-# Public microbial data we've collected
+# Public datasets that pair microbial cell measurements with tank data
 
-Public datasets where cells were measured next to what the tank was doing: what each is, what it's good for and what's missing.
+We've been collecting public datasets where researchers measured cells and logged what the tank was doing in the same experiment. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
 
-73 datasets. 14 have single-cell data. 15 come from pilot or plant scale. The data stays where its authors published it. This page only links to it.
+We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :)
 
-The same list is in [`datasets.csv`](datasets.csv), one row per set. Know a set we missed? See [Add yours](#add-yours).
+Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection ([Nature Methods, 2024](https://www.nature.com/articles/s41592-024-02201-0)). There's no equivalent shared home for data on microbes in tanks yet.
 
-## Why we're sharing this
+For each dataset, we describe what it contains, what it's good for, and one way to use it. We note what changed in the experiment, what was measured, whether the cell and tank data share a timeline, and whether the study included a control. We checked the data records and most of the papers, but only downloaded some of the files. Check the files before building on a dataset. We've flagged the records that didn't load.
 
-We've been collecting public datasets where someone measured cells and also logged what the tank was doing. We need them to build a model of how microbes behave in real production tanks, and they're hard to find. The cell data is in one repository, the tank readings are a figure in the paper, and the result is in a PDF.
-
-We're sharing the list because more people are building virtual cells (computer models that predict how a cell behaves) and trying to reproduce each other's models. We think they'd be most useful in real tanks, where someone is trying to make a product.
-
-Human and mouse cell data went this way first. Labs put their single-cell data into shared places like CZ CELLxGENE, and the scGPT model was trained on more than 33 million cells from it (https://www.nature.com/articles/s41592-024-02201-0). Microbes in tanks don't have a shared place yet.
-
-For each set below we wrote what it is, what it's good for and an idea for it. We also noted what was changed in the experiment, what was measured, whether the cell and tank data share a timeline, and whether there's a control. We opened every data record and most of the papers to check these notes, but we've only downloaded some of the files, so check a set before you build on it. A few records didn't load when we checked, and we've said so where that happened.
-
-If you have a dataset like this, or you know one we missed, we'd like to add it. The gaps are in the table below. Send it here: [Add yours](#add-yours).
+If you have a dataset like this or know of one we missed, we'd like to add it. The gaps are listed below, and you can [submit a link through the dataset form](#add-yours). The same list is in [`datasets.csv`](datasets.csv).
 
 ## What the list covers
 
