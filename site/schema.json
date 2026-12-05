@@ -45,7 +45,7 @@
         "paper": "Sehrt et al. 2026 (ULiège / Delvigne lab)",
         "where_outcome_lives": "Deposit table and raw archives",
         "licence": "CC BY 4.0",
-        "disclosure_or_restrictions": "Large download (16.9 GB) with compressed cytometry archives."
+        "disclosure_or_restrictions": "Large download with compressed cytometry archives."
       }
     }
   },
@@ -483,7 +483,7 @@
         "replicates_per_condition": "Parallel reactors"
       },
       "readouts": {
-        "cell_state_modality": "Automated online flow cytometry every 2 hours (raw data 496.6 MB)",
+        "cell_state_modality": "Automated online flow cytometry every 2 hours",
         "tank_signals": "Optical density and control inputs only (no pH, DO or off-gas logs)",
         "outcome_variables": "Expression stability (mNeonGreen drop after ~2 days) and species mix",
         "pairing_and_clock": "Shared automated timestamp clock across 8 parallel cultures"
@@ -894,7 +894,7 @@
         "normalization_state": "Normalised microarray expression in Additional File 6 and GEO"
       },
       "access": {
-        "accession_or_url": "GEO GSE11452; BMC Genomics Additional File 6 (15 MB)",
+        "accession_or_url": "GEO GSE11452; BMC Genomics Additional File 6",
         "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE11452",
         "paper": "Knijnenburg et al. 2009, BMC Genomics 10:53, DOI 10.1186/1471-2164-10-53",
         "where_outcome_lives": "SI table (cultivation parameters only; no product outcome)",
@@ -1099,7 +1099,7 @@
         "accession_or_url": "Zenodo 10148579; ENA PRJNA1013119; GitHub bcoltman/Kphaffii_NearZero",
         "primary_url": "https://doi.org/10.5281/zenodo.10148579",
         "paper": "Rebnegger et al. 2024, Microbial Cell Factories 23:43",
-        "where_outcome_lives": "Deposit table (Zenodo 1.8 GB) and paper Figure 2",
+        "where_outcome_lives": "Deposit table (Zenodo) and paper Figure 2",
         "licence": "CC BY 4.0 (Zenodo/article); MIT (GitHub code)",
         "disclosure_or_restrictions": "Six runs of a single strain and single product."
       }
@@ -2400,7 +2400,7 @@
         "normalization_state": "Raw reads on ENA; pre-averaged and CDW-normalised cultivation tables in xlsx"
       },
       "access": {
-        "accession_or_url": "ENA PRJNA293671; Additional file 2 xlsx (9.4 MB)",
+        "accession_or_url": "ENA PRJNA293671; Additional file 2 xlsx",
         "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA293671",
         "paper": "Pakula et al. 2016, Biotechnology for Biofuels 9, DOI 10.1186/s13068-016-0547-5",
         "where_outcome_lives": "SI table (Additional file 2, sheets T1 and T2)",
@@ -3548,14 +3548,14 @@
       },
       "readouts": {
         "cell_state_modality": "Metagenomes, metatranscriptomes (189 SRA runs) and metaproteomes (PRIDE PXD013655)",
-        "tank_signals": "Plant sensor data in Zenodo starting data zip (1.7 GB) and paper Source Data",
+        "tank_signals": "Plant sensor data in Zenodo starting data zip and paper Source Data",
         "outcome_variables": "Community composition dynamics (no labelled process failure)",
         "pairing_and_clock": "Weekly shared timeline across 3 omics layers and plant sensors"
       },
       "controls": {
         "within_study_control": "Multi-year seasonal reference samples",
         "cross_study_anchor": "None across labs",
-        "normalization_state": "Raw SRA/PRIDE plus processed 1.7 GB forecasting bundle on Zenodo 7225349"
+        "normalization_state": "Raw SRA/PRIDE plus processed forecasting bundle on Zenodo 7225349"
       },
       "access": {
         "accession_or_url": "NCBI PRJNA230567; PRIDE PXD013655; Zenodo 7225349",
