@@ -1,0 +1,3684 @@
+{
+  "https://zenodo.org/records/24502745": {
+    "slug": "sehrt-2026-p-putida-continuous",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Pseudomonas putida",
+        "strain_id": "KT2440 PbenA-sfgfp reporter",
+        "medium_composition": "Defined mineral medium with benzoate or ethylene glycol pulses",
+        "scale_and_vessel": "Lab-scale continuous bioreactor (bench)",
+        "operating_mode": "Continuous (chemostat)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Repeated stressor pulses (benzoate vs ethylene glycol control pulses)",
+        "n_runs": "Multiple continuous runs (pulse and control)",
+        "n_conditions": "Stressor pulse vs non-collapse control",
+        "replicates_per_condition": "Duplicate runs per arm"
+      },
+      "readouts": {
+        "cell_state_modality": "Raw online flow cytometry (FCS archives, every 10 to 15 min)",
+        "tank_signals": "Online bioreactor readings paired on shared clock",
+        "outcome_variables": "Population shift and population collapse",
+        "pairing_and_clock": "Shared run ID and timeline; cytometry every 10 to 15 min alongside reactor logs"
+      },
+      "controls": {
+        "within_study_control": "Ethylene glycol pulse runs as non-collapse controls",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw FCS files and reactor tables"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 24502745",
+        "primary_url": "https://zenodo.org/records/24502745",
+        "paper": "Sehrt et al. 2026 (ULiège / Delvigne lab)",
+        "where_outcome_lives": "Deposit table and raw archives",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Large download (16.9 GB) with compressed cytometry archives."
+      }
+    }
+  },
+  "https://zenodo.org/records/19690248": {
+    "slug": "brewing-yeast-inline-offline",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Pilot (10 to 100 L)",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae; Saccharomyces pastorianus",
+        "strain_id": "Brewing strains W-68 and W-34/70",
+        "medium_composition": "Complex wort media (e.g. 12 deg P wort)",
+        "scale_and_vessel": "48 runs at 0.7 L (4 parallel reactors) and 4 runs at 10 L pilot",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Pre-culture age, aeration, temperature, wort gravity and scale (0.7 L vs 10 L)",
+        "n_runs": "52 (48 at 0.7 L, 4 at 10 L)",
+        "n_conditions": "12 parallel experiments plus pilot runs",
+        "replicates_per_condition": "Up to 4 parallel reactors per experiment"
+      },
+      "readouts": {
+        "cell_state_modality": "Inline dielectric spectroscopy (live-cell electrical signal) and offline viability",
+        "tank_signals": "30 inline variables every 30 seconds; 13 offline variables up to 3x/day",
+        "outcome_variables": "End-of-run biomass, ethanol, extract consumption and viability",
+        "pairing_and_clock": "Shared run ID and aligned 30 s timeline; early-window forecast possible"
+      },
+      "controls": {
+        "within_study_control": "Repeated baseline condition across 16 runs at 0.7 L (not repeated at 10 L)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw physical units"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 19690248",
+        "primary_url": "https://zenodo.org/records/19690248",
+        "paper": "Uhlendorff et al. 2026",
+        "where_outcome_lives": "Deposit table",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "No single-cell data; complex wort medium only."
+      }
+    }
+  },
+  "https://github.com/jonruh/Effects-of-glucose-oscillations-on-E.-coli": {
+    "slug": "bafna-ruhrer-2024-glucose-oscillations",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "K-12 BW25113 (dfhuA) wild type and 5 transcription-factor knockouts",
+        "medium_composition": "Defined mineral glucose medium",
+        "scale_and_vessel": "0.25 L Ambr 250 mini-bioreactors",
+        "operating_mode": "Fed-batch and scale-down (oscillating feed)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Repeated glucose feast-and-famine feed oscillations vs constant C-limited feed across 6 genotypes",
+        "n_runs": "36+ runs across campaigns (44 RNA-seq runs)",
+        "n_conditions": "12 (6 strains x 2 feed regimes)",
+        "replicates_per_condition": "3 biological replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (44 runs in SRA; roughly 1 snapshot per run)",
+        "tank_signals": "Full Ambr 250 online logs (DO, pH, stirrer, feed, OTR/CTR) on GitHub",
+        "outcome_variables": "Biomass, growth rate, acetate and respiration",
+        "pairing_and_clock": "Shared run ID linking each transcriptome snapshot to full reactor log"
+      },
+      "controls": {
+        "within_study_control": "Normal constant C-limited feed runs for every strain in the same Ambr 250 setup",
+        "cross_study_anchor": "Shares lab setup and chassis with Bafna-Rührer 2024 second study; none cross-lab",
+        "normalization_state": "Raw reads in SRA; raw process logs on GitHub"
+      },
+      "access": {
+        "accession_or_url": "GitHub jonruh/Effects-of-glucose-oscillations-on-E.-coli; SRA",
+        "primary_url": "https://github.com/jonruh/Effects-of-glucose-oscillations-on-E.-coli",
+        "paper": "Bafna-Rührer et al. 2024, PNAS Nexus",
+        "where_outcome_lives": "Deposit table (GitHub)",
+        "licence": "MIT (GitHub data/code); CC BY-NC-ND (paper)",
+        "disclosure_or_restrictions": "Zenodo copy is restricted; use GitHub repo for fermentation logs."
+      }
+    }
+  },
+  "https://doi.org/10.5281/zenodo.10642598": {
+    "slug": "bafna-ruhrer-2024-glucose-oxygen",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "K-12 BW25113 wild type",
+        "medium_composition": "Defined mineral glucose medium",
+        "scale_and_vessel": "0.25 L Ambr 250 mini-bioreactors",
+        "operating_mode": "Fed-batch scale-down"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "10-minute cycles of glucose oscillation, oxygen oscillation, both or control",
+        "n_runs": "12",
+        "n_conditions": "4 arms",
+        "replicates_per_condition": "3 reactors per arm"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (18 samples across feast and famine phases)",
+        "tank_signals": "Online Ambr 250 readings on Zenodo",
+        "outcome_variables": "Biomass, growth, byproducts and off-gas rates",
+        "pairing_and_clock": "Shared run ID and oscillation phase clock (feast vs famine)"
+      },
+      "controls": {
+        "within_study_control": "3 non-oscillating WT control reactors in the same setup",
+        "cross_study_anchor": "Same DTU Ambr 250 setup as Bafna-Rührer 2024 first study; none cross-lab",
+        "normalization_state": "Raw reads and online logs"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 10642598",
+        "primary_url": "https://doi.org/10.5281/zenodo.10642598",
+        "paper": "Bafna-Rührer et al. 2024, Microbial Biotechnology",
+        "where_outcome_lives": "Deposit table (Zenodo)",
+        "licence": "CC BY 4.0 (Zenodo data); CC BY-NC-ND (paper)",
+        "disclosure_or_restrictions": "Small replicate count (3 reactors per arm)."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90743": {
+    "slug": "takors-str-pfr-ecoli",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "K-12 W3110",
+        "medium_composition": "Defined mineral medium (glucose-limited or ammonia-limited)",
+        "scale_and_vessel": "Bench-scale stirred tank connected to a plug-flow reactor loop (STR-PFR)",
+        "operating_mode": "Scale-down chemostat"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Zone cycling through PFR starvation loop over 28 h (glucose vs ammonia limitation)",
+        "n_runs": "Multiple STR-PFR runs across two studies (98 + 59 RNA-seq samples)",
+        "n_conditions": "2 limitation regimes across time points and loop positions",
+        "replicates_per_condition": "Time-series sampling across replicate runs"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq time courses (157 samples across both studies)",
+        "tank_signals": "Not deposited (reactor logs never released)",
+        "outcome_variables": "Transcriptional maintenance cost and physiological states in paper",
+        "pairing_and_clock": "Cell-state time course over 28 h; unpaired with raw online tank logs"
+      },
+      "controls": {
+        "within_study_control": "STR 0 min steady-state reference before connecting the PFR loop",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Read counts in GEO and paper supplements"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE90743",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90743",
+        "paper": "Löffler et al. 2016; Simen et al. 2017 (Takors lab)",
+        "where_outcome_lives": "SI table and paper text (reactor logs missing)",
+        "licence": "GEO public (check article licences)",
+        "disclosure_or_restrictions": "Online reactor logs were never deposited."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJEB27800": {
+    "slug": "gunther-2018-biogas-glycolate-526d",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Single cell",
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed anaerobic community (Methanobacterium, Syntrophobotulus, Aminobacterium, Petrimonas, Clostridia)",
+        "strain_id": "Mixed community",
+        "medium_composition": "Glycolate-fed anaerobic medium (loading 1.81 to 3.61 g/L/day)",
+        "scale_and_vessel": "3.5 L continuous stirred-tank biogas reactor",
+        "operating_mode": "Continuous (526 days)"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "6 operating phases including glycolate loading step and feed pH shift (pH 3 to 7)",
+        "n_runs": "1",
+        "n_conditions": "6 phases",
+        "replicates_per_condition": "Single reactor (no replicate unit)"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry (178 DAPI-stained gate fingerprints) plus 16 16S/mcrA amplicon runs",
+        "tank_signals": "Biogas productivity, pH, VOA/TIC and process products (same 178-day supplement key; biogas also logged daily)",
+        "outcome_variables": "Biogas yield and two acidification breakdowns (pH 3.3, biogas cessation)",
+        "pairing_and_clock": "Shared Day key across Table S3a (process) and Table S3b (cytometry)"
+      },
+      "controls": {
+        "within_study_control": "Stable baseline phases prior to loading and pH shifts",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Gated sub-community abundances in Table S3; raw FCS on FlowRepository"
+      },
+      "access": {
+        "accession_or_url": "ENA PRJEB27800; FlowRepository RvFrPg2aOOvne2qTF5ksrMT6IwQciR66Iel7bsddUqIH05JyhsWnGUPSsOzondKk",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJEB27800",
+        "paper": "Günther S. et al. 2018, Microorganisms 6(4):103, DOI 10.3390/microorganisms6040103",
+        "where_outcome_lives": "SI table (Table S3a/S3b)",
+        "licence": "CC BY 4.0 (article); FlowRepository licence not stated",
+        "disclosure_or_restrictions": "FlowRepository record link had TLS certificate errors when checked."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJNA504543": {
+    "slug": "lambrecht-2019-chain-elongation-241d",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Single cell",
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed acidogenic and chain-elongating community",
+        "strain_id": "Maize silage inoculum (acidogenic percolate plus methanogenic digestate)",
+        "medium_composition": "Complex maize silage feedstock",
+        "scale_and_vessel": "Lab-scale continuous stirred-tank reactor (CSTR)",
+        "operating_mode": "Continuous (241 days)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Eight stepped pH stages (stage 8 at pH 7.0 stopped after rising methanogenesis)",
+        "n_runs": "1",
+        "n_conditions": "8 pH stages",
+        "replicates_per_condition": "Single reactor"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry (89 time points) plus 27 16S amplicon runs",
+        "tank_signals": "pH, gas production and composition, substrate degradation",
+        "outcome_variables": "Caproate and caprylate production; loss of selectivity at pH 7.0",
+        "pairing_and_clock": "Shared reactor day timeline; process values require extraction from PDF supplement"
+      },
+      "controls": {
+        "within_study_control": "Baseline pH stage before shifts",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw FCS on FlowRepository; summary tables in PDF"
+      },
+      "access": {
+        "accession_or_url": "ENA/NCBI PRJNA504543; FlowRepository FR-FCM-ZYL3",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA504543",
+        "paper": "Lambrecht J. et al. 2019, Microbial Cell Factories 18:92, DOI 10.1186/s12934-019-1143-8",
+        "where_outcome_lives": "SI PDF (Additional file 1 sections S3 to S5)",
+        "licence": "CC BY 4.0 (article); FlowRepository licence not seen",
+        "disclosure_or_restrictions": "FlowRepository record returned an error when checked; process tables are in PDF."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJNA745084": {
+    "slug": "li-2022-wastewater-fosfomycin-672h",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Single cell",
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Wastewater microbial community plus Pseudomonas putida invader",
+        "strain_id": "Wastewater community; P. putida KT2440 gfp",
+        "medium_composition": "Synthetic wastewater medium",
+        "scale_and_vessel": "1 L continuous bioreactor",
+        "operating_mode": "Continuous (672 h)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Fosfomycin step increases (10 mg/L at 337 h, 268 mg/L at 432 h) and P. putida bio-augmentation pulses",
+        "n_runs": "1",
+        "n_conditions": "7 deliberate disturbance events",
+        "replicates_per_condition": "Single reactor"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry (28 samples) and 6 16S amplicon runs",
+        "tank_signals": "Online pH, temperature, stirring, aeration; offline OD, cell number, COD, fosfomycin",
+        "outcome_variables": "COD removal and community stability",
+        "pairing_and_clock": "Shared 672 h clock; 28 cytometry samples (coarse)"
+      },
+      "controls": {
+        "within_study_control": "Pre-antibiotic baseline (0 to 337 h)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw FCS on FlowRepository; process traces plotted"
+      },
+      "access": {
+        "accession_or_url": "ENA/NCBI PRJNA745084; FlowRepository FR-FCM-Z46E",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA745084",
+        "paper": "Li S. et al. 2022, Frontiers in Microbiology 12:737831, DOI 10.3389/fmicb.2021.737831",
+        "where_outcome_lives": "Figure only (tables unconfirmed)",
+        "licence": "CC BY 4.0 (article); FlowRepository licence not seen",
+        "disclosure_or_restrictions": "Process series plotted in main figures; table deposit unconfirmed."
+      }
+    }
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5770544": {
+    "slug": "liu-2018-mock-wastewater-pulses-435h",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Single cell",
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Artificial mock community followed by wastewater treatment plant community",
+        "strain_id": "Low-complexity mock community; WWTP community added at 216 h",
+        "medium_composition": "Continuous synthetic medium (details in article)",
+        "scale_and_vessel": "Lab-scale continuous reactor",
+        "operating_mode": "Continuous (435 h)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Five pH and temperature disturbance pulses (2 to 11 h each) plus invader addition at 216 h",
+        "n_runs": "1",
+        "n_conditions": "2 community phases x 5 pulses",
+        "replicates_per_condition": "Single reactor"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry (34 gates) plus 35 16S runs of sorted gates",
+        "tank_signals": "Cell number, dilution rate, aeration rate, temperature and pH",
+        "outcome_variables": "Community stability metrics (no product outcome)",
+        "pairing_and_clock": "Shared 435 h timeline; exact sampling interval not stated in checked sections"
+      },
+      "controls": {
+        "within_study_control": "Unperturbed intervals between pulses",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw FCS on FlowRepository; stability computed via authors' R scripts"
+      },
+      "access": {
+        "accession_or_url": "PMC5770544; FlowRepository FR-FCM-ZZTV; PRJNA407269",
+        "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5770544",
+        "paper": "Liu Z. et al. 2018, mSphere 3(1):e00564-17, DOI 10.1128/mSphere.00564-17",
+        "where_outcome_lives": "Figure only (stability metrics in R script)",
+        "licence": "CC BY 4.0 (article); FlowRepository licence not seen",
+        "disclosure_or_restrictions": "No product titre; process variables plotted in figures."
+      }
+    }
+  },
+  "https://zenodo.org/records/4776009": {
+    "slug": "reacsight-bertaux-2022",
+    "organism_group": "More than one",
+    "organism_tags": [
+      "More than one",
+      "Yeasts",
+      "E. coli"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae; Escherichia coli",
+        "strain_id": "S. cerevisiae BY4741 derivatives; E. coli clinical isolate NILS18",
+        "medium_composition": "Defined synthetic media (details in ReacSight paper)",
+        "scale_and_vessel": "8 parallel small continuous mini-reactors (ReacSight platform)",
+        "operating_mode": "Continuous (automated feedback control)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Automated optogenetic / induction control and co-culture regulation",
+        "n_runs": "8 parallel reactors per campaign",
+        "n_conditions": "Multiple closed-loop control trajectories",
+        "replicates_per_condition": "Parallel reactors"
+      },
+      "readouts": {
+        "cell_state_modality": "Automated online flow cytometry every 2 hours (raw data 496.6 MB)",
+        "tank_signals": "Optical density and control inputs only (no pH, DO or off-gas logs)",
+        "outcome_variables": "Expression stability (mNeonGreen drop after ~2 days) and species mix",
+        "pairing_and_clock": "Shared automated timestamp clock across 8 parallel cultures"
+      },
+      "controls": {
+        "within_study_control": "Uncontrolled / reference reactors within the 8-reactor array",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw FCS and reactor logs in Zenodo zip"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 4776009",
+        "primary_url": "https://zenodo.org/records/4776009",
+        "paper": "Bertaux F. et al. 2022, Nature Communications 13:3363, DOI 10.1038/s41467-022-31033-9",
+        "where_outcome_lives": "Deposit table (Zenodo raw-data.zip) and paper Source Data",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "No pH, oxygen or off-gas logs; synthetic-biology expression outcomes rather than product titre."
+      }
+    }
+  },
+  "https://www.nature.com/articles/s41467-023-41917-z": {
+    "slug": "henrion-2023-segregostats",
+    "organism_group": "More than one",
+    "organism_tags": [
+      "More than one",
+      "E. coli",
+      "Yeasts",
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli; Saccharomyces cerevisiae; Bacillus subtilis",
+        "strain_id": "E. coli W3110 & BL21(DE3) pET28:GFP; S. cerevisiae CEN.PK 113-7D Pglc3::eGFP; B. subtilis 168 PspoIIE::GFPmut2",
+        "medium_composition": "Defined mineral media per organism",
+        "scale_and_vessel": "1 L stirred-tank chemostats and Segregostats",
+        "operating_mode": "Chemostat and feedback-pulsed Segregostat"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Constant chemostat dilution vs Segregostat pulsing triggered by GFP fluorescence threshold",
+        "n_runs": "8",
+        "n_conditions": "4 reporter systems x 2 operating modes",
+        "replicates_per_condition": "1 run per mode/reporter"
+      },
+      "readouts": {
+        "cell_state_modality": "Online flow cytometry every 12 minutes (processed entropy, cell flux and subpopulation traces)",
+        "tank_signals": "Dilution rates and pulse triggers (no DO, pH or off-gas logs deposited)",
+        "outcome_variables": "Washout of burdened / sporulating subpopulations",
+        "pairing_and_clock": "Shared 12 min timeline in Source Data"
+      },
+      "controls": {
+        "within_study_control": "Constant chemostat run paired with Segregostat run for each reporter",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Processed source data only (raw FCS not deposited)"
+      },
+      "access": {
+        "accession_or_url": "Nature Communications Source Data (DOI 10.1038/s41467-023-41917-z)",
+        "primary_url": "https://www.nature.com/articles/s41467-023-41917-z",
+        "paper": "Henrion L. et al. 2023, Nature Communications 14:6128",
+        "where_outcome_lives": "SI table (Source Data file and Table S2)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Only processed source data is public; raw FCS files not deposited."
+      }
+    }
+  },
+  "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2019.00187/full": {
+    "slug": "heins-2019-ecoli-yeast-glucose-pulses",
+    "organism_group": "More than one",
+    "organism_tags": [
+      "More than one",
+      "E. coli",
+      "Yeasts"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae; Escherichia coli",
+        "strain_id": "S. cerevisiae FE440 (RPL22a::GFP); E. coli MG1655 pGS20PfisGFPAAV",
+        "medium_composition": "Defined glucose-limited mineral media",
+        "scale_and_vessel": "Bench-scale chemostat bioreactors",
+        "operating_mode": "Chemostat with pulse perturbation"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Glucose pulses (1 g/L yeast, 0.45 g/L E. coli) onto steady state across dilution rates",
+        "n_runs": "15",
+        "n_conditions": "Multiple dilution rates across 2 species",
+        "replicates_per_condition": "Condition-level paired summaries"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry distribution summaries (mean, spread, subpopulations)",
+        "tank_signals": "Dissolved oxygen, off-gas, pH and HPLC metabolites",
+        "outcome_variables": "Overflow metabolism and population heterogeneity dynamics",
+        "pairing_and_clock": "Paired by run condition and post-pulse time points in supplement"
+      },
+      "controls": {
+        "within_study_control": "Pre-pulse steady-state chemostat baseline",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Processed summary statistics in supplement (raw FCS on request only)"
+      },
+      "access": {
+        "accession_or_url": "Frontiers Bioeng Biotechnol 7:187 (Figshare Data Sheet 1)",
+        "primary_url": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2019.00187/full",
+        "paper": "Heins A.-L. et al. 2019, Frontiers in Bioengineering and Biotechnology 7:187",
+        "where_outcome_lives": "SI table (Data Sheet 1 docx) and figures",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Raw FCS files are not deposited (available only on request)."
+      }
+    }
+  },
+  "https://zenodo.org/records/7418639": {
+    "slug": "sosa-carrillo-2023-yeast-secretion",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae",
+        "strain_id": "BY4741 derivatives expressing EL222, 6 secreted proteins (mNeonGreen, XylC, Xyl2, hPON1, scFv, amylase) plus HAC1 knockouts",
+        "medium_composition": "Defined synthetic yeast medium",
+        "scale_and_vessel": "20 mL parallel turbidostats (8 reactors)",
+        "operating_mode": "Turbidostat (optogenetic control)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Light-controlled induction profiles across 6 secreted proteins and HAC1 knockouts",
+        "n_runs": "24+",
+        "n_conditions": "6 secreted proteins x multiple induction levels",
+        "replicates_per_condition": "Replicate turbidostat runs"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry every 45 min (UPR stress reporter + product); companion proteome PXD041650",
+        "tank_signals": "Optical density and light-induction schedule",
+        "outcome_variables": "End-of-run secreted protein (relative bead signal), growth rate, secretion overload",
+        "pairing_and_clock": "Shared run ID; 45 min cytometry time course paired with end-of-run secretion"
+      },
+      "controls": {
+        "within_study_control": "Uninduced and non-secreting reference runs within the 8-turbidostat setup",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw bead-assay and cytometry in Zenodo zip; relative secretion units"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 7418639; PRIDE PXD041650",
+        "primary_url": "https://zenodo.org/records/7418639",
+        "paper": "Sosa-Carrillo et al. 2023, Nature Communications, DOI 10.1038/s41467-023-38807-9",
+        "where_outcome_lives": "Deposit table (Zenodo) and paper Source Data",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Micro scale (20 mL) and relative bead fluorescence rather than g/L titre."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJEB33675": {
+    "slug": "lino-2024-brazilian-ethanol-plants",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts",
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae (industrial bioethanol) plus contaminant bacteria (Limosilactobacillus fermentum etc.)",
+        "strain_id": "Industrial cell-recycle ethanol yeast and resident bacterial community",
+        "medium_composition": "Sugarcane must / molasses",
+        "scale_and_vessel": "Full-scale industrial ethanol biorefinery vats (2 plants)",
+        "operating_mode": "Industrial fed-batch with cell recycle"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Natural seasonal and operational variation across 2 plants and 3 sampling dates (2017)",
+        "n_runs": "56 process samples across 2 plants",
+        "n_conditions": "2 plants x 3 seasonal dates",
+        "replicates_per_condition": "Multiple vats / samples per date"
+      },
+      "readouts": {
+        "cell_state_modality": "Shotgun metagenomics (56 runs on ENA) plus yeast cell counts and viability",
+        "tank_signals": "Vat temperature, acidity and operational metadata in Supplementary Data 1",
+        "outcome_variables": "Ethanol yield, acidity, yeast viability (bacterial contamination drops yield ~3 to 5%)",
+        "pairing_and_clock": "Sample-paired process metadata and metagenomes across 3 seasonal dates"
+      },
+      "controls": {
+        "within_study_control": "Companion lab competition controls in the paper; plant samples observational",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on ENA; gene catalogue on Zenodo 11230028"
+      },
+      "access": {
+        "accession_or_url": "ENA PRJEB33675; PRJEB52385; Zenodo 11230028",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJEB33675",
+        "paper": "Lino et al. 2024, Nature Communications, DOI 10.1038/s41467-024-49683-2",
+        "where_outcome_lives": "SI table (Supplementary Data 1 and Source Data ZIP)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Only 2 plants and one season; community DNA rather than single-cell state."
+      }
+    }
+  },
+  "https://doi.org/10.1038/s41467-021-21844-7": {
+    "slug": "lino-2021-258-yeast-bacteria-ethanol",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae with 6 contaminant bacteria (incl. Lactobacillus amylovorus 30SC)",
+        "strain_id": "Industrial bioethanol yeast plus 6 bacterial isolates",
+        "medium_composition": "Sugarcane ethanol fermentation medium",
+        "scale_and_vessel": "Plate-scale micro-fermentations",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Combinatorial presence/absence of 6 contaminant bacteria",
+        "n_runs": "258",
+        "n_conditions": "Combinatorial grid of 6 bacteria",
+        "replicates_per_condition": "Replicate wells in Source Data"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry species cell counts (end-of-run only)",
+        "tank_signals": "None (plate scale)",
+        "outcome_variables": "Ethanol yield, yeast biomass and acetaldehyde inhibition",
+        "pairing_and_clock": "Single end-of-run sample per fermentation (no time course)"
+      },
+      "controls": {
+        "within_study_control": "Uncontaminated yeast-only control fermentations",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Processed counts and yields in Source Data xlsx"
+      },
+      "access": {
+        "accession_or_url": "Nature Communications Source Data (DOI 10.1038/s41467-021-21844-7)",
+        "primary_url": "https://doi.org/10.1038/s41467-021-21844-7",
+        "paper": "Lino et al. 2021, Nature Communications",
+        "where_outcome_lives": "SI table (Source Data xlsx and Tables S1 to S5)",
+        "licence": "Open access article (check Nature Comms licence page)",
+        "disclosure_or_restrictions": "Cell counts only, no intracellular state or time course."
+      }
+    }
+  },
+  "https://doi.org/10.25584/3367537": {
+    "slug": "gluth-2025-rhodotorula-toruloides",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Rhodotorula toruloides",
+        "strain_id": "NBRC 0880 (IFO0880)",
+        "medium_composition": "Defined medium under nitrogen-rich vs nitrogen-limited C/N ratios",
+        "scale_and_vessel": "50 mL shake flasks",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Nitrogen limitation vs nitrogen-rich medium",
+        "n_runs": "6 flasks (2 conditions x 3 replicates)",
+        "n_conditions": "2",
+        "replicates_per_condition": "3"
+      },
+      "readouts": {
+        "cell_state_modality": "Global proteome, redox and phospho PTMs, lipidome (24, 48, 72 h)",
+        "tank_signals": "None (shake flasks)",
+        "outcome_variables": "Biomass, substrate consumption, lipid content and yield",
+        "pairing_and_clock": "Sample-paired at 24, 48 and 72 h; outcomes live in paper rather than PNNL record"
+      },
+      "controls": {
+        "within_study_control": "Nitrogen-rich triplicate control flasks",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Processed tables on PNNL DataHub; raw MS on MassIVE"
+      },
+      "access": {
+        "accession_or_url": "PNNL DataHub 10.25584/3367537; MassIVE MSV000095798, MSV000096720",
+        "primary_url": "https://doi.org/10.25584/3367537",
+        "paper": "Gluth et al. 2025, Biotechnology for Biofuels and Bioproducts, DOI 10.1186/s13068-025-02657-y",
+        "where_outcome_lives": "Figure 1B and SI Table S1 (not in data record)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Only 2 conditions and 3 time points; outcomes are in the paper."
+      }
+    }
+  },
+  "https://omicsdi.org/dataset/biostudies-arrayexpress/E-GEOD-29046": {
+    "slug": "morin-2011-yarrowia-20l-fedbatch",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Pilot (10 to 100 L)",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Yarrowia lipolytica",
+        "strain_id": "W29 (wild type)",
+        "medium_composition": "Glucose and ammonium fed-batch medium (C/N shift)",
+        "scale_and_vessel": "20 L pilot fed-batch bioreactor",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Transition from growth phase to nitrogen-limited lipid accumulation",
+        "n_runs": "1",
+        "n_conditions": "1 fed-batch trajectory (11 time points)",
+        "replicates_per_condition": "Single run"
+      },
+      "readouts": {
+        "cell_state_modality": "Microarray transcriptome (11 time points)",
+        "tank_signals": "Biomass, glucose, ammonium, C/N ratio (plotted in Figure 1)",
+        "outcome_variables": "Accumulated lipid, fatty acids and citric acid",
+        "pairing_and_clock": "11 time points along one run; outcome curves only in paper Figure 1"
+      },
+      "controls": {
+        "within_study_control": "Early growth-phase baseline time points",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Microarray expression values on GEO / ArrayExpress"
+      },
+      "access": {
+        "accession_or_url": "ArrayExpress E-GEOD-29046 (GEO GSE29046)",
+        "primary_url": "https://omicsdi.org/dataset/biostudies-arrayexpress/E-GEOD-29046",
+        "paper": "Morin et al. 2011, PLoS ONE 6(11):e27966",
+        "where_outcome_lives": "Figure only (Figure 1 and Results text)",
+        "licence": "CC BY (PLoS ONE article)",
+        "disclosure_or_restrictions": "Single run, older microarray platform, outcomes only plotted."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE11452": {
+    "slug": "knijnenburg-2009-tu-delft-chemostat",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae",
+        "strain_id": "CEN.PK113-7D",
+        "medium_composition": "Defined synthetic media across nutrient limitations and aerobic/anaerobic conditions",
+        "scale_and_vessel": "Bench-scale chemostat bioreactors",
+        "operating_mode": "Chemostat (steady state)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "10 cultivation parameters varied across 55 steady-state regimes (carbon, nitrogen, O2, dilution rate, etc.)",
+        "n_runs": "170 chemostat arrays",
+        "n_conditions": "55 steady-state conditions",
+        "replicates_per_condition": "Typically 3 replicates per condition"
+      },
+      "readouts": {
+        "cell_state_modality": "Microarray transcriptomics (170 arrays)",
+        "tank_signals": "10 cultivation setpoint parameters tabulated in Additional File 6",
+        "outcome_variables": "None (growth rate is an imposed dilution setpoint, no product titre)",
+        "pairing_and_clock": "Condition-level steady-state snapshot; no time series"
+      },
+      "controls": {
+        "within_study_control": "Standard aerobic glucose-limited CEN.PK113-7D chemostat baseline",
+        "cross_study_anchor": "CEN.PK113-7D recurs across yeast labs, though not formally aligned",
+        "normalization_state": "Normalised microarray expression in Additional File 6 and GEO"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE11452; BMC Genomics Additional File 6 (15 MB)",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE11452",
+        "paper": "Knijnenburg et al. 2009, BMC Genomics 10:53, DOI 10.1186/1471-2164-10-53",
+        "where_outcome_lives": "SI table (cultivation parameters only; no product outcome)",
+        "licence": "CC BY 2.0",
+        "disclosure_or_restrictions": "Older microarray platform and no process outcome to forecast."
+      }
+    }
+  },
+  "https://doi.org/10.57745/MUFRM9": {
+    "slug": "godillot-2023-inrae-wine-design",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Pilot (10 to 100 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae",
+        "strain_id": "Lalvin EC1118",
+        "medium_composition": "Synthetic grape must with varied initial and stationary-phase nitrogen",
+        "scale_and_vessel": "10 L bioreactors (15 fermentations)",
+        "operating_mode": "Batch (with staged nitrogen addition)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Box-Behnken design over initial nitrogen, stationary-phase nitrogen addition and temperature",
+        "n_runs": "15",
+        "n_conditions": "13 design points plus centre replicates",
+        "replicates_per_condition": "Centre-point replicates (Box-Behnken)"
+      },
+      "readouts": {
+        "cell_state_modality": "None (online headspace GC-MS volatiles and off-gas only)",
+        "tank_signals": "Online CO2 production rate and online GC-MS headspace volatiles (1 CSV per run)",
+        "outcome_variables": "Fermentation kinetics and final aroma profile",
+        "pairing_and_clock": "Shared run ID and continuous online clock per run"
+      },
+      "controls": {
+        "within_study_control": "Box-Behnken centre-point replicate runs",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw physical time-series CSVs"
+      },
+      "access": {
+        "accession_or_url": "Recherche Data Gouv DOI 10.57745/MUFRM9",
+        "primary_url": "https://doi.org/10.57745/MUFRM9",
+        "paper": "Godillot et al. 2023, Frontiers in Microbiology 14:1124970",
+        "where_outcome_lives": "Deposit table (21 files) and article Table 2",
+        "licence": "Etalab 2.0",
+        "disclosure_or_restrictions": "No intracellular cell-state measurements and no failure runs."
+      }
+    }
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5774694": {
+    "slug": "peltier-2018-wine-yeast-phenomics",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae",
+        "strain_id": "35 wine strains (31 commercial starters, 4 monosporic clones)",
+        "medium_composition": "5 natural grape musts (plus micro-oxygenation subset)",
+        "scale_and_vessel": "Small-scale laboratory wine fermentations",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "35 strains x 5 grape musts plus micro-oxygenation arm",
+        "n_runs": "510",
+        "n_conditions": "175 strain-must combinations (+ micro-oxygenation)",
+        "replicates_per_condition": "Triplicate fermentations"
+      },
+      "readouts": {
+        "cell_state_modality": "Starting cell count only (no intracellular state)",
+        "tank_signals": "Derived CO2 weight-loss kinetic parameters in SI",
+        "outcome_variables": "Fermentation kinetics, residual sugar, esters and end chemistry",
+        "pairing_and_clock": "Run-level derived kinetics and endpoint chemistry (no raw time course)"
+      },
+      "controls": {
+        "within_study_control": "Full factorial matrix across all 35 strains and 5 musts",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Derived kinetic parameters and endpoint chemistry in SI tables"
+      },
+      "access": {
+        "accession_or_url": "PLoS ONE PMC5774694 (Tables S1 to S9)",
+        "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5774694",
+        "paper": "Peltier et al. 2018, PLoS ONE 13(1):e0190094",
+        "where_outcome_lives": "SI table (Tables S6, S7, S8)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Derived kinetic parameters rather than raw traces; no failures."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJNA1144800": {
+    "slug": "kastberg-2025-kphaffii-protein-burden",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii"
+    ],
+    "data_types": [
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "GS115 (6 strains expressing insulin precursor or Mambalgin-1)",
+        "medium_composition": "Defined mineral medium",
+        "scale_and_vessel": "BioLector microplates and bench-scale chemostats",
+        "operating_mode": "Chemostat (plus microplate screening)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Heterologous protein product and expression burden across 6 strains",
+        "n_runs": "18 chemostat runs",
+        "n_conditions": "6 strains x 2 time points (60 h, 90 h)",
+        "replicates_per_condition": "3 replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (36 SRA runs), intracellular proteome (PXD055378) and secretome (PXD055382)",
+        "tank_signals": "Chemostat steady-state parameters and BioLector growth traces",
+        "outcome_variables": "Relative product abundance in secretome MS (not mg/L)",
+        "pairing_and_clock": "Sample-paired multi-omics at 60 h and 90 h"
+      },
+      "controls": {
+        "within_study_control": "Reference non-producing / baseline GS115 strain",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on SRA; raw MS on PRIDE; BioLector code on Zenodo"
+      },
+      "access": {
+        "accession_or_url": "ENA PRJNA1144800; PRIDE PXD055378, PXD055382; Zenodo 13625781",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA1144800",
+        "paper": "Kastberg et al. 2025, FEMS Yeast Research 25:foaf007",
+        "where_outcome_lives": "Deposit table (PXD055382 secretome deposit)",
+        "licence": "PRIDE open terms; SRA licence not stated",
+        "disclosure_or_restrictions": "Small strain count (6); product quantified as relative MS abundance, not mg/L."
+      }
+    }
+  },
+  "https://doi.org/10.5281/zenodo.10148579": {
+    "slug": "rebnegger-2024-kphaffii-retentostat",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii"
+    ],
+    "data_types": [
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "CBS2612 delta-flo8 secreting bivalent VHH nanobody",
+        "medium_composition": "Defined glucose-limited mineral medium",
+        "scale_and_vessel": "1.4 L retentostat and chemostat bioreactors",
+        "operating_mode": "Retentostat and reference chemostat"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Deceleration toward near-zero growth rate in retentostat vs chemostat at mu = 0.1/h",
+        "n_runs": "6",
+        "n_conditions": "Retentostat time course vs chemostat reference",
+        "replicates_per_condition": "Triplicate runs"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (24 samples), lipidome and cell viability",
+        "tank_signals": "Glucose feed, total and viable biomass, growth rate",
+        "outcome_variables": "Nanobody (VHH) titre and qP (~12-fold productivity decay and late proteolysis)",
+        "pairing_and_clock": "Shared sample time points pairing RNA-seq, lipidome and VHH titre"
+      },
+      "controls": {
+        "within_study_control": "Reference chemostats at mu = 0.1/h",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on ENA; processed data and analysis code on Zenodo/GitHub"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 10148579; ENA PRJNA1013119; GitHub bcoltman/Kphaffii_NearZero",
+        "primary_url": "https://doi.org/10.5281/zenodo.10148579",
+        "paper": "Rebnegger et al. 2024, Microbial Cell Factories 23:43",
+        "where_outcome_lives": "Deposit table (Zenodo 1.8 GB) and paper Figure 2",
+        "licence": "CC BY 4.0 (Zenodo/article); MIT (GitHub code)",
+        "disclosure_or_restrictions": "Six runs of a single strain and single product."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277464": {
+    "slug": "kostopoulou-2025-kphaffii-oxygen-redox",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii"
+    ],
+    "data_types": [
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "CBS7435 producing porcine trypsinogen (PGAP) and non-producing roGFP biosensor strains",
+        "medium_composition": "Defined glucose mineral medium",
+        "scale_and_vessel": "1 L to 1.8 L chemostat bioreactors",
+        "operating_mode": "Chemostat with oxygen shift"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Shift from 30% dissolved oxygen to oxygen-limited (hypoxic) conditions",
+        "n_runs": "4",
+        "n_conditions": "4 oxygen/time states per reactor",
+        "replicates_per_condition": "Condition-paired across 4 reactors"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (16 transcriptomes), proteome (PXD055501) and organelle roGFP redox sensors",
+        "tank_signals": "Dissolved oxygen, RQ (Table S1); sensor readouts in article",
+        "outcome_variables": "Trypsinogen qP, ethanol, arabitol (physiological divergence after 70 h hypoxia)",
+        "pairing_and_clock": "Condition-paired across 4 states; outcomes live in paper figures and SI"
+      },
+      "controls": {
+        "within_study_control": "30% DO normoxic baseline and non-producing strain",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "GEO / PRIDE deposits; outcomes in article SI"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE277464; PRIDE PXD055501",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277464",
+        "paper": "Kostopoulou et al. 2025, Microbial Biotechnology 18(2):e70106",
+        "where_outcome_lives": "Figure only and SI Table S1 (not in GEO/PRIDE deposits)",
+        "licence": "CC BY-NC (article); GEO/PRIDE no licence stated",
+        "disclosure_or_restrictions": "Only 4 reactors; roGFP sensor readouts and qP are in the article, not deposits."
+      }
+    }
+  },
+  "https://doi.org/10.5281/zenodo.14264619": {
+    "slug": "bolmanis-2025-kphaffii-dielectric",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "GS115 Mut+ (HBcAg) and GS115 MutS (HBsAg)",
+        "medium_composition": "Fed-batch cultivation medium (details in companion papers)",
+        "scale_and_vessel": "Bench-scale fed-batch bioreactors (8 runs)",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Includes deliberate stirrer speed changes and antifoam additions causing sensor anomalies",
+        "n_runs": "8",
+        "n_conditions": "Not explicitly itemized in Zenodo metadata",
+        "replicates_per_condition": "Not stated in deposit"
+      },
+      "readouts": {
+        "cell_state_modality": "In-situ dielectric spectroscopy (permittivity at 17 frequencies)",
+        "tank_signals": "Conductivity, stirrer speed, feed rate, base and antifoam pump volumes",
+        "outcome_variables": "None in deposit (no product titre or offline biomass listed in record)",
+        "pairing_and_clock": "Continuous aligned spreadsheet time series per run"
+      },
+      "controls": {
+        "within_study_control": "None stated in deposit",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw probe and pump logs in single spreadsheet"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 14264619",
+        "primary_url": "https://doi.org/10.5281/zenodo.14264619",
+        "paper": "Bolmanis et al. 2025, Frontiers in Bioengineering and Biotechnology 13:1609369",
+        "where_outcome_lives": "Not in deposit (online channels only)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "No product titre or offline biomass listed in the Zenodo record."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5124": {
+    "slug": "aw-2017-kphaffii-nine-clones",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "9 single-copy human serum albumin (HSA) clones (CV5, CV14, CV15, etc.)",
+        "medium_composition": "Standard methanol-induced culture medium",
+        "scale_and_vessel": "Plate / small-scale screening cultivations",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Clonal variation across 9 single-copy transformants",
+        "n_runs": "9 clones (replicated)",
+        "n_conditions": "9 clones",
+        "replicates_per_condition": "Biological replicates per clone"
+      },
+      "readouts": {
+        "cell_state_modality": "Microarray transcriptomics",
+        "tank_signals": "None (plate scale)",
+        "outcome_variables": "Specific HSA productivity (in paper only)",
+        "pairing_and_clock": "Condition-level single snapshot per clone"
+      },
+      "controls": {
+        "within_study_control": "Low vs high producing single-copy clones in same panel",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "ArrayExpress / BioStudies microarray files"
+      },
+      "access": {
+        "accession_or_url": "ArrayExpress E-MTAB-5124",
+        "primary_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5124",
+        "paper": "Aw, Barton and Leak 2017, Applied Microbiology and Biotechnology 101:5045-5058",
+        "where_outcome_lives": "Paper text / figures (not in SDRF record)",
+        "licence": "Not stated on record (BioStudies terms)",
+        "disclosure_or_restrictions": "Productivity values sit in the paper, not the ArrayExpress metadata."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142326": {
+    "slug": "zhang-2020-kphaffii-10000l-phytase",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "GS115 producing phytase",
+        "medium_composition": "Industrial glycerol-batch to methanol-fed-batch medium",
+        "scale_and_vessel": "10,000 L industrial stirred-tank bioreactor",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Batch growth, glycerol feed and methanol induction phases (B_10 to M_120)",
+        "n_runs": "1",
+        "n_conditions": "1 industrial run (13 time points)",
+        "replicates_per_condition": "Single industrial fermentation"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (13 time points)",
+        "tank_signals": "No continuous sensor traces deposited",
+        "outcome_variables": "Specific growth rate, biomass and phytase enzyme activity (plotted in Figure 1)",
+        "pairing_and_clock": "13 matched sampling timestamps; outcomes only in Figure 1"
+      },
+      "controls": {
+        "within_study_control": "Pre-induction batch time point (B_10)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "GEO RNA-seq deposit"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE142326",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142326",
+        "paper": "Zhang C. et al. 2020, Frontiers in Microbiology 11:463",
+        "where_outcome_lives": "Figure only (Figure 1)",
+        "licence": "CC BY 4.0 (article); GEO no licence stated",
+        "disclosure_or_restrictions": "Single run, no continuous sensor traces and outcomes only plotted."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/pride/archive/projects/PXD041491": {
+    "slug": "sakarika-2023-kphaffii-cnecator",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii",
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Single cell",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii; Cupriavidus necator",
+        "strain_id": "K. phaffii and C. necator strains (microbial protein study)",
+        "medium_composition": "Defined media under three substrate limitation regimes",
+        "scale_and_vessel": "Lab-scale bioreactors",
+        "operating_mode": "Continuous / decelerating limitation regimes"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Three nutrient/substrate limitation regimes driving growth-rate shifts",
+        "n_runs": "Not specified in deposit summary",
+        "n_conditions": "3 limitation regimes across 2 species",
+        "replicates_per_condition": "Not confirmed"
+      },
+      "readouts": {
+        "cell_state_modality": "Proteomics (PXD041491) and flow cytometry (FR-FCM-Z6Y6)",
+        "tank_signals": "Not deposited (other data on request)",
+        "outcome_variables": "Cell protein composition, amino acid profile and cell size (in figures)",
+        "pairing_and_clock": "Sample-paired proteome and cytometry across limitation regimes"
+      },
+      "controls": {
+        "within_study_control": "Unrestricted growth baseline vs limitation regimes",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw proteomics on PRIDE; raw cytometry on FlowRepository"
+      },
+      "access": {
+        "accession_or_url": "PRIDE PXD041491; FlowRepository FR-FCM-Z6Y6",
+        "primary_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD041491",
+        "paper": "Sakarika M. et al. 2023, Microbial Cell Factories 22:254",
+        "where_outcome_lives": "Figure only (other data on request)",
+        "licence": "PRIDE open terms; FlowRepository not checked",
+        "disclosure_or_restrictions": "Outcomes are not deposited; paper states other data is available on request."
+      }
+    }
+  },
+  "https://doi.org/10.5281/zenodo.20157668": {
+    "slug": "eigenfeld-kphaffii-raw-cytometry",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "X33",
+        "medium_composition": "ICP buffer (pH 3 to 6) and MOPS buffer (pH 4 to 7)",
+        "scale_and_vessel": "Bench staining assay (no bioreactor)",
+        "operating_mode": "Assay panel (non-bioreactor)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Buffer type (ICP vs MOPS) and pH (3 to 7)",
+        "n_runs": "96 raw FCS files",
+        "n_conditions": "8 buffer/pH combinations plus unstained controls",
+        "replicates_per_condition": "3 replicates each"
+      },
+      "readouts": {
+        "cell_state_modality": "Raw two-channel flow cytometry (mCherry replicative age, CFDA viability)",
+        "tank_signals": "None",
+        "outcome_variables": "Single-cell viability and age gating only (no product or process outcome)",
+        "pairing_and_clock": "Static condition panel (no fermentation timeline)"
+      },
+      "controls": {
+        "within_study_control": "Unstained controls included per condition",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw FCS files with documented gating thresholds"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 20157668",
+        "primary_url": "https://doi.org/10.5281/zenodo.20157668",
+        "paper": "Eigenfeld M. (Zenodo deposit; no linked paper on record)",
+        "where_outcome_lives": "Inside FCS files only (no process outcome)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "No bioreactor, no product and no process outcome."
+      }
+    }
+  },
+  "https://doi.org/10.5281/zenodo.17540316": {
+    "slug": "del-hierro-2026-19-yeast-fedbatches",
+    "organism_group": "K. phaffii",
+    "organism_tags": [
+      "K. phaffii",
+      "Yeasts"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii; Yarrowia lipolytica; Kluyveromyces marxianus",
+        "strain_id": "K. phaffii pGAP-CRL1; Y. lipolytica MCYC 2060; K. marxianus NCYC 152",
+        "medium_composition": "High-cell-density fed-batch media",
+        "scale_and_vessel": "Bench-scale fed-batch bioreactors (19 runs)",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Batch-to-batch variability across 3 yeast species",
+        "n_runs": "19",
+        "n_conditions": "3 yeast species (173 paired observations)",
+        "replicates_per_condition": "Multiple batches per species (leave-one-batch-out ready)"
+      },
+      "readouts": {
+        "cell_state_modality": "Online optical probe (OD860 biomass proxy; no single-cell or omics)",
+        "tank_signals": "Online OD860 paired with offline OD600 and dry cell weight (DCW)",
+        "outcome_variables": "Offline biomass (DCW); no product titre",
+        "pairing_and_clock": "173 sample-paired points across 19 runs"
+      },
+      "controls": {
+        "within_study_control": "Repeated batches per species",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw paired Excel table (S1_IA_Raw_data.xlsx) plus R code"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 17540316",
+        "primary_url": "https://doi.org/10.5281/zenodo.17540316",
+        "paper": "Del Hierro et al. 2026, Biotechnology and Bioengineering, DOI 10.1002/bit.70266",
+        "where_outcome_lives": "Deposit table (S1_IA_Raw_data.xlsx)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Biomass proxy only; no product titre."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/pride/archive/projects/PXD078680": {
+    "slug": "arulrajah-2026-ecoli-phe-proteome",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "IPTG-induced L-phenylalanine producer",
+        "medium_composition": "Defined fed-batch mineral medium",
+        "scale_and_vessel": "Well-mixed STR vs two-compartment scale-down bioreactor",
+        "operating_mode": "Fed-batch and scale-down"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Well-mixed STR vs two-compartment scale-down exposure (up to 404 s residence)",
+        "n_runs": "3",
+        "n_conditions": "STR vs scale-down (7 time points per process)",
+        "replicates_per_condition": "1 run per condition"
+      },
+      "readouts": {
+        "cell_state_modality": "Proteomics (7 time points per process on PRIDE)",
+        "tank_signals": "Online process curves sit in paywalled paper",
+        "outcome_variables": "L-phenylalanine titre (in paywalled paper)",
+        "pairing_and_clock": "7 time points per process; outcomes separated behind paywall"
+      },
+      "controls": {
+        "within_study_control": "Well-mixed STR reference run",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw and search proteomics files on PRIDE"
+      },
+      "access": {
+        "accession_or_url": "PRIDE PXD078680",
+        "primary_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD078680",
+        "paper": "Arulrajah et al. 2026, Metabolic Engineering, DOI 10.1016/j.ymben.2026.102565",
+        "where_outcome_lives": "Paywalled paper",
+        "licence": "PRIDE public reuse; paper paywalled",
+        "disclosure_or_restrictions": "Titre and sensor traces are behind a paywall; only 3 runs."
+      }
+    }
+  },
+  "https://zenodo.org/records/16315733": {
+    "slug": "ruedt-2025-24-industrial-ecoli-scfv",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "Proprietary industrial Lonza XS strain expressing anti-desipramine scFv",
+        "medium_composition": "Industrial fed-batch medium",
+        "scale_and_vessel": "Bench-scale DoE fed-batch reactors (24 cultivations)",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Design-of-experiments process settings across 24 cultivations",
+        "n_runs": "24",
+        "n_conditions": "DoE matrix",
+        "replicates_per_condition": "DoE centre-point replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "Biophysical spectra of inclusion bodies (product quality, not live cells)",
+        "tank_signals": "Cultivation settings and end biomass (CDW)",
+        "outcome_variables": "Titre, purity and refolding yield",
+        "pairing_and_clock": "One endpoint measurement per cultivation (no live-cell time course)"
+      },
+      "controls": {
+        "within_study_control": "DoE centre points",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw spectra and analytical tables in Zenodo zip"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 16315733",
+        "primary_url": "https://zenodo.org/records/16315733",
+        "paper": "Ruedt et al. 2025, Biotechnology and Bioengineering, DOI 10.1002/bit.70033",
+        "where_outcome_lives": "Deposit table (ORD_effic_ib.zip)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Proprietary strain; spectra measure inclusion bodies rather than live cells."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/metabolights/MTBLS6667": {
+    "slug": "cortada-garcia-2023-ecoli-succinate-metabolome",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "NZN111 (succinate producer)",
+        "medium_composition": "Defined succinate fermentation medium",
+        "scale_and_vessel": "Bench-scale bioreactors (3 runs)",
+        "operating_mode": "Batch / anaerobic fermentation"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Single condition followed over 13 time points",
+        "n_runs": "3",
+        "n_conditions": "1",
+        "replicates_per_condition": "3 biological replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "LC-MS intracellular and extracellular metabolomics (13 time points per run)",
+        "tank_signals": "Not in MetaboLights deposit",
+        "outcome_variables": "Extracellular broth metabolites including succinate",
+        "pairing_and_clock": "Sample-paired intracellular and extracellular pools across 13 time points"
+      },
+      "controls": {
+        "within_study_control": "Time-zero baseline and triplicate runs",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "MetaboLights raw MS and MAF tables"
+      },
+      "access": {
+        "accession_or_url": "MetaboLights MTBLS6667 (companion MTBLS5197)",
+        "primary_url": "https://www.ebi.ac.uk/metabolights/MTBLS6667",
+        "paper": "Cortada-Garcia et al. 2023, Scientific Reports, DOI 10.1038/s41598-023-39661-x",
+        "where_outcome_lives": "Deposit table (MAF extracellular assay files)",
+        "licence": "MetaboLights default CC0 (not explicitly stated on record)",
+        "disclosure_or_restrictions": "Three runs of one condition; sensor traces absent from deposit."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/metabolights/MTBLS7889": {
+    "slug": "cortada-garcia-2024-online-broth-metabolomics",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "Succinate producer",
+        "medium_composition": "Defined succinate fermentation medium",
+        "scale_and_vessel": "Bench-scale bioreactors (3 runs)",
+        "operating_mode": "Batch fermentation"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Single strain followed every 5 minutes (~1,160 samples total)",
+        "n_runs": "3",
+        "n_conditions": "1",
+        "replicates_per_condition": "3"
+      },
+      "readouts": {
+        "cell_state_modality": "Online FIA-MS broth metabolomics every 5 minutes (broth only, not intracellular)",
+        "tank_signals": "Sequence-ordered broth chemistry only",
+        "outcome_variables": "Succinate and broth metabolite dynamics",
+        "pairing_and_clock": "5-minute sequential timestamps per fermentation in s_MTBLS7889.txt"
+      },
+      "controls": {
+        "within_study_control": "Triplicate runs of the same condition",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "MetaboLights FIA-MS assay and MAF files"
+      },
+      "access": {
+        "accession_or_url": "MetaboLights MTBLS7889",
+        "primary_url": "https://www.ebi.ac.uk/metabolights/MTBLS7889",
+        "paper": "Cortada-Garcia et al. 2024, Biotechnology and Bioengineering, DOI 10.1002/bit.28599",
+        "where_outcome_lives": "Deposit table (FIA-MS MAF files)",
+        "licence": "MetaboLights default CC0 (not explicitly stated on record)",
+        "disclosure_or_restrictions": "Measures broth chemistry rather than cells; 3 runs of one strain."
+      }
+    }
+  },
+  "https://doi.org/10.1021/acs.analchem.6c01820": {
+    "slug": "tanaka-2026-four-ecoli-lineages",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "BW25113 (K-12), BL21(DE3) (B), ATCC 9637 (W) and E. coli C",
+        "medium_composition": "Standard batch medium across all 4 lineages",
+        "scale_and_vessel": "Jar-fermenter bioreactors (12 batches)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "4 distinct E. coli host lineages grown under matched conditions",
+        "n_runs": "12",
+        "n_conditions": "4 lineages",
+        "replicates_per_condition": "3 batches per lineage"
+      },
+      "readouts": {
+        "cell_state_modality": "Time-resolved intracellular and extracellular metabolomics",
+        "tank_signals": "Cultivation variables in Supporting Information PDF",
+        "outcome_variables": "Growth and metabolic profiles (no engineered product)",
+        "pairing_and_clock": "Matched intracellular/extracellular time courses (locked in PDF)"
+      },
+      "controls": {
+        "within_study_control": "Matched jar-fermenter conditions across all 4 lineages (incl. K-12 BW25113)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Mean peak areas in Supporting Information PDF"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.1021/acs.analchem.6c01820 (Supporting Information PDF)",
+        "primary_url": "https://doi.org/10.1021/acs.analchem.6c01820",
+        "paper": "Tanaka et al. 2026, Analytical Chemistry",
+        "where_outcome_lives": "SI PDF (no machine-readable deposit)",
+        "licence": "CC BY-NC-ND 4.0 (article)",
+        "disclosure_or_restrictions": "Numbers sit in a PDF rather than a CSV/repository; non-producing strains."
+      }
+    }
+  },
+  "https://zenodo.org/records/24287599": {
+    "slug": "bioprocess-atlas-171-runs",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli",
+      "Yeasts",
+      "K. phaffii",
+      "Other bacteria",
+      "More than one"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Not stated / mixed",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "E. coli; B. subtilis; S. cerevisiae; S. pastorianus; K. phaffii; CHO (mammalian)",
+        "strain_id": "Multiple strains across 8 compiled source studies",
+        "medium_composition": "Varies by compiled source dataset",
+        "scale_and_vessel": "Mixed laboratory bioreactors across 8 published datasets",
+        "operating_mode": "Mixed (batch, fed-batch, continuous)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Harmonized phenotypes, effects and contrasts across 8 published studies",
+        "n_runs": "171",
+        "n_conditions": "Varies across 8 source datasets",
+        "replicates_per_condition": "Varies by study"
+      },
+      "readouts": {
+        "cell_state_modality": "None (process and phenotype compilation only)",
+        "tank_signals": "Standardized run observations, phenotypes and contrasts",
+        "outcome_variables": "Harmonized run phenotypes and effects per source dataset",
+        "pairing_and_clock": "Run-level schema across published sources"
+      },
+      "controls": {
+        "within_study_control": "Source-specific contrasts encoded in release tables",
+        "cross_study_anchor": "Secondary compilation; no biological shared control",
+        "normalization_state": "Harmonized tables (runs, observations, phenotypes, effects, contrasts)"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 24287599 (v0.4 / v0.5.0)",
+        "primary_url": "https://zenodo.org/records/24287599",
+        "paper": "Kozhiyalam A. 2026 (dataset release; no journal paper)",
+        "where_outcome_lives": "Deposit table (release zip)",
+        "licence": "CC BY 4.0 (Zenodo release); GitHub repo has no licence file",
+        "disclosure_or_restrictions": "Secondary compilation; includes mammalian CHO; no cell-level measurements."
+      }
+    }
+  },
+  "https://github.com/JBEI/KineticLearning": {
+    "slug": "jbei-kineticlearning-ecoli",
+    "organism_group": "E. coli",
+    "organism_tags": [
+      "E. coli"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Escherichia coli",
+        "strain_id": "6 engineered terpene-producing strains (isopentenol and limonene pathways)",
+        "medium_composition": "Defined pathway-production medium (Brunk 2016)",
+        "scale_and_vessel": "Lab-scale cultures (6 strains)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "6 engineered pathway variants across 7 time points",
+        "n_runs": "6",
+        "n_conditions": "6 strains",
+        "replicates_per_condition": "Strain time courses"
+      },
+      "readouts": {
+        "cell_state_modality": "Targeted time-series proteomics and metabolomics (7 time points)",
+        "tank_signals": "None (pathway kinetics only)",
+        "outcome_variables": "Isopentenol and limonene production",
+        "pairing_and_clock": "7 matched time points pairing proteins, metabolites and product"
+      },
+      "controls": {
+        "within_study_control": "Baseline engineered pathway variants within the 6-strain set",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Processed omics tables in GitHub repo (separate from synthetic data)"
+      },
+      "access": {
+        "accession_or_url": "GitHub JBEI/KineticLearning",
+        "primary_url": "https://github.com/JBEI/KineticLearning",
+        "paper": "Costello and Martin 2018, npj Syst Biol Appl 4:19 (data from Brunk et al. 2016)",
+        "where_outcome_lives": "Deposit table (GitHub data folder)",
+        "licence": "Academic and personal use only (patent pending in License.pdf)",
+        "disclosure_or_restrictions": "Non-commercial repo licence; keep real Brunk 2016 files separate from simulated outputs."
+      }
+    }
+  },
+  "https://doi.org/10.7799/2572585": {
+    "slug": "nrel-zymomonas-bdo-campaign",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Pilot (10 to 100 L)",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Zymomonas mobilis",
+        "strain_id": "3 engineered 2,3-butanediol-producing strains",
+        "medium_composition": "Glucose/xylose hydrolysate and sugar media",
+        "scale_and_vessel": "Bench to pilot fermentations across NREL campaign (194 runs)",
+        "operating_mode": "Batch and fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "194 campaign runs across strains, substrates and operating conditions",
+        "n_runs": "194",
+        "n_conditions": "Multi-campaign industrial R&D series",
+        "replicates_per_condition": "Campaign replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "At-line and in-line NIR spectra (mostly filtered cell-free broth; subset with cells)",
+        "tank_signals": "Per-sample HPLC chemistry (BDO, glucose, xylose, acetoin, glycerol, acids, ethanol)",
+        "outcome_variables": "2,3-butanediol titre and contamination markers (lactic/acetic acid or ethanol >= 2.5 g/L)",
+        "pairing_and_clock": "Sample-paired NIR spectra and HPLC chemistry per run"
+      },
+      "controls": {
+        "within_study_control": "Uncontaminated baseline runs across 3 stable strains",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw NIR spectra and HPLC tables (GitHub NREL/nirbdoms)"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.7799/2572585 (NREL Data Catalog 285); GitHub NREL/nirbdoms",
+        "primary_url": "https://doi.org/10.7799/2572585",
+        "paper": "Tillman et al. 2025, Biotechnology for Biofuels and Bioproducts 18:60",
+        "where_outcome_lives": "Deposit table (NREL catalog)",
+        "licence": "Check NREL Data Catalog licence link",
+        "disclosure_or_restrictions": "NREL catalog returned an error when checked; most spectra are cell-free broth."
+      }
+    }
+  },
+  "https://www.omicsdi.org/dataset/geo/GSE196640": {
+    "slug": "mahamkali-2022-cauto-growth-rate",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium autoethanogenum",
+        "strain_id": "DSM 10061 / DSM 19630",
+        "medium_composition": "Defined PETC gas-fermentation medium with CO or syngas feed",
+        "scale_and_vessel": "Bench-scale gas-fermentation chemostats",
+        "operating_mode": "Chemostat (steady state)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Dilution / growth rate across CO and syngas feeds",
+        "n_runs": "23 steady states (20 with RNA-seq)",
+        "n_conditions": "6 distinct conditions",
+        "replicates_per_condition": "3 to 4 steady states per condition"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (20 steady-state samples on GEO)",
+        "tank_signals": "Steady-state gas uptake and dilution rates in SI",
+        "outcome_variables": "Specific ethanol, acetate and biomass rates",
+        "pairing_and_clock": "One sample per steady state (explains state, cannot forecast time course)"
+      },
+      "controls": {
+        "within_study_control": "Reference dilution-rate steady states on CO",
+        "cross_study_anchor": "Same Valgepea lab chassis as companion C. autoethanogenum studies",
+        "normalization_state": "GEO transcriptomics; SI DataSheet2.xlsx"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE196640",
+        "primary_url": "https://www.omicsdi.org/dataset/geo/GSE196640",
+        "paper": "Mahamkali / Valgepea et al. 2022, Frontiers in Bioengineering and Biotechnology",
+        "where_outcome_lives": "SI table (Article Table 1 and DataSheet2.xlsx)",
+        "licence": "CC BY (article); GEO terms",
+        "disclosure_or_restrictions": "Steady-state snapshots only across 6 distinct conditions."
+      }
+    }
+  },
+  "https://www.omicsdi.org/dataset/geo/GSE90792": {
+    "slug": "valgepea-2017-cauto-atp-homeostasis",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium autoethanogenum",
+        "strain_id": "DSM 10061 / wild type",
+        "medium_composition": "Defined gas-fermentation medium",
+        "scale_and_vessel": "Bench-scale gas chemostats",
+        "operating_mode": "Chemostat (steady state)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Gas-liquid mass transfer settings producing 4 steady-state biomass levels",
+        "n_runs": "12 transcriptomes across 4 biomass levels",
+        "n_conditions": "4 biomass levels",
+        "replicates_per_condition": "3 replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (12 samples on GEO) plus metabolomics described in study",
+        "tank_signals": "Gas-liquid transfer rates (location of full table unconfirmed)",
+        "outcome_variables": "Metabolic shift and acetyl-CoA depletion at highest biomass",
+        "pairing_and_clock": "Condition-level steady states"
+      },
+      "controls": {
+        "within_study_control": "Lowest biomass baseline condition",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "GEO transcriptomics"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE90792",
+        "primary_url": "https://www.omicsdi.org/dataset/geo/GSE90792",
+        "paper": "Valgepea et al. 2017, Cell Systems, PMID 28527885",
+        "where_outcome_lives": "Unverified (physiology table location not confirmed)",
+        "licence": "Not stated on GEO record",
+        "disclosure_or_restrictions": "Exact location of the physiology table could not be confirmed."
+      }
+    }
+  },
+  "https://link.springer.com/doi/10.1186/s13068-018-1052-9": {
+    "slug": "valgepea-2018-cauto-gas-mixes",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium autoethanogenum",
+        "strain_id": "DSM 10061",
+        "medium_composition": "Defined medium fed CO, high-H2 CO or syngas",
+        "scale_and_vessel": "Bench-scale gas chemostats (24 steady states)",
+        "operating_mode": "Chemostat (steady state)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Three gas mixes (CO, high-H2 CO, syngas) across steady states",
+        "n_runs": "24 steady states (~12 with DIA proteome)",
+        "n_conditions": "3 gas mixes",
+        "replicates_per_condition": "Multiple steady states per gas mix"
+      },
+      "readouts": {
+        "cell_state_modality": "DIA proteomics (PXD008367) and intracellular metabolome",
+        "tank_signals": "Gas uptake and production rates, carbon balances",
+        "outcome_variables": "Specific ethanol and byproduct production rates",
+        "pairing_and_clock": "Run-level steady states; partial proteome coverage (~12/24)"
+      },
+      "controls": {
+        "within_study_control": "CO-only reference steady states",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "PRIDE proteome plus SI metabolome tables"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.1186/s13068-018-1052-9; PRIDE PXD008367",
+        "primary_url": "https://link.springer.com/doi/10.1186/s13068-018-1052-9",
+        "paper": "Valgepea et al. 2018, Biotechnology for Biofuels 11:55",
+        "where_outcome_lives": "Figure only and SI tables (Additional files 1, 2, 4)",
+        "licence": "CC BY 4.0 (article with CC0 data waiver)",
+        "disclosure_or_restrictions": "Proteome covers only ~12 of 24 steady states; many rates are plotted."
+      }
+    }
+  },
+  "https://www.omicsdi.org/dataset/pride/PXD048075": {
+    "slug": "liew-2024-cauto-evolved-washout",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium autoethanogenum",
+        "strain_id": "DSM 19630 parental and evolved lineages A, D, E, G",
+        "medium_composition": "Defined autotrophic gas medium",
+        "scale_and_vessel": "Bench-scale gas chemostats (11 runs)",
+        "operating_mode": "Chemostat"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Adaptive laboratory evolution lineages pushed across increasing dilution rates",
+        "n_runs": "11",
+        "n_conditions": "5 strains across dilution rates",
+        "replicates_per_condition": "Steady-state runs per strain"
+      },
+      "readouts": {
+        "cell_state_modality": "DIA proteomics (PXD048075, PXD048143) and metabolomics",
+        "tank_signals": "Dilution rates and gas rates in paper",
+        "outcome_variables": "Two washout dilution limits (parental D = 0.70/d; Evolved D at D = 1.00/d)",
+        "pairing_and_clock": "Run-level steady-state comparison; washout limits in text"
+      },
+      "controls": {
+        "within_study_control": "Parental DSM 19630 chemostats",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "PRIDE raw/processed MS and SI Table S1"
+      },
+      "access": {
+        "accession_or_url": "PRIDE PXD048075, PXD048143; PMC10990044",
+        "primary_url": "https://www.omicsdi.org/dataset/pride/PXD048075",
+        "paper": "Liew / Valgepea group 2024, Microbial Biotechnology",
+        "where_outcome_lives": "Paper text and SI Table S1",
+        "licence": "CC BY 4.0 (article)",
+        "disclosure_or_restrictions": "Only 5 strains and 2 washouts, documented in article text."
+      }
+    }
+  },
+  "https://www.omicsdi.org/dataset/pride/PXD062027": {
+    "slug": "valgepea-2025-cauto-reverse-engineered",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium autoethanogenum",
+        "strain_id": "JA1-1, LAbrini, RE1, RE2, RE3 (reverse-engineered ALE mutants)",
+        "medium_composition": "Defined syngas chemostat medium",
+        "scale_and_vessel": "Bench-scale gas chemostats (15 steady states)",
+        "operating_mode": "Chemostat (steady state)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Reverse-engineered ALE mutations across 5 strains",
+        "n_runs": "15",
+        "n_conditions": "5 strains",
+        "replicates_per_condition": "3 steady states per strain"
+      },
+      "readouts": {
+        "cell_state_modality": "DIA proteomics (1 proteome per run on PRIDE)",
+        "tank_signals": "Per-run gas uptake and flux rates in SI",
+        "outcome_variables": "Specific growth and product fluxes",
+        "pairing_and_clock": "Run-level steady-state snapshot (1 proteome per run)"
+      },
+      "controls": {
+        "within_study_control": "Parental JA1-1 / LAbrini reference steady states",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "PRIDE MS files and SI Tables S1 to S6"
+      },
+      "access": {
+        "accession_or_url": "PRIDE PXD062027, PXD047330; PMC12335938",
+        "primary_url": "https://www.omicsdi.org/dataset/pride/PXD062027",
+        "paper": "Valgepea group 2025, Microbial Biotechnology",
+        "where_outcome_lives": "SI table (Tables S1 to S6) and paper text",
+        "licence": "Not stated on opened pages",
+        "disclosure_or_restrictions": "One proteome per run across 5 strains."
+      }
+    }
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3389018": {
+    "slug": "stevens-2012-lplantarum-29-conditions",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Lactiplantibacillus plantarum",
+        "strain_id": "WCFS1",
+        "medium_composition": "Chemically defined medium with varied amino acids and NaCl",
+        "scale_and_vessel": "0.5 L pH-controlled batch fermenters (29 runs)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Factorial design over temperature, salt (0.3 M NaCl), pH, amino acids and oxygen",
+        "n_runs": "29",
+        "n_conditions": "24 to 29 fermentation conditions",
+        "replicates_per_condition": "Two-colour loop comparison design (56 arrays)"
+      },
+      "readouts": {
+        "cell_state_modality": "Two-colour DNA microarrays (56 arrays on GEO)",
+        "tank_signals": "pH and temperature setpoints",
+        "outcome_variables": "Maximum growth rate (mu_max) and OD_max in Table 1",
+        "pairing_and_clock": "One sample per fermentation (no time course)"
+      },
+      "controls": {
+        "within_study_control": "Standard reference condition in the two-colour loop design",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Two-colour ratio microarrays on GEO"
+      },
+      "access": {
+        "accession_or_url": "PMC3389018; GEO GSE31076",
+        "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3389018",
+        "paper": "Stevens / Bron / Kleerebezem et al. 2012, PLoS ONE",
+        "where_outcome_lives": "Paper Table 1 (FermDB organic acids unconfirmed)",
+        "licence": "CC BY (PLoS ONE); GEO terms",
+        "disclosure_or_restrictions": "Organic acid data linked to FermDB platform whose availability is unconfirmed."
+      }
+    }
+  },
+  "https://www.omicsdi.org/dataset/geo/GSE72042": {
+    "slug": "dijkstra-2016-llactis-three-strains",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Lactococcus lactis",
+        "strain_id": "IL1403, KF147 and SK11",
+        "medium_composition": "Standard L. lactis fermentation media across 12 conditions",
+        "scale_and_vessel": "Lab-scale fermentations (36 runs)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "12 fermentation conditions followed by heat and oxidative stress survival assays",
+        "n_runs": "36 (32 arrays each in GEO for IL1403 and KF147)",
+        "n_conditions": "12 conditions x 3 strains",
+        "replicates_per_condition": "Biological replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "Transcriptomics (GEO GSE72042, GSE72043)",
+        "tank_signals": "Fermentation condition metadata",
+        "outcome_variables": "Post-fermentation survival under heat and oxidative stress",
+        "pairing_and_clock": "Single harvest transcriptome paired with stress survival"
+      },
+      "controls": {
+        "within_study_control": "Baseline unstressed fermentation condition per strain",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "GEO processed transcriptomes"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE72042, GSE72043",
+        "primary_url": "https://www.omicsdi.org/dataset/geo/GSE72042",
+        "paper": "Dijkstra et al. 2016, Scientific Reports, PMC5156439",
+        "where_outcome_lives": "SI table (expected in Scientific Reports SI; unconfirmed)",
+        "licence": "Not stated on opened pages",
+        "disclosure_or_restrictions": "SK11 accession not confirmed; outcome is lab stress survival rather than tank failure."
+      }
+    }
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5975590": {
+    "slug": "sedlar-2018-cbeijerinckii-abe",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium beijerinckii",
+        "strain_id": "NRRL B-598",
+        "medium_composition": "Glucose TYA / ABE fermentation medium",
+        "scale_and_vessel": "Bench-scale anaerobic bioreactors (3 runs)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Natural metabolic switch from acidogenesis to solventogenesis (ABE)",
+        "n_runs": "3",
+        "n_conditions": "1 regime across 6 time points",
+        "replicates_per_condition": "3 biological replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (6 time points x 3 replicates in SRA; cytometry plotted only)",
+        "tank_signals": "pH, OD, glucose, acids and solvents plotted in Figure 1",
+        "outcome_variables": "Acetone, butanol and ethanol solvent profiles and glucose uptake rates",
+        "pairing_and_clock": "6 matched time points; process curves only plotted"
+      },
+      "controls": {
+        "within_study_control": "Early acidogenic time point",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw RNA-seq reads on SRA (mixed project SRP033480)"
+      },
+      "access": {
+        "accession_or_url": "PMC5975590; SRA SRP033480",
+        "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5975590",
+        "paper": "Sedlar et al. 2018, BMC Genomics 19:415",
+        "where_outcome_lives": "Figure only (Figure 1) and Table 1",
+        "licence": "CC BY 4.0 (article); SRA terms",
+        "disclosure_or_restrictions": "SRA project mixes genome and RNA-seq studies; process and cytometry data are plotted only."
+      }
+    }
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3878961/": {
+    "slug": "wiegand-2013-blicheniformis-protease",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Bacillus licheniformis",
+        "strain_id": "MW3 delta-spo (DSM13 derivative) carrying subtilisin plasmid",
+        "medium_composition": "Industrial-style fed-batch enzyme production medium",
+        "scale_and_vessel": "Lab / industrial-style fed-batch bioreactors (3 runs)",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Five fermentation stages from growth through enzyme production",
+        "n_runs": "3 (fermentations L, R, M)",
+        "n_conditions": "1 fed-batch regime across 5 stages",
+        "replicates_per_condition": "3 replicate fermentations"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (20 datasets on SRA) and 2D gel proteomics (Voigt 2013)",
+        "tank_signals": "Process variables plotted for fermentation L in Figure 1",
+        "outcome_variables": "Normalised protease activity curve (percentage of max, run L only)",
+        "pairing_and_clock": "5 sampled process stages; outcomes plotted only for one run"
+      },
+      "controls": {
+        "within_study_control": "Early exponential growth stage",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on SRA; normalised activity percentage in Figure 1"
+      },
+      "access": {
+        "accession_or_url": "PMC3878961; SRA SRP018744",
+        "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3878961/",
+        "paper": "Wiegand et al. 2013, BMC Genomics 14:667; Voigt et al. 2013, Microb Cell Fact 12:120",
+        "where_outcome_lives": "Figure only (run L percentage curve; R and M not shown)",
+        "licence": "CC BY (BMC articles); SRA terms",
+        "disclosure_or_restrictions": "Protease activity shown only as a normalised curve for one of the 3 runs."
+      }
+    }
+  },
+  "https://link.springer.com/10.1186/s13068-024-02554-w": {
+    "slug": "davin-2024-cauto-more-hydrogen",
+    "organism_group": "Other bacteria",
+    "organism_tags": [
+      "Other bacteria"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium autoethanogenum",
+        "strain_id": "DSM 19630",
+        "medium_composition": "Defined gas chemostat medium with elevated H2:CO ratio",
+        "scale_and_vessel": "Bench-scale gas chemostats (6 runs)",
+        "operating_mode": "Chemostat"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Two gas H2:CO ratios",
+        "n_runs": "6",
+        "n_conditions": "2",
+        "replicates_per_condition": "3"
+      },
+      "readouts": {
+        "cell_state_modality": "Global proteome, lysine-acetylation PTMs and intracellular metabolome",
+        "tank_signals": "Per-sample chemostat process data in Additional files",
+        "outcome_variables": "Biomass and titres (nearly constant across both conditions)",
+        "pairing_and_clock": "Sample-paired omics and process values in article additional files"
+      },
+      "controls": {
+        "within_study_control": "Baseline lower-H2 gas condition (3 chemostats)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Processed tables in article additional files (no PRIDE accession found)"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.1186/s13068-024-02554-w",
+        "primary_url": "https://link.springer.com/10.1186/s13068-024-02554-w",
+        "paper": "Davin, Thompson, Hettich et al. 2024, Biotechnology for Biofuels and Bioproducts 17:119",
+        "where_outcome_lives": "SI table (article Additional files)",
+        "licence": "CC BY (BMC article)",
+        "disclosure_or_restrictions": "No proteome repository accession found; low outcome variance between conditions."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJNA293671": {
+    "slug": "pakula-2016-treesei-protein-load",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Trichoderma reesei",
+        "strain_id": "6 engineered strains (3 protein producers Cel4d, CutCBHd, LipPr4d and 3 matched controls)",
+        "medium_composition": "Cellobiose / cellulose-derived sugar medium",
+        "scale_and_vessel": "0.9 L Sartorius Q plus bioreactors (18 runs)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Three heterologous protein expression loads vs matched parent controls",
+        "n_runs": "18",
+        "n_conditions": "6 strains",
+        "replicates_per_condition": "3 bioreactor replicates per strain"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (72 runs at 16, 24, 40 and 64 h)",
+        "tank_signals": "OUR, CER, CDW, sugars, glycerol, ethanol across 6 time points (16 to 112 h)",
+        "outcome_variables": "Extracellular protein, lipase (degraded after 40 h) and cutinase activity",
+        "pairing_and_clock": "Shared strain_time_replicate ID; RNA-seq up to 64 h forecasts 88 and 112 h outcomes"
+      },
+      "controls": {
+        "within_study_control": "3 matched non-producing control strains paired with the 3 producers",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on ENA; pre-averaged and CDW-normalised cultivation tables in xlsx"
+      },
+      "access": {
+        "accession_or_url": "ENA PRJNA293671; Additional file 2 xlsx (9.4 MB)",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA293671",
+        "paper": "Pakula et al. 2016, Biotechnology for Biofuels 9, DOI 10.1186/s13068-016-0547-5",
+        "where_outcome_lives": "SI table (Additional file 2, sheets T1 and T2)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Batch only; 6 strains so strain-level holdouts have few units."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-GEOD-18489": {
+    "slug": "nieselt-2010-scoelicolor-stream",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Streptomyces coelicolor",
+        "strain_id": "A3(2) M145 (M145E) and glnK deletion mutant",
+        "medium_composition": "Defined medium undergoing phosphate or glutamate depletion",
+        "scale_and_vessel": "Bench-scale fermenters (5 runs)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Phosphate vs glutamate nutrient depletion and glnK deletion",
+        "n_runs": "5 (F199, F201, F202, F357, F455)",
+        "n_conditions": "3 nutrient/genotype regimes",
+        "replicates_per_condition": "1 to 2 runs per regime"
+      },
+      "readouts": {
+        "cell_state_modality": "Microarrays (~101 arrays across GSE18489, GSE30569, GSE30570)",
+        "tank_signals": "Online/offline cultivation table on FAIRDOMHub for run F199 only",
+        "outcome_variables": "Antibiotic production and aerial mycelium (lost in glnK mutant)",
+        "pairing_and_clock": "Dense within-run time series; tabulated outcomes only for F199"
+      },
+      "controls": {
+        "within_study_control": "Pre-depletion exponential phase and WT M145 runs",
+        "cross_study_anchor": "Shares M145 chassis with Sulheim 2020 (next entry)",
+        "normalization_state": "GEO / ArrayExpress arrays; FAIRDOMHub xls"
+      },
+      "access": {
+        "accession_or_url": "ArrayExpress E-GEOD-18489; GEO GSE30569, GSE30570; FAIRDOMHub 826/827",
+        "primary_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-GEOD-18489",
+        "paper": "Nieselt et al. 2010, BMC Genomics 11:10; Waldvogel et al. 2011",
+        "where_outcome_lives": "Deposit table (F199 on FAIRDOMHub) and figures (other runs)",
+        "licence": "GEO public; FAIRDOMHub licence not specified",
+        "disclosure_or_restrictions": "Only 5 runs; tabulated cultivation data confirmed only for F199."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132487": {
+    "slug": "sulheim-2020-scoelicolor-m145-m1152",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Streptomyces coelicolor",
+        "strain_id": "A3(2) M145 (wild type) vs M1152 (biosynthetic cluster-deleted host)",
+        "medium_composition": "Defined glucose and glutamate fermentation medium",
+        "scale_and_vessel": "Bench-scale batch fermenters (6 runs)",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Wild type vs cluster-deleted M1152 host across batch growth and stationary phase",
+        "n_runs": "6 (3 per strain)",
+        "n_conditions": "2 strains",
+        "replicates_per_condition": "3 batch fermentations per strain"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (54 runs: GSE132487, GSE132488) and proteomics (PXD013178)",
+        "tank_signals": "Estimated CDW, growth rate, glucose and glutamate uptake (strain means in SI)",
+        "outcome_variables": "RED, ACT and germicidin production (antibiotic curves in figures)",
+        "pairing_and_clock": "Condition-paired time series across RNA-seq and proteomics"
+      },
+      "controls": {
+        "within_study_control": "Wild-type M145 triplicate fermentations",
+        "cross_study_anchor": "Shares M145 chassis with STREAM time series (Nieselt 2010)",
+        "normalization_state": "Raw RNA-seq on GEO; PRIDE CC0 proteome; strain means in SI PDF"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE132487, GSE132488; PRIDE PXD013178",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132487",
+        "paper": "Sulheim et al. 2020, iScience 23:101525",
+        "where_outcome_lives": "SI PDF (strain means) and figures (antibiotic values)",
+        "licence": "CC BY 4.0 (article); CC0 (PRIDE)",
+        "disclosure_or_restrictions": "Two strains and 6 runs; antibiotic curves are in figures."
+      }
+    }
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020361/": {
+    "slug": "veiter-2020-pchrysogenum-14-fedbatches",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Single cell"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": false,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Penicillium chrysogenum",
+        "strain_id": "Penicillin production strain",
+        "medium_composition": "Penicillin fed-batch medium",
+        "scale_and_vessel": "Bench-scale fed-batch bioreactors (14 runs)",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "DoE over power input (P/V), substrate uptake rate (qs) and dissolved oxygen (dO2)",
+        "n_runs": "14",
+        "n_conditions": "DoE matrix (including low-O2 / high-qs LHL failure condition)",
+        "replicates_per_condition": "DoE design"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry morphology (pellet size, compactness, viable layer; run averages only)",
+        "tank_signals": "Per-run P/V, qs and dO2 in Table 1",
+        "outcome_variables": "Mean specific penicillin productivity qP (near-zero 0.02 in LHL run vs 0.13 to 0.48 g/g/d)",
+        "pairing_and_clock": "Run-level averages in Tables 1 and 2; time courses only in figures"
+      },
+      "controls": {
+        "within_study_control": "DoE centre runs",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Run-level summary means with SD in paper tables"
+      },
+      "access": {
+        "accession_or_url": "PMC7020361 (Article Tables 1 and 2)",
+        "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020361/",
+        "paper": "Veiter et al. 2020, Microbial Cell Factories 19:33",
+        "where_outcome_lives": "Paper text / Tables 1 and 2 (raw data on request)",
+        "licence": "CC BY 4.0 (article)",
+        "disclosure_or_restrictions": "Only run-level averages are public; raw cytometry and time series are on request."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24212": {
+    "slug": "douma-2011-pchrysogenum-decline",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Penicillium chrysogenum",
+        "strain_id": "High-producing industrial strain",
+        "medium_composition": "Ethanol-limited defined chemostat medium",
+        "scale_and_vessel": "Bench-scale chemostats (6 runs total; 2 arrayed + 1 sub-culture)",
+        "operating_mode": "Chemostat (long-term, up to 500 h)"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Spontaneous long-term production degeneration (~22 generations)",
+        "n_runs": "2 arrayed chemostats (+ sub-culture)",
+        "n_conditions": "1 degeneration trajectory",
+        "replicates_per_condition": "2 replicate chemostats"
+      },
+      "readouts": {
+        "cell_state_modality": "Microarrays (9 arrays at 75, 200, 350 and 500 h); metabolome plotted in PDF",
+        "tank_signals": "Per-chemostat mu_max and qP summary in Table 1",
+        "outcome_variables": "Penicillin specific productivity qP (fell >10-fold over ~22 generations)",
+        "pairing_and_clock": "4 time points per run; qP time courses only in figures"
+      },
+      "controls": {
+        "within_study_control": "75 h early peak-production baseline",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "GEO microarray values and Additional file 2 xls"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE24212",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24212",
+        "paper": "Douma et al. 2011, BMC Systems Biology 5:132",
+        "where_outcome_lives": "Figure only (qP curves) and Table 1 summary",
+        "licence": "CC BY 2.0 (article); GEO public",
+        "disclosure_or_restrictions": "Only 2 runs arrayed; time-resolved qP is plotted in figures."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30458": {
+    "slug": "arvas-2011-treesei-rutc30-chemostats",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Trichoderma reesei",
+        "strain_id": "Rut-C30",
+        "medium_composition": "Lactose-limited defined medium",
+        "scale_and_vessel": "Bench-scale chemostats (9 steady states)",
+        "operating_mode": "Chemostat (steady state)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "3 steady-state growth / dilution conditions",
+        "n_runs": "9",
+        "n_conditions": "3",
+        "replicates_per_condition": "3"
+      },
+      "readouts": {
+        "cell_state_modality": "Microarray transcriptomics (9 arrays on GEO)",
+        "tank_signals": "Chemostat characteristics in PDF Table S1",
+        "outcome_variables": "Specific extracellular protein production rate",
+        "pairing_and_clock": "Steady-state simultaneous measurement (no forecast horizon)"
+      },
+      "controls": {
+        "within_study_control": "3 conditions across Rut-C30 replicates",
+        "cross_study_anchor": "Shares Rut-C30 chassis with Poggi-Parodi 2014",
+        "normalization_state": "GEO processed microarrays"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE30458",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30458",
+        "paper": "Arvas et al. 2011, BMC Genomics 12:616",
+        "where_outcome_lives": "SI PDF (Supplementary Table 1)",
+        "licence": "CC BY 2.0 (article); GEO public",
+        "disclosure_or_restrictions": "Cultivation table sits inside a PDF; steady state only."
+      }
+    }
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4279801/": {
+    "slug": "poggi-parodi-2014-treesei-ng14-rutc30",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Trichoderma reesei",
+        "strain_id": "NG14 and Rut-C30",
+        "medium_composition": "Lactose fed-batch induction medium",
+        "scale_and_vessel": "Bench-scale fed-batch bioreactors (4 arrayed runs)",
+        "operating_mode": "Fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Lactose induction across NG14 vs Rut-C30 (plus companion feed-mix set GSE82287)",
+        "n_runs": "4 (plus companion set)",
+        "n_conditions": "2 strains",
+        "replicates_per_condition": "2 runs per strain (1 NG14 run had a pump failure after 24 h)"
+      },
+      "readouts": {
+        "cell_state_modality": "Microarrays (32 arrays GSE60908, ratios to t0) and companion RNA-seq (36 runs GSE82287)",
+        "tank_signals": "Cultivation plots in Figure 1 and Figure S1",
+        "outcome_variables": "Biomass, lactose uptake and cellulase production (in figures)",
+        "pairing_and_clock": "First 24 h kinetic time course; outcomes plotted in figures"
+      },
+      "controls": {
+        "within_study_control": "Time-zero pre-induction reference (arrays are ratios to t0)",
+        "cross_study_anchor": "Shares Rut-C30 chassis with Arvas 2011",
+        "normalization_state": "Ratio to time zero (microarrays); companion RNA-seq on GEO"
+      },
+      "access": {
+        "accession_or_url": "PMC4279801; GEO GSE60908, GSE82287",
+        "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4279801/",
+        "paper": "Poggi-Parodi et al. 2014, Biotechnol Biofuels 7:173; Pirayre et al. 2020",
+        "where_outcome_lives": "Figure only (Figure 1 and Figure S1)",
+        "licence": "CC BY 4.0 (articles); GEO public",
+        "disclosure_or_restrictions": "Only 4 arrayed runs; outcomes in figures; ratio-to-t0 normalisation."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240471": {
+    "slug": "stegmuller-2024-salbidoflavus-nybomycin",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Not stated / mixed",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Streptomyces albidoflavus",
+        "strain_id": "J1074 Del14 engineered nybomycin lineage (5 to 6 genotypes)",
+        "medium_composition": "Production medium (format not listed in GEO record)",
+        "scale_and_vessel": "Culture format not stated in GEO record",
+        "operating_mode": "Batch (3 time points: 12, 46, 70 h)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Sequential metabolic engineering edits across 5 strains",
+        "n_runs": "45 samples (5 strains x 3 time points x 3 replicates)",
+        "n_conditions": "5 engineered strains",
+        "replicates_per_condition": "3"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (45 samples on GEO)",
+        "tank_signals": "None in GEO record",
+        "outcome_variables": "Nybomycin titres (in paper figures, not opened)",
+        "pairing_and_clock": "3 time points (growth, early and late production); titres not in record"
+      },
+      "controls": {
+        "within_study_control": "Parent / early-round strain in engineering series",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "GEO RNA-seq deposit"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE240471",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240471",
+        "paper": "Stegmüller et al. 2024, Metabolic Engineering 81:123-143",
+        "where_outcome_lives": "Paper figures (not opened)",
+        "licence": "GEO public; article CC BY per Europe PMC",
+        "disclosure_or_restrictions": "Titres and culture vessel format not listed in GEO; paper could not be opened."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJNA1151243": {
+    "slug": "connell-2025-fusarium-venenatum-variants",
+    "organism_group": "Fungi and Streptomyces",
+    "organism_tags": [
+      "Fungi and Streptomyces"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Not stated / mixed",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Fusarium venenatum",
+        "strain_id": "A3/5 wild type and commercial colonial (C-variant) isolates",
+        "medium_composition": "Isolates sampled from commercial continuous mycoprotein fermentation",
+        "scale_and_vessel": "Commercial continuous isolates characterized in lab (no fermenter logs)",
+        "operating_mode": "Isolate panel (from continuous commercial runs)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Spontaneous colonial C-variant takeover vs post-fermentation WT and reference WT",
+        "n_runs": "25 genome isolates; 50 RNA-seq runs",
+        "n_conditions": "C-variants vs post-fermentation WT vs reference WT",
+        "replicates_per_condition": "6 C-variants, 6 post-fermentation WT plus reference"
+      },
+      "readouts": {
+        "cell_state_modality": "Whole-genome sequencing (26 runs) and RNA-seq (50 runs)",
+        "tank_signals": "None (no process logs from the fermenter)",
+        "outcome_variables": "C-variant phenotype label (morphological takeover) and lab growth rates",
+        "pairing_and_clock": "No fermenter time series; isolate-level comparison only"
+      },
+      "controls": {
+        "within_study_control": "Reference A3/5 WT and post-fermentation WT isolates",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw WGS and RNA-seq reads on ENA/SRA"
+      },
+      "access": {
+        "accession_or_url": "ENA PRJNA1151243",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA1151243",
+        "paper": "Connell et al. 2025, Fungal Biology and Biotechnology",
+        "where_outcome_lives": "Phenotype labels in ENA sample titles; growth rates in paper/SI",
+        "licence": "CC BY-NC-ND (article); SRA reads public",
+        "disclosure_or_restrictions": "No time series or process logs from the commercial fermenter."
+      }
+    }
+  },
+  "https://github.com/Andy-Ball-Lab/j.watres.2025.123548": {
+    "slug": "krohn-2025-glycerol-sludge-reactors",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed anaerobic digester community (primary and waste activated sludge)",
+        "strain_id": "Mixed sludge microbiome",
+        "medium_composition": "Sewage sludge with glycerol overload shock",
+        "scale_and_vessel": "6 lab-scale CSTR anaerobic digesters (AD1 to AD6)",
+        "operating_mode": "Continuous (24 weeks, ~166 days)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Glycerol overload shock in 3 reactors (acidification then week-14 recovery foaming) vs 3 controls",
+        "n_runs": "6 (3 treated, 3 controls)",
+        "n_conditions": "2 (shocked vs control)",
+        "replicates_per_condition": "3 reactors per arm"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicons (215 samples), 16 metagenomes and metabolomics",
+        "tank_signals": "Daily gas flow, pH, CH4 %, VFAs (acetic to hexanoic) and alcohols in masterdataProject1C.csv",
+        "outcome_variables": "Acidification (pH 5.8, VFA 4420 mg/L, gas drop) and week-14 foaming",
+        "pairing_and_clock": "Shared Date and reactor ID joining daily process masterdata to weekly-ish 16S"
+      },
+      "controls": {
+        "within_study_control": "3 stable unshocked control reactors run in parallel",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Phyloseq 16S object and raw CSV on GitHub; raw reads on SRA PRJNA1190629"
+      },
+      "access": {
+        "accession_or_url": "GitHub Andy-Ball-Lab/j.watres.2025.123548; SRA PRJNA1190629",
+        "primary_url": "https://github.com/Andy-Ball-Lab/j.watres.2025.123548",
+        "paper": "Krohn et al. 2025, Water Research 281:123548",
+        "where_outcome_lives": "Deposit table (GitHub data/masterdataProject1C.csv)",
+        "licence": "None stated. Ask the authors before reusing.",
+        "disclosure_or_restrictions": "GitHub repository has no licence file: contact authors before reuse. Only 3 failing reactors."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1101514": {
+    "slug": "santinello-2024-italy-biogas",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Full-scale biogas microbiome (529 reconstructed MAGs)",
+        "strain_id": "Mixed industrial anaerobic communities",
+        "medium_composition": "Full-scale Italian biogas plant feedstocks",
+        "scale_and_vessel": "6 industrial full-scale CSTR biogas reactors",
+        "operating_mode": "Continuous (18 months)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Operational fluctuations including SOR acidification (VFA 9372 mg/L) and ERP temperature drop",
+        "n_runs": "6 plants (58 metagenome runs)",
+        "n_conditions": "6 full-scale plants over 10 sampling points",
+        "replicates_per_condition": "10 longitudinal samples per plant"
+      },
+      "readouts": {
+        "cell_state_modality": "Genome-resolved metagenomics (58 SRA runs, 529 MAGs)",
+        "tank_signals": "Operational and chemical tables (Tables S1, S3, S5)",
+        "outcome_variables": "Souring / acidification event (VFA 9372 mg/L) and engine failure temperature drop",
+        "pairing_and_clock": "Sample-paired roughly every 2 months (too coarse for fast events)"
+      },
+      "controls": {
+        "within_study_control": "Stable plants and stable periods across the 6 plants",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on SRA; operational tables in paper SI"
+      },
+      "access": {
+        "accession_or_url": "NCBI BioProject PRJNA1101514",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1101514",
+        "paper": "Santinello et al. 2024, Chemical Engineering Journal",
+        "where_outcome_lives": "SI table (Tables S1, S3, S5)",
+        "licence": "Not stated on UniPD copy",
+        "disclosure_or_restrictions": "Roughly 2 months between samples, so short disturbances fall in the gaps."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA723176": {
+    "slug": "singh-2021-swedish-biogas",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Acetogenic community (FTHFS marker gene) in full-scale biogas digesters",
+        "strain_id": "Mixed commercial digester communities",
+        "medium_composition": "Commercial Swedish biogas plant substrates",
+        "scale_and_vessel": "11 full-scale digesters across 6 commercial plants (C1 to C6)",
+        "operating_mode": "Continuous (commercial)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Real commercial disturbances (1 major VFA spike ~17 g/L plus minor VFA accumulations)",
+        "n_runs": "11 reactors (391 samples)",
+        "n_conditions": "Stable, disturbed and recovery periods across 6 plants",
+        "replicates_per_condition": "32 to 84 samples per plant"
+      },
+      "readouts": {
+        "cell_state_modality": "FTHFS functional-gene amplicon sequencing (391 runs; single marker, not 16S)",
+        "tank_signals": "Per-sample operator process data in Frontiers supplement",
+        "outcome_variables": "Major VFA/ammonia disturbance (VFA 17 g/L, NH4-N > 6 g/L) and minor VFA spikes",
+        "pairing_and_clock": "Per-sample paired process table; disturbance-centred uneven sampling cadence"
+      },
+      "controls": {
+        "within_study_control": "Stable operating periods within each plant",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw amplicons on NCBI; operator process tables in SI"
+      },
+      "access": {
+        "accession_or_url": "NCBI BioProject PRJNA723176",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA723176",
+        "paper": "Singh et al. 2021, Frontiers in Microbiology 12:700256",
+        "where_outcome_lives": "SI table (Frontiers supplementary material)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Single functional gene marker (FTHFS) and uneven pre-event sampling density."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803944": {
+    "slug": "berninghaus-2022-sludge-fog-shocks",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed anaerobic digester community (municipal sludge + FOG)",
+        "strain_id": "Mixed sludge community",
+        "medium_composition": "Municipal sludge with fat, oil and grease (FOG) shock loads",
+        "scale_and_vessel": "3 lab-scale sludge digesters (over 335 days)",
+        "operating_mode": "Continuous with shock pulses"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Moderate single, large single and repeated FOG shocks (5 failing, 8 non-failing)",
+        "n_runs": "3 reactors (128 16S runs across 3 BioProjects)",
+        "n_conditions": "Failing vs non-failing FOG shock regimes",
+        "replicates_per_condition": "Repeated shock episodes"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicon sequencing (128 runs across PRJNA803944, PRJNA804324, PRJNA804334)",
+        "tank_signals": "Plotted in companion paywalled paper (J. Cleaner Production)",
+        "outcome_variables": "5 failure shocks and 8 non-failure shocks (recovery 27 to 43 days)",
+        "pairing_and_clock": "Alignment unverified because papers are paywalled"
+      },
+      "controls": {
+        "within_study_control": "Non-failing moderate FOG shocks",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw 16S reads on SRA"
+      },
+      "access": {
+        "accession_or_url": "NCBI PRJNA803944, PRJNA804324, PRJNA804334",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803944",
+        "paper": "Berninghaus and Radniecki 2022, Bioresour Technol 359:127400 & J Clean Prod 362:132447",
+        "where_outcome_lives": "Paywalled paper figures (no tabulated deposit found)",
+        "licence": "Not stated (paywalled papers; SRA public)",
+        "disclosure_or_restrictions": "Papers are paywalled; sample-to-process alignment could not be verified."
+      }
+    }
+  },
+  "https://doi.org/10.1186/s13068-018-1195-8": {
+    "slug": "calusinska-2018-20-fullscale-digesters",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Bacteria and archaea in mesophilic digesters",
+        "strain_id": "Mixed industrial AD communities",
+        "medium_composition": "Farm, biowaste, municipal solid waste and sewage sludge feedstocks",
+        "scale_and_vessel": "20 full-scale commercial digesters (Belgium and Luxembourg)",
+        "operating_mode": "Continuous (monthly for 1 year)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Seasonal and feedstock variation across 20 healthy full-scale plants",
+        "n_runs": "20 plants",
+        "n_conditions": "4 plant/feedstock types",
+        "replicates_per_condition": "12 monthly samples per plant"
+      },
+      "readouts": {
+        "cell_state_modality": "16S OTU sequences (GenBank) and OTU abundance table (no raw reads)",
+        "tank_signals": "Per-sample reactor chemistry in Additional file 2 Table S1",
+        "outcome_variables": "Normal seasonal stability (no overt failures reported)",
+        "pairing_and_clock": "Monthly paired chemistry and OTU abundance per plant"
+      },
+      "controls": {
+        "within_study_control": "Healthy baseline distribution across 20 plants",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "OTU abundance table (Table S5); raw reads not deposited"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.1186/s13068-018-1195-8; GenBank KU648407-KU659020",
+        "primary_url": "https://doi.org/10.1186/s13068-018-1195-8",
+        "paper": "Calusinska et al. 2018, Biotechnology for Biofuels 11:196",
+        "where_outcome_lives": "SI table (Additional file 2 Table S1 and Additional file 5 Table S5)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "No failures; only OTU sequences and tables are public (no raw reads)."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928": {
+    "slug": "fischer-2019-german-biogas-ammonia",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing",
+      "Gene activity"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Biogas plant microbiome (Methanoculleus-dominated archaea)",
+        "strain_id": "Full-scale German biogas plant community",
+        "medium_composition": "Commercial biogas plant substrate with high ammonia",
+        "scale_and_vessel": "1 full-scale commercial German biogas plant",
+        "operating_mode": "Continuous (587 days)"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Prolonged ammonia stress (NH4-N up to 5.8 g/L, >4 g/L for ~220 days)",
+        "n_runs": "1 plant",
+        "n_conditions": "1 longitudinal trajectory",
+        "replicates_per_condition": "Monthly sampling over 587 days"
+      },
+      "readouts": {
+        "cell_state_modality": "Monthly 16S (SRS2630618-SRS2630660) plus metagenomes and 6 metatranscriptomes (PRJNA301928)",
+        "tank_signals": "Per-sample physicochemical parameters in main-text Table 1",
+        "outcome_variables": "Ammonia inhibition and reduced methanogenic potential (days 450 to 526)",
+        "pairing_and_clock": "Table S3 maps monthly chemistry to 16S and metatranscriptome accessions"
+      },
+      "controls": {
+        "within_study_control": "Pre-crisis period within the 587-day series",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads split across SRA accessions"
+      },
+      "access": {
+        "accession_or_url": "NCBI PRJNA301928; SRA SRS2630618-SRS2630660",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928",
+        "paper": "Fischer et al. 2019, Microbial Biotechnology, DOI 10.1111/1751-7915.13313",
+        "where_outcome_lives": "Paper Table 1 and Table S3",
+        "licence": "CC BY 4.0 (article)",
+        "disclosure_or_restrictions": "BioProject mixes unrelated rumen/elephant samples; 16S and deep sequencing sit under different accessions."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJEB38353": {
+    "slug": "liu-2022-two-chain-elongation-ml",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed lactate and xylan-fed chain-elongating community",
+        "strain_id": "Mixed community",
+        "medium_composition": "Lactate and xylan feedstock",
+        "scale_and_vessel": "2 lab-scale chain-elongation bioreactors",
+        "operating_mode": "Continuous (varied HRT)"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Hydraulic retention time changes (including transient lactate buildup at 2-day HRT)",
+        "n_runs": "2",
+        "n_conditions": "59 time points per reactor",
+        "replicates_per_condition": "2 reactors"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicons (90 runs) and metagenomes (114 runs on ENA)",
+        "tank_signals": "Full process parameter metadata table (Additional file 10)",
+        "outcome_variables": "Caproate (C6) and caprylate (C8) productivity",
+        "pairing_and_clock": "59 sample-paired time points per reactor"
+      },
+      "controls": {
+        "within_study_control": "Baseline HRT periods across both reactors",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on ENA; ASV table (Additional file 8) and process table (Additional file 10)"
+      },
+      "access": {
+        "accession_or_url": "ENA PRJEB38353",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJEB38353",
+        "paper": "Liu et al. 2022, Microbiome 10:48, DOI 10.1186/s40168-021-01219-2",
+        "where_outcome_lives": "SI table (Additional file 10 and Additional file 8)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Only 2 reactors and no labelled failure events."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA450311": {
+    "slug": "poirier-2018-digesters-ammonia-phenol",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Mesophilic anaerobic digester community",
+        "strain_id": "Mixed AD inoculum",
+        "medium_composition": "Anaerobic batch medium with ammonia (0 to 50 g/L) or phenol (0 to 5 g/L)",
+        "scale_and_vessel": "60 small batch digester bottles",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "10 ammonia doses and 10 phenol doses",
+        "n_runs": "60",
+        "n_conditions": "20 inhibitor concentrations",
+        "replicates_per_condition": "3"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicon sequencing (96 Ion Torrent runs on NCBI)",
+        "tank_signals": "Batch biogas and degradation performance tables in Data in Brief",
+        "outcome_variables": "Graded methanogenic inhibition (20% to 90% drop)",
+        "pairing_and_clock": "Sample-paired over time across 20 dose levels"
+      },
+      "controls": {
+        "within_study_control": "0 g/L uninhibited triplicate control bottles for each series",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw Ion Torrent reads on NCBI"
+      },
+      "access": {
+        "accession_or_url": "NCBI BioProject PRJNA450311",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA450311",
+        "paper": "Poirier et al. 2018, Data in Brief (PMC6141805)",
+        "where_outcome_lives": "SI table / Data in Brief article (not opened)",
+        "licence": "CC BY 4.0 (expected per Data in Brief policy; not verified on page)",
+        "disclosure_or_restrictions": "Batch only and older Ion Torrent sequencing reads."
+      }
+    }
+  },
+  "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2020.604838/full": {
+    "slug": "khafipour-2020-dairy-manure-propionic",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed anaerobic digester community (dairy manure)",
+        "strain_id": "Mixed manure microbiome",
+        "medium_composition": "Dairy manure with propionic acid overload",
+        "scale_and_vessel": "Five 0.5 L semi-continuous digesters",
+        "operating_mode": "Semi-continuous (315 days)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Propionic acid overload (3 treated) vs manure-only feed (2 controls)",
+        "n_runs": "5",
+        "n_conditions": "2",
+        "replicates_per_condition": "3 treated, 2 controls"
+      },
+      "readouts": {
+        "cell_state_modality": "Weekly 16S amplicon sequencing (only 1 SRA accession located: SRR12094968)",
+        "tank_signals": "Not deposited (figures only)",
+        "outcome_variables": "3 induced acidoses (near-cessation of biogas weeks 4 to 7) and recovery",
+        "pairing_and_clock": "Weekly 16S over 315 days; process traces only in paper figures"
+      },
+      "controls": {
+        "within_study_control": "2 parallel manure-only control digesters",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "SRA raw reads (single accession located); raw process data on request"
+      },
+      "access": {
+        "accession_or_url": "Frontiers Bioeng Biotechnol 8:604838; SRA SRR12094968",
+        "primary_url": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2020.604838/full",
+        "paper": "Khafipour et al. 2020, Frontiers in Bioengineering and Biotechnology 8:604838",
+        "where_outcome_lives": "Figure only (raw data on request)",
+        "licence": "CC BY 4.0 (article)",
+        "disclosure_or_restrictions": "Process data are not deposited; only one SRA accession was found."
+      }
+    }
+  },
+  "https://link.springer.com/article/10.1186/s13068-015-0309-9": {
+    "slug": "goux-2015-100l-pilot-acidosis",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Pilot (10 to 100 L)",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed anaerobic digester community",
+        "strain_id": "Mixed community",
+        "medium_composition": "Sugar beet pulp feedstock (overfed vs steady)",
+        "scale_and_vessel": "Four 100 L pilot-scale digesters (3 overfed, 1 steady control)",
+        "operating_mode": "Continuous (pilot)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Sugar beet pulp overfeeding to acidosis, then alkali recovery",
+        "n_runs": "4 (3 overfed, 1 control)",
+        "n_conditions": "2",
+        "replicates_per_condition": "3 overfed, 1 steady control"
+      },
+      "readouts": {
+        "cell_state_modality": "16S OTU sequences (GenBank) and OTU table (6 sampling periods per reactor)",
+        "tank_signals": "Daily pH and weekly solids/ammonium plotted in Figures 2 and 3",
+        "outcome_variables": "3 replicate acidoses (pH 5.2, VFA ~10.6 g/L, CH4 drop) and alkali recovery",
+        "pairing_and_clock": "6 sampling periods per reactor; dense sensor curves only in figures"
+      },
+      "controls": {
+        "within_study_control": "1 steady-state 100 L reference reactor",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "OTU table in Additional file 2; GenBank OTU sequences (no raw reads)"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.1186/s13068-015-0309-9; GenBank KR013288-KR013741",
+        "primary_url": "https://link.springer.com/article/10.1186/s13068-015-0309-9",
+        "paper": "Goux et al. 2015, Biotechnology for Biofuels 8:122",
+        "where_outcome_lives": "Figure only (Figures 2 and 3); OTU tables in Additional file 2",
+        "licence": "CC BY 4.0 (article)",
+        "disclosure_or_restrictions": "Coarse 6 sampling periods; dense sensor data only in figures; OTU sequences only."
+      }
+    }
+  },
+  "https://link.springer.com/article/10.1186/s13068-024-02525-1": {
+    "slug": "otto-2024-80-fullscale-digesters",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Full-scale anaerobic digester communities",
+        "strain_id": "Mixed CSTR, PFR, UASB and two-stage industrial communities",
+        "medium_composition": "Commercial agricultural, biowaste and industrial wastewater feedstocks",
+        "scale_and_vessel": "45 large-scale commercial reactors (DE, AT, NL)",
+        "operating_mode": "Continuous (cross-sectional snapshot)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Cross-plant operational and reactor-design diversity",
+        "n_runs": "80 samples across 45 reactors",
+        "n_conditions": "45 full-scale reactors",
+        "replicates_per_condition": "1 to 2 snapshots per reactor"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicon sequencing (PRJNA1020035)",
+        "tank_signals": "Full chemistry (including FOS/TAC) and operator data in Tables S1 and S2",
+        "outcome_variables": "Steady operational chemistry (no failure events labelled)",
+        "pairing_and_clock": "Per-sample cross-sectional snapshot (no time series)"
+      },
+      "controls": {
+        "within_study_control": "None (cross-plant survey)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw 16S on NCBI; raw chemistry and operator tables in SI"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.1186/s13068-024-02525-1; NCBI PRJNA1020035",
+        "primary_url": "https://link.springer.com/article/10.1186/s13068-024-02525-1",
+        "paper": "Otto et al. 2024, Biotechnology for Biofuels and Bioproducts",
+        "where_outcome_lives": "SI table (Supplementary Tables 1 and 2)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Cross-sectional snapshot only; no time series or failure labels."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/pride/archive/projects/PXD024788": {
+    "slug": "de-vrieze-2021-64-belgian-digesters",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Single cell",
+      "Proteins or metabolites",
+      "Community sequencing"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Full-scale anaerobic digester communities (sludge, agro, Dranco)",
+        "strain_id": "Mixed industrial communities",
+        "medium_composition": "Diverse Belgian plant feedstocks",
+        "scale_and_vessel": "64 full-scale digesters at 63 commercial plants",
+        "operating_mode": "Continuous (single snapshot per plant)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Cross-plant variation across 64 full-scale digesters",
+        "n_runs": "64 digesters",
+        "n_conditions": "64 reactors across 63 plants",
+        "replicates_per_condition": "1 sample per reactor"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry (FR-FCM-Z3RT), 16S (SRP321483), metaproteomics (PXD024788) and metabolomics",
+        "tank_signals": "Plant metadata in Table 1 and SI2 to SI10",
+        "outcome_variables": "Cross-modality fingerprinting comparison (no methane or failure outcomes)",
+        "pairing_and_clock": "Four matched modalities on the exact same single sample per plant"
+      },
+      "controls": {
+        "within_study_control": "None (cross-plant snapshot)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw FCS, SRA 16S and PRIDE MS deposits"
+      },
+      "access": {
+        "accession_or_url": "PRIDE PXD024788; SRA SRP321483; FlowRepository FR-FCM-Z3RT",
+        "primary_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD024788",
+        "paper": "De Vrieze et al. 2021, Water Research (bioRxiv 10.1101/2021.05.28.446109)",
+        "where_outcome_lives": "SI table (Table 1 and SI2 to SI10; no methane/failure outcome)",
+        "licence": "Not stated on preprint; PRIDE open terms",
+        "disclosure_or_restrictions": "Only full-scale single-cell set in the atlas, but one snapshot per plant with no methane or failure data."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA983118": {
+    "slug": "gaspari-2024-manure-ammonia-shocks",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing",
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 5 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Cattle-manure anaerobic digester community",
+        "strain_id": "Mixed manure community",
+        "medium_composition": "Cattle manure with two ammonia shock pulses",
+        "scale_and_vessel": "3 lab-scale replicate CSTR bioreactors",
+        "operating_mode": "Continuous with shock pulses"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Two ammonia shock pulses (shock I no effect; shock II cut CH4 yield by 41%)",
+        "n_runs": "3",
+        "n_conditions": "4 time points (before and after each shock)",
+        "replicates_per_condition": "3 replicate reactors"
+      },
+      "readouts": {
+        "cell_state_modality": "Paper describes metagenomes and metatranscriptomes (24 runs in PRJNA983118 labelled as amplicons)",
+        "tank_signals": "Supporting Information XLSX Tables S1 to S9 (not opened)",
+        "outcome_variables": "Inhibition on shock II (CH4 yield down 41%, VFA to 587 mg/L, ~14-day recovery)",
+        "pairing_and_clock": "4 matched pre/post-shock time points per reactor"
+      },
+      "controls": {
+        "within_study_control": "Pre-shock baseline time point per reactor",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on SRA (metadata mismatch flagged)"
+      },
+      "access": {
+        "accession_or_url": "NCBI BioProject PRJNA983118",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA983118",
+        "paper": "Gaspari et al. 2024, Environmental Science and Technology (PMC10785759)",
+        "where_outcome_lives": "SI table (XLSX Tables S1 to S9, not opened)",
+        "licence": "Not stated on repository copy",
+        "disclosure_or_restrictions": "BioProject runs are labelled amplicons despite paper describing metagenomes/metatranscriptomes; verify accessions."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA814689": {
+    "slug": "navarro-diaz-2024-hydrogen-invader",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Clostridium / Ethanoligenens / Enterococcus H2-producing communities plus L. plantarum invader",
+        "strain_id": "Mixed dark-fermentation inocula (heat-shocked vs intact) + L. plantarum",
+        "medium_composition": "Dark-fermentation hydrogen-producing medium",
+        "scale_and_vessel": "24 x 100 mL serum-bottle bioreactors",
+        "operating_mode": "Semi-continuous"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "2x2 design: heat-shocked vs intact inoculum x L. plantarum invasion vs control",
+        "n_runs": "24",
+        "n_conditions": "4 arms",
+        "replicates_per_condition": "6 bottles per arm"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicon time series (288 runs on NCBI)",
+        "tank_signals": "Biogas / hydrogen production plotted in paper figures",
+        "outcome_variables": "Transient biogas drops in invaded bottles and 1 total collapse",
+        "pairing_and_clock": "Time-series 16S per bottle; process table deposit not seen"
+      },
+      "controls": {
+        "within_study_control": "6 uninvaded control bottles in each inoculum diversity arm",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw 16S reads on NCBI"
+      },
+      "access": {
+        "accession_or_url": "NCBI BioProject PRJNA814689",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA814689",
+        "paper": "Navarro-Diaz et al. 2024, Frontiers in Industrial Microbiology 2:1386726",
+        "where_outcome_lives": "Figure only (no process table deposit seen)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "Small 100 mL bottles, only 1 collapse event and no process table deposit seen."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA230567": {
+    "slug": "delogu-2023-activated-sludge-foam",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing",
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Lipid-accumulating activated-sludge foam community (Microthrix, Moraxella, Gordoniaceae)",
+        "strain_id": "Full-scale wastewater plant foam community",
+        "medium_composition": "Municipal wastewater plant influent",
+        "scale_and_vessel": "Full-scale wastewater treatment plant",
+        "operating_mode": "Continuous (weekly for 14 months + 5 yearly samples)"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Natural seasonal and operational shifts (including an autumn community crash)",
+        "n_runs": "1 full-scale plant",
+        "n_conditions": "Longitudinal seasonal monitoring",
+        "replicates_per_condition": "Weekly samples over 14 months"
+      },
+      "readouts": {
+        "cell_state_modality": "Metagenomes, metatranscriptomes (189 SRA runs) and metaproteomes (PRIDE PXD013655)",
+        "tank_signals": "Plant sensor data in Zenodo starting data zip (1.7 GB) and paper Source Data",
+        "outcome_variables": "Community composition dynamics (no labelled process failure)",
+        "pairing_and_clock": "Weekly shared timeline across 3 omics layers and plant sensors"
+      },
+      "controls": {
+        "within_study_control": "Multi-year seasonal reference samples",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw SRA/PRIDE plus processed 1.7 GB forecasting bundle on Zenodo 7225349"
+      },
+      "access": {
+        "accession_or_url": "NCBI PRJNA230567; PRIDE PXD013655; Zenodo 7225349",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA230567",
+        "paper": "Delogu et al. 2023, Nature Ecology and Evolution, DOI 10.1038/s41559-023-02248-w",
+        "where_outcome_lives": "Deposit table (Zenodo 7225349) and paper Source Data",
+        "licence": "CC BY 4.0 (Zenodo zip)",
+        "disclosure_or_restrictions": "Outcome is community shift rather than a labelled process failure."
+      }
+    }
+  },
+  "https://doi.org/10.3390/data9110126": {
+    "slug": "corcoran-2024-osprey-nannochloropsis",
+    "organism_group": "Algae",
+    "organism_tags": [
+      "Algae"
+    ],
+    "data_types": [
+      "Tank side only"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Nannochloropsis sp.",
+        "strain_id": "Outdoor microalgae cultivation strain",
+        "medium_composition": "Outdoor brackish pond medium with pest treatments (hypochlorite)",
+        "scale_and_vessel": "Outdoor microalgae ponds across 3 sites",
+        "operating_mode": "Semi-continuous outdoor pond (2020 to 2023)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Weather, seasonal shifts, pest outbreaks and hypochlorite treatments",
+        "n_runs": "3 sites over 4 years (no clean run boundaries)",
+        "n_conditions": "3 outdoor sites",
+        "replicates_per_condition": "Multi-pond multi-year monitoring"
+      },
+      "readouts": {
+        "cell_state_modality": "PAM chlorophyll fluorescence (Fv/Fm physiological health signal) and microscopy notes",
+        "tank_signals": "43-column CSV (Fv/Fm, productivity, AFDW, chemical doses, scope observations, notes)",
+        "outcome_variables": "Biomass productivity; crashes must be inferred from productivity drops and pest notes",
+        "pairing_and_clock": "Shared daily/sample pond timeline; no clean batch boundaries"
+      },
+      "controls": {
+        "within_study_control": "Healthy pond periods across 3 sites",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Single 43-column CSV supplement (CC0)"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.3390/data9110126 (MDPI supplement s1)",
+        "primary_url": "https://doi.org/10.3390/data9110126",
+        "paper": "Corcoran et al. 2024, Data 9(11):126",
+        "where_outcome_lives": "SI table (43-column CSV; publisher blocked automated fetch)",
+        "licence": "CC0 (CSV dataset); CC BY 4.0 (article)",
+        "disclosure_or_restrictions": "Publisher blocked automated fetch of the CSV when checked; no explicit crash flag."
+      }
+    }
+  },
+  "https://doi.org/10.1038/sdata.2018.267": {
+    "slug": "knoshaug-2018-atp3-algae-raceways",
+    "organism_group": "Algae",
+    "organism_tags": [
+      "Algae"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Nannochloropsis oceanica; Chlorella vulgaris; Desmodesmus sp.",
+        "strain_id": "N. oceanica KA32; C. vulgaris LRB-AZ-1201; Desmodesmus sp. C046",
+        "medium_composition": "Unified outdoor raceway media across 5 US sites",
+        "scale_and_vessel": "Outdoor pilot algae raceway ponds at 5 US sites",
+        "operating_mode": "Seasonal outdoor raceway runs (2013 to 2015)"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "5 geographic US sites, seasons and 3 microalgae species",
+        "n_runs": "Multi-site seasonal campaigns (2013 to 2015)",
+        "n_conditions": "5 sites x seasons x 3 species",
+        "replicates_per_condition": "Replicate raceway ponds per site"
+      },
+      "readouts": {
+        "cell_state_modality": "Coarse biomass biochemical composition (ATP3-UFS-Composition.csv)",
+        "tank_signals": "Pond operational logs (ATP3-UFS-PondOperationalData.csv)",
+        "outcome_variables": "Harvest productivity and flagged pond crashes (ATP3-UFS-HarvestData.csv)",
+        "pairing_and_clock": "Paired CSV tables across pond operations, composition and harvest"
+      },
+      "controls": {
+        "within_study_control": "Unified cross-site protocol across 5 US facilities",
+        "cross_study_anchor": "Unified 5-site internal standard (microalgae only)",
+        "normalization_state": "Tabulated CSV deposits on NREL Data Catalog"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.1038/sdata.2018.267; NREL Data Catalog 76 (DOI 10.7799/1400389)",
+        "primary_url": "https://doi.org/10.1038/sdata.2018.267",
+        "paper": "Knoshaug et al. 2018, Scientific Data 5:180267",
+        "where_outcome_lives": "Deposit table (NREL Data Catalog CSVs)",
+        "licence": "CC0 metadata; check NREL licence link",
+        "disclosure_or_restrictions": "NREL data catalog returned an error when checked; coarse composition."
+      }
+    }
+  }
+}
