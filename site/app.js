@@ -364,6 +364,22 @@ function renderFilters() {
   }
 }
 
+function formatControlLine(ctrl) {
+  const raw = String(ctrl || "").trim();
+  if (!raw || /^none\b/i.test(raw)) {
+    const rest = raw.replace(/^none\b\s*/i, "").replace(/^\((.*)\)$/, "$1").trim();
+    return `<span class="flag-no">None</span>${rest ? ` · ${fmtBio(rest)}` : ""}`;
+  }
+  return `<span class="flag-yes">Yes (within study)</span> · ${fmtBio(raw)}`;
+}
+
+function formatTimelineLine(shared, pairing) {
+  if (shared) {
+    return `<span class="flag-yes">Yes</span> · ${esc(pairing)}`;
+  }
+  return `<span class="flag-no">No</span> · ${esc(pairing)}`;
+}
+
 function renderEntry(d) {
   const s = d.schema;
   const metaParts = [d.organism_group, d.scale_tier, d.data_types.join(", "), s.access.licence].filter(Boolean);
@@ -373,13 +389,35 @@ function renderEntry(d) {
       <h4 class="entry-title">${fmtBio(d.title)}</h4>
       <p class="entry-meta">${fmtBio(metaParts.join(" · "))}</p>
       <p class="entry-body">${fmtBio(d.what_it_is)}</p>
-      <p class="entry-sub"><span>Good for:</span> ${fmtBio(d.good_for)}</p>
-      <p class="entry-sub"><span>Idea:</span> ${fmtBio(d.idea)}</p>
+
+      <dl class="entry-facts">
+        <dt>What changed</dt>
+        <dd>${fmtBio(s.perturbations.perturbation_variables)}</dd>
+
+        <dt>Measured (cells)</dt>
+        <dd>${esc(s.readouts.cell_state_modality)}</dd>
+
+        <dt>Measured (tank)</dt>
+        <dd>${esc(s.readouts.tank_signals)}</dd>
+
+        <dt>Shared timeline</dt>
+        <dd>${formatTimelineLine(d.shared_timeline, s.readouts.pairing_and_clock)}</dd>
+
+        <dt>Control</dt>
+        <dd>${formatControlLine(s.controls.within_study_control)}</dd>
+
+        <dt>Good for</dt>
+        <dd class="is-soft">${fmtBio(d.good_for)}</dd>
+
+        <dt>Idea</dt>
+        <dd class="is-soft">${fmtBio(d.idea)}</dd>
+      </dl>
+
       <div class="entry-actions">
         <a href="${esc(s.access.primary_url)}" target="_blank" rel="noopener noreferrer">Data record &#8599;</a>
       </div>
       <details class="schema-details">
-        <summary>5-part schema</summary>
+        <summary>Full 5-part schema</summary>
         <div class="schema-list">
           <div class="schema-part">
             <p class="schema-part-title">1. Contexts</p>
@@ -630,6 +668,7 @@ async function init() {
         data_types: meta.data_types,
         scale_tier: meta.scale_tier,
         pilot_or_plant: Boolean(meta.pilot_or_plant),
+        shared_timeline: Boolean(meta.shared_timeline),
         schema: {
           ...meta.schema,
           access: {

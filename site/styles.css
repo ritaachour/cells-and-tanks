@@ -373,18 +373,39 @@ table.coverage thead th {
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--beige);
-  margin: 0 0 8px;
+  margin: 0 0 12px;
 }
 
-.entry-sub {
-  font-size: 14px;
-  line-height: 1.56;
-  color: var(--beige-dim);
-  margin: 0 0 6px;
+.entry-facts {
+  margin: 0 0 12px;
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 5px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
-.entry-sub span {
+.entry-facts dt {
+  color: var(--beige-faint);
+  font-size: 12.5px;
+}
+
+.entry-facts dd {
+  margin: 0;
   color: var(--beige);
+}
+
+.entry-facts dd.is-soft {
+  color: var(--beige-dim);
+}
+
+.flag-yes {
+  color: var(--beige-bright);
+  font-weight: 500;
+}
+
+.flag-no {
+  color: var(--beige-dim);
 }
 
 .entry-actions {
@@ -596,11 +617,13 @@ footer {
   .filter-key {
     width: auto;
   }
-  .schema-dl {
+  .schema-dl,
+  .entry-facts {
     grid-template-columns: 1fr;
     gap: 1px;
   }
-  .schema-dl dt {
+  .schema-dl dt,
+  .entry-facts dt {
     margin-top: 6px;
   }
 }
