@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cells and tanks · Public microbial data we've collected</title>
-  <meta name="description" content="Public datasets where microbial cells were measured next to what the tank was doing: what each is, what it's good for, what it can't do and what's missing." />
+  <meta name="description" content="Public datasets where microbial cells were measured next to what the tank was doing: what each is, what it's good for and what's missing." />
   <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,6 @@
       <nav class="nav-links" aria-label="Page sections">
         <a href="#why">Why</a>
         <a href="#coverage">Coverage</a>
-        <a href="#words">Words I use</a>
         <a href="#catalog">Catalog</a>
         <a href="#add-yours">Add yours</a>
         <a href="https://github.com/ritaachour/cells-and-tanks" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
@@ -43,7 +42,7 @@
           </p>
           <h1>Public microbial data we've collected</h1>
           <p class="hero-lead">
-            Public datasets where cells were measured next to what the tank was doing: what each is, what it's good for, what it can't do and what's missing.
+            Public datasets where cells were measured next to what the tank was doing: what each is, what it's good for and what's missing.
           </p>
           <div class="hero-meta-row">
             <span id="hero-dataset-count">73 datasets</span>
@@ -65,25 +64,25 @@
     <section class="section" id="why">
       <div class="wrap">
         <div class="section-header">
-          <h2><span class="section-num">01</span>Why I'm sharing this</h2>
+          <h2><span class="section-num">01</span>Why we're sharing this</h2>
           <span class="section-aside">The data stays where its authors published it</span>
         </div>
         <div class="why-grid">
           <div class="prose">
             <p>
-              I've been collecting public datasets where someone measured cells and also logged what the tank was doing. I need them to build a model of how microbes behave in real production tanks, and they're hard to find. The cell data is in one repository, the tank readings are a figure in the paper and the result is in a PDF.
+              We've been collecting public datasets where someone measured cells and also logged what the tank was doing. We need them to build a model of how microbes behave in real production tanks, and they're hard to find. The cell data is in one repository, the tank readings are a figure in the paper and the result is in a PDF.
             </p>
             <p>
-              I'm sharing the list because more people are building virtual cells (computer models that predict how a cell behaves) and trying to reproduce each other's models. I think they'd be most useful in real tanks, where someone is trying to make a product.
+              We're sharing the list because more people are building virtual cells (computer models that predict how a cell behaves) and trying to reproduce each other's models. We think they'd be most useful in real tanks, where someone is trying to make a product.
             </p>
             <p>
               Human and mouse cell data went this way first. Labs put their single-cell data into shared places like CZ CELLxGENE, and the scGPT model was trained on more than 33 million cells from it (<a href="https://www.nature.com/articles/s41592-024-02201-0" target="_blank" rel="noopener noreferrer">Nature Methods 2024</a>). Microbes in tanks don't have a shared place yet.
             </p>
             <p>
-              For each set below I wrote what it is, what it's good for, what it can't do and an idea for it. I also noted what was changed in the experiment, what was measured, whether the cell and tank data share a timeline and whether there's a control. A recent <em>Nature Methods</em> comment from Goodarzi asks for that kind of structure: shared controls, standard metadata and overlapping coverage (<a href="https://www.nature.com/articles/s41592-026-03356-8" target="_blank" rel="noopener noreferrer">Nature Methods 2026</a>). I opened every data record and most of the papers to check these notes, but I've only downloaded some of the files, so check a set before you build on it. A few records didn't load when I checked, and I've said so where that happened.
+              For each set below we wrote what it is, what it's good for and an idea for it. We also noted what was changed in the experiment, what was measured, whether the cell and tank data share a timeline and whether there's a control. We opened every data record and most of the papers to check these notes, but we've only downloaded some of the files, so check a set before you build on it. A few records didn't load when we checked, and we've said so where that happened.
             </p>
             <p>
-              If you have a dataset like this, or you know one I missed, I'd like to add it. The gaps are in the table below. <a href="#add-yours">Send it via Add yours</a>.
+              If you have a dataset like this, or you know one we missed, we'd like to add it. The gaps are in the table below. <a href="#add-yours">Send it via Add yours</a>.
             </p>
           </div>
 
@@ -127,7 +126,7 @@
         </div>
 
         <p class="matrix-caption">
-          Number of datasets by organism and by what was measured in the cells. One set can count in several columns. The three sets in the last row all include <em>E. coli</em> and yeast, so <em>E. coli</em> has cytometry data, but only there.
+          Number of datasets by biological group and by what was measured in the cells. Each dataset belongs to one organism row (yeasts include <em>K. phaffii</em>; other bacteria include <em>Streptomyces</em>), and can count in more than one measurement column. Three of the multi-organism sets include <em>E. coli</em> and yeast, so <em>E. coli</em> has cytometry data, but only there.
         </p>
 
         <div class="gaps-grid" id="gaps-grid">
@@ -137,11 +136,11 @@
           </div>
           <div class="gap-item">
             <p class="gap-stat"><span id="stat-pilot-plant">15</span> <small>/ <span class="stat-total">73</span></small></p>
-            <p>Only 15 sets have pilot or plant scale data. <em>E. coli</em> has none, fungi have none and bacteria that make products have one.</p>
+            <p>Only 15 sets have pilot or plant scale data. <em>E. coli</em> has none, filamentous fungi have none and other bacteria that make products have one.</p>
           </div>
           <div class="gap-item">
             <p class="gap-stat">0 <small>cross-lab</small></p>
-            <p>Each set is one study. As far as I can tell, no two were designed to line up with a shared control strain or medium.</p>
+            <p>Each set is one study. As far as we can tell, no two were designed to line up with a shared control strain or medium.</p>
           </div>
           <div class="gap-item">
             <p class="gap-stat"><span id="stat-single-snap">21</span> <small>static</small></p>
@@ -151,50 +150,10 @@
       </div>
     </section>
 
-    <section class="section" id="words">
-      <div class="wrap">
-        <div class="section-header">
-          <h2><span class="section-num">03</span>Words I use</h2>
-          <button type="button" class="glossary-toggle" id="glossary-toggle" aria-expanded="true" aria-controls="glossary-grid">Hide glossary</button>
-        </div>
-
-        <div class="glossary-grid" id="glossary-grid">
-          <dl class="glossary-entry">
-            <dt>Flow cytometry</dt>
-            <dd>A machine that measures cells one by one as they pass a laser.</dd>
-          </dl>
-          <dl class="glossary-entry">
-            <dt>RNA-seq and microarrays</dt>
-            <dd>Read which genes are active in a sample.</dd>
-          </dl>
-          <dl class="glossary-entry">
-            <dt>Proteome and metabolome</dt>
-            <dd>The proteins and the small molecules in the cell.</dd>
-          </dl>
-          <dl class="glossary-entry">
-            <dt>16S and metagenome</dt>
-            <dd>Read which microbes are present in a mixed sample.</dd>
-          </dl>
-          <dl class="glossary-entry">
-            <dt>Chemostat, turbidostat, retentostat, fed-batch</dt>
-            <dd>Chemostat: a tank fed at a steady rate so the culture settles. Turbidostat: the same, held at a fixed cell density. Retentostat: a chemostat that holds the cells back. Fed-batch: a tank fed over time until the run ends.</dd>
-          </dl>
-          <dl class="glossary-entry">
-            <dt>Steady state</dt>
-            <dd>The point where a chemostat's readings stop changing.</dd>
-          </dl>
-          <dl class="glossary-entry">
-            <dt>Held out</dt>
-            <dd>Kept aside when training a model, then used to test it.</dd>
-          </dl>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="catalog">
       <div class="wrap">
         <div class="section-header">
-          <h2><span class="section-num">04</span>Dataset catalog</h2>
+          <h2><span class="section-num">03</span>Dataset catalog</h2>
           <span class="section-aside">Search and filter by organism, data type and scale</span>
         </div>
 
@@ -271,19 +230,19 @@
     <section class="section" id="add-yours">
       <div class="wrap">
         <div class="section-header">
-          <h2><span class="section-num">05</span>Add yours</h2>
+          <h2><span class="section-num">04</span>Add yours</h2>
           <span class="section-aside">Public links only · reviewed by hand via GitHub</span>
         </div>
 
         <div class="submit-intro-grid">
           <div class="prose">
             <p>
-              If you've got paired cell and tank data, public or shareable under a licence you name, I'd like to add it. What I'm looking for most:
+              If you've got paired cell and tank data, public or shareable under a licence you name, we'd like to add it. What we're looking for most:
             </p>
             <ul class="wanted-list">
               <li>Single-cell or gene-activity data next to the tank's readings on one timeline.</li>
               <li>Pilot and plant scale runs, including runs that went wrong.</li>
-              <li><em>E. coli</em>, fungi and bacteria that make products at scale.</li>
+              <li><em>E. coli</em>, filamentous fungi and bacteria that make products at scale.</li>
               <li>Runs that include a reference strain or reference condition, so sets can be lined up.</li>
             </ul>
             <p style="margin-top: 14px;">
@@ -310,7 +269,7 @@
           <div class="review-policy">
             <p class="review-policy-title">How submissions work</p>
             <p style="margin: 0 0 8px;">
-              Issues and pull requests on GitHub are public, so only send what can be public. Fill in what you know and leave the rest blank. I check every submission by hand before it goes on the list.
+              Issues and pull requests on GitHub are public, so only send what can be public. Fill in what you know and leave the rest blank. We check every submission by hand before it goes on the list.
             </p>
             <p style="margin: 0;">
               Use the direct GitHub button on the left, or draft your entry in the 5-part schema helper below to open the GitHub issue form pre-filled.
@@ -452,8 +411,8 @@
                   </select>
                 </div>
                 <div class="field is-full">
-                  <label for="f-other">Caveats, limits or anything else</label>
-                  <textarea id="f-other" name="other" placeholder="What it can't do, partial deposits, custom licence details or credit preference."></textarea>
+                  <label for="f-other">Notes, licence details or anything else</label>
+                  <textarea id="f-other" name="other" placeholder="Partial deposits, custom licence details or credit preference."></textarea>
                 </div>
               </div>
             </fieldset>
@@ -499,7 +458,7 @@
     <section class="section" id="credit" style="border-bottom: none; padding-bottom: 18px;">
       <div class="wrap">
         <div class="section-header">
-          <h2><span class="section-num">06</span>Credit and licence</h2>
+          <h2><span class="section-num">05</span>Credit and licence</h2>
           <span class="section-aside">List descriptions and datasets.csv under CC BY 4.0</span>
         </div>
         <div class="prose" style="max-width: 70ch;">

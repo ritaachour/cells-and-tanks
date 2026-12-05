@@ -3,14 +3,13 @@ import { renderHeroPlate, renderFooterStrip } from "./stipple.js";
 const REPO_ISSUE_BASE = "https://github.com/ritaachour/cells-and-tanks/issues/new";
 
 const ORGANISM_ORDER = [
-  "Yeasts",
-  "K. phaffii",
   "E. coli",
   "Other bacteria",
-  "Fungi and Streptomyces",
+  "Yeasts",
+  "Filamentous fungi",
   "Mixed communities",
-  "Algae",
-  "More than one"
+  "Microalgae",
+  "Multi-organism"
 ];
 
 const DATA_TYPES = [
@@ -205,12 +204,11 @@ function slugify(str) {
 function inferFallbackEntry(row, idx) {
   const blob = `${row.section} ${row.name} ${row.what_it_is} ${row.good_for} ${row.cant_do}`.toLowerCase();
   let orgGroup = "Other bacteria";
-  if (/yeast|cerevisiae|pastorianus|yarrowia|rhodotorula|wine/.test(blob)) orgGroup = "Yeasts";
-  if (/phaffii|pichia/.test(blob)) orgGroup = "K. phaffii";
+  if (/yeast|cerevisiae|pastorianus|yarrowia|rhodotorula|phaffii|pichia|wine/.test(blob)) orgGroup = "Yeasts";
   if (/e\.\s*coli|escherichia/.test(blob)) orgGroup = "E. coli";
-  if (/fungi|streptomyces|trichoderma|penicillium|fusarium/.test(blob)) orgGroup = "Fungi and Streptomyces";
+  if (/trichoderma|penicillium|fusarium|filamentous/.test(blob)) orgGroup = "Filamentous fungi";
   if (/digester|biogas|sludge|wastewater|chain-elongation|mixed communit/.test(blob)) orgGroup = "Mixed communities";
-  if (/algae|nannochloropsis|raceway/.test(blob)) orgGroup = "Algae";
+  if (/algae|nannochloropsis|raceway|chlorella/.test(blob)) orgGroup = "Microalgae";
 
   const dtypes = [];
   if (/cytometr|single-cell/.test(blob)) dtypes.push("Single cell");
@@ -327,7 +325,6 @@ function matchesSearch(d, q) {
     d.organism_group,
     d.what_it_is,
     d.good_for,
-    d.cant_do,
     d.idea,
     d.scale_tier,
     ...(d.data_types || []),
@@ -345,15 +342,7 @@ function matchesSearch(d, q) {
 
 function getFilteredDatasets() {
   const list = state.datasets.filter((d) => {
-    if (state.organism !== "All") {
-      const inGroup = d.organism_group === state.organism;
-      const inTags = Array.isArray(d.organism_tags) && d.organism_tags.includes(state.organism);
-      if (state.organism === "More than one") {
-        if (!inGroup) return false;
-      } else if (!inGroup && !inTags) {
-        return false;
-      }
-    }
+    if (state.organism !== "All" && d.organism_group !== state.organism) return false;
     if (state.dataTypes.size > 0) {
       for (const dt of state.dataTypes) {
         if (!d.data_types.includes(dt)) return false;
@@ -487,9 +476,7 @@ function renderFilterChips() {
         const count =
           org === "All"
             ? state.datasets.length
-            : org === "More than one"
-            ? state.datasets.filter((d) => d.organism_group === org).length
-            : state.datasets.filter((d) => d.organism_group === org || (d.organism_tags || []).includes(org)).length;
+            : state.datasets.filter((d) => d.organism_group === org).length;
         const active = state.organism === org ? "is-active" : "";
         return `<button type="button" class="chip ${active}" data-org="${esc(org)}">${fmtBio(org)} <span class="chip-count">${count}</span></button>`;
       })
@@ -566,10 +553,6 @@ function renderCardHtml(d) {
           <p class="note-text">${fmtBio(d.good_for)}</p>
         </div>
         <div class="note-field">
-          <span class="note-label">Can't do</span>
-          <p class="note-text is-limit">${fmtBio(d.cant_do)}</p>
-        </div>
-        <div class="note-field note-field-wide">
           <span class="note-label">Idea</span>
           <p class="note-text">${fmtBio(d.idea)}</p>
         </div>
@@ -1050,15 +1033,6 @@ function wireEvents() {
         copyText(JSON.stringify(ds, null, 2), `Copied specimen #${String(ds.num).padStart(2, "0")} JSON`);
       }
     }
-  });
-
-  const glossaryToggle = document.getElementById("glossary-toggle");
-  const glossaryGrid = document.getElementById("glossary-grid");
-  glossaryToggle?.addEventListener("click", () => {
-    const isHidden = glossaryGrid.hidden;
-    glossaryGrid.hidden = !isHidden;
-    glossaryToggle.setAttribute("aria-expanded", String(isHidden));
-    glossaryToggle.textContent = isHidden ? "Hide glossary" : "Show glossary";
   });
 
   document.getElementById("reseed-btn")?.addEventListener("click", () => {

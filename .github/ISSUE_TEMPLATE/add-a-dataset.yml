@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Send a link, not files. Issues are public, so only send what can be public. Fill in what you know and leave the rest blank. I check every submission by hand before it goes on the list.
+        Send a link, not files. Issues are public, so only send what can be public. Fill in what you know and leave the rest blank. We check every submission by hand before it goes on the list.
   - type: input
     id: name
     attributes:

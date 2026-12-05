@@ -455,11 +455,9 @@
   },
   "https://zenodo.org/records/4776009": {
     "slug": "reacsight-bertaux-2022",
-    "organism_group": "More than one",
+    "organism_group": "Multi-organism",
     "organism_tags": [
-      "More than one",
-      "Yeasts",
-      "E. coli"
+      "Multi-organism"
     ],
     "data_types": [
       "Single cell"
@@ -507,12 +505,9 @@
   },
   "https://www.nature.com/articles/s41467-023-41917-z": {
     "slug": "henrion-2023-segregostats",
-    "organism_group": "More than one",
+    "organism_group": "Multi-organism",
     "organism_tags": [
-      "More than one",
-      "E. coli",
-      "Yeasts",
-      "Other bacteria"
+      "Multi-organism"
     ],
     "data_types": [
       "Single cell"
@@ -560,11 +555,9 @@
   },
   "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2019.00187/full": {
     "slug": "heins-2019-ecoli-yeast-glucose-pulses",
-    "organism_group": "More than one",
+    "organism_group": "Multi-organism",
     "organism_tags": [
-      "More than one",
-      "E. coli",
-      "Yeasts"
+      "Multi-organism"
     ],
     "data_types": [
       "Single cell"
@@ -664,8 +657,7 @@
     "slug": "lino-2024-brazilian-ethanol-plants",
     "organism_group": "Yeasts",
     "organism_tags": [
-      "Yeasts",
-      "Mixed communities"
+      "Yeasts"
     ],
     "data_types": [
       "Community sequencing"
@@ -1013,9 +1005,9 @@
   },
   "https://www.ebi.ac.uk/ena/browser/view/PRJNA1144800": {
     "slug": "kastberg-2025-kphaffii-protein-burden",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii"
+      "Yeasts"
     ],
     "data_types": [
       "Gene activity",
@@ -1064,9 +1056,9 @@
   },
   "https://doi.org/10.5281/zenodo.10148579": {
     "slug": "rebnegger-2024-kphaffii-retentostat",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii"
+      "Yeasts"
     ],
     "data_types": [
       "Gene activity",
@@ -1115,9 +1107,9 @@
   },
   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277464": {
     "slug": "kostopoulou-2025-kphaffii-oxygen-redox",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii"
+      "Yeasts"
     ],
     "data_types": [
       "Gene activity",
@@ -1166,9 +1158,9 @@
   },
   "https://doi.org/10.5281/zenodo.14264619": {
     "slug": "bolmanis-2025-kphaffii-dielectric",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii"
+      "Yeasts"
     ],
     "data_types": [
       "Tank side only"
@@ -1216,9 +1208,9 @@
   },
   "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5124": {
     "slug": "aw-2017-kphaffii-nine-clones",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii"
+      "Yeasts"
     ],
     "data_types": [
       "Gene activity"
@@ -1266,9 +1258,9 @@
   },
   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142326": {
     "slug": "zhang-2020-kphaffii-10000l-phytase",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii"
+      "Yeasts"
     ],
     "data_types": [
       "Gene activity"
@@ -1316,10 +1308,9 @@
   },
   "https://www.ebi.ac.uk/pride/archive/projects/PXD041491": {
     "slug": "sakarika-2023-kphaffii-cnecator",
-    "organism_group": "K. phaffii",
+    "organism_group": "Multi-organism",
     "organism_tags": [
-      "K. phaffii",
-      "Other bacteria"
+      "Multi-organism"
     ],
     "data_types": [
       "Single cell",
@@ -1368,9 +1359,9 @@
   },
   "https://doi.org/10.5281/zenodo.20157668": {
     "slug": "eigenfeld-kphaffii-raw-cytometry",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii"
+      "Yeasts"
     ],
     "data_types": [
       "Single cell"
@@ -1418,9 +1409,8 @@
   },
   "https://doi.org/10.5281/zenodo.17540316": {
     "slug": "del-hierro-2026-19-yeast-fedbatches",
-    "organism_group": "K. phaffii",
+    "organism_group": "Yeasts",
     "organism_tags": [
-      "K. phaffii",
       "Yeasts"
     ],
     "data_types": [
@@ -1719,13 +1709,9 @@
   },
   "https://zenodo.org/records/24287599": {
     "slug": "bioprocess-atlas-171-runs",
-    "organism_group": "E. coli",
+    "organism_group": "Multi-organism",
     "organism_tags": [
-      "E. coli",
-      "Yeasts",
-      "K. phaffii",
-      "Other bacteria",
-      "More than one"
+      "Multi-organism"
     ],
     "data_types": [
       "Tank side only"
@@ -2375,9 +2361,9 @@
   },
   "https://www.ebi.ac.uk/ena/browser/view/PRJNA293671": {
     "slug": "pakula-2016-treesei-protein-load",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Filamentous fungi",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Filamentous fungi"
     ],
     "data_types": [
       "Gene activity"
@@ -2425,9 +2411,9 @@
   },
   "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-GEOD-18489": {
     "slug": "nieselt-2010-scoelicolor-stream",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Other bacteria",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Other bacteria"
     ],
     "data_types": [
       "Gene activity"
@@ -2475,9 +2461,9 @@
   },
   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132487": {
     "slug": "sulheim-2020-scoelicolor-m145-m1152",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Other bacteria",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Other bacteria"
     ],
     "data_types": [
       "Gene activity",
@@ -2526,9 +2512,9 @@
   },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7020361/": {
     "slug": "veiter-2020-pchrysogenum-14-fedbatches",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Filamentous fungi",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Filamentous fungi"
     ],
     "data_types": [
       "Single cell"
@@ -2576,9 +2562,9 @@
   },
   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24212": {
     "slug": "douma-2011-pchrysogenum-decline",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Filamentous fungi",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Filamentous fungi"
     ],
     "data_types": [
       "Gene activity"
@@ -2626,9 +2612,9 @@
   },
   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30458": {
     "slug": "arvas-2011-treesei-rutc30-chemostats",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Filamentous fungi",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Filamentous fungi"
     ],
     "data_types": [
       "Gene activity"
@@ -2676,9 +2662,9 @@
   },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4279801/": {
     "slug": "poggi-parodi-2014-treesei-ng14-rutc30",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Filamentous fungi",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Filamentous fungi"
     ],
     "data_types": [
       "Gene activity"
@@ -2726,9 +2712,9 @@
   },
   "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240471": {
     "slug": "stegmuller-2024-salbidoflavus-nybomycin",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Other bacteria",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Other bacteria"
     ],
     "data_types": [
       "Gene activity"
@@ -2776,9 +2762,9 @@
   },
   "https://www.ebi.ac.uk/ena/browser/view/PRJNA1151243": {
     "slug": "connell-2025-fusarium-venenatum-variants",
-    "organism_group": "Fungi and Streptomyces",
+    "organism_group": "Filamentous fungi",
     "organism_tags": [
-      "Fungi and Streptomyces"
+      "Filamentous fungi"
     ],
     "data_types": [
       "Gene activity"
@@ -3583,9 +3569,9 @@
   },
   "https://doi.org/10.3390/data9110126": {
     "slug": "corcoran-2024-osprey-nannochloropsis",
-    "organism_group": "Algae",
+    "organism_group": "Microalgae",
     "organism_tags": [
-      "Algae"
+      "Microalgae"
     ],
     "data_types": [
       "Tank side only"
@@ -3633,9 +3619,9 @@
   },
   "https://doi.org/10.1038/sdata.2018.267": {
     "slug": "knoshaug-2018-atp3-algae-raceways",
-    "organism_group": "Algae",
+    "organism_group": "Microalgae",
     "organism_tags": [
-      "Algae"
+      "Microalgae"
     ],
     "data_types": [
       "Proteins or metabolites"
