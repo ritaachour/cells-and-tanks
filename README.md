@@ -22,18 +22,17 @@ If you have a dataset like this, or you know one we missed, we'd like to add it.
 
 | Organism | Single cell | Gene activity | Proteins or metabolites | Community sequencing | Tank side only | Pilot or plant scale | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| *E. coli* | 0 | 3 | 5 | 0 | 1 | 0 | 9 |
-| Other bacteria | 1 | 9 | 7 | 0 | 1 | 1 | 15 |
+| Bacteria | 1 | 12 | 12 | 0 | 2 | 1 | 24 |
 | Yeasts | 3 | 7 | 4 | 1 | 5 | 4 | 17 |
 | Filamentous fungi | 1 | 5 | 0 | 0 | 0 | 0 | 6 |
 | Mixed communities | 5 | 3 | 3 | 19 | 0 | 8 | 19 |
 | Microalgae | 0 | 0 | 1 | 0 | 1 | 2 | 2 |
 | Multi-organism | 4 | 0 | 1 | 0 | 1 | 0 | 5 |
 
-Number of datasets by biological group and by what was measured in the cells. Each dataset belongs to one organism row (yeasts include *K. phaffii*; other bacteria include *Streptomyces*), and can count in more than one measurement column. Three of the multi-organism sets include *E. coli* and yeast, so *E. coli* has cytometry data, but only there.
+Number of datasets by biological group and by what was measured in the cells. Each dataset belongs to one organism row (bacteria include *E. coli* and *Streptomyces*; yeasts include *K. phaffii*), and can count in more than one measurement column. Three of the multi-organism sets include *E. coli* and yeast, so *E. coli* has cytometry data, but only there.
 
 - Single-cell data is in 14 of the 73 sets. Only one of them is from a full-scale plant (64 Belgian digesters, one sample each).
-- Only 15 sets have pilot or plant scale data. *E. coli* has none, filamentous fungi have none and other bacteria that make products have one.
+- Only 15 sets have pilot or plant scale data. Filamentous fungi have none and bacteria have one (*Zymomonas mobilis*; *E. coli* has none).
 - Each set is one study. As far as we can tell, no two were designed to line up with a shared control strain or medium.
 - Several sets have a single cell sample per run, which can't show how the cells change during the run.
 

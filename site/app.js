@@ -3,8 +3,7 @@ import { initQuorumColonies } from "./colonies.js";
 const REPO_ISSUE_BASE = "https://github.com/ritaachour/cells-and-tanks/issues/new";
 
 const ORGANISM_ORDER = [
-  "E. coli",
-  "Other bacteria",
+  "Bacteria",
   "Yeasts",
   "Filamentous fungi",
   "Mixed communities",
@@ -175,9 +174,9 @@ function fmtBio(str) {
 
 function inferFallbackEntry(row, idx) {
   const blob = `${row.section} ${row.name} ${row.what_it_is} ${row.good_for}`.toLowerCase();
-  let orgGroup = "Other bacteria";
+  let orgGroup = "Bacteria";
   if (/yeast|cerevisiae|pastorianus|yarrowia|rhodotorula|phaffii|pichia|wine/.test(blob)) orgGroup = "Yeasts";
-  if (/e\.\s*coli|escherichia/.test(blob)) orgGroup = "E. coli";
+  if (/e\.\s*coli|escherichia/.test(blob)) orgGroup = "Bacteria";
   if (/trichoderma|penicillium|fusarium|filamentous/.test(blob)) orgGroup = "Filamentous fungi";
   if (/digester|biogas|sludge|wastewater|chain-elongation|mixed communit/.test(blob)) orgGroup = "Mixed communities";
   if (/algae|nannochloropsis|raceway|chlorella/.test(blob)) orgGroup = "Microalgae";
