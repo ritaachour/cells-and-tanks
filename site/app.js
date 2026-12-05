@@ -1,4 +1,4 @@
-import { renderHeroPlate, renderFooterStrip } from "./stipple.js";
+import { initQuorumColonies } from "./colonies.js";
 
 const REPO_ISSUE_BASE = "https://github.com/ritaachour/cells-and-tanks/issues/new";
 
@@ -13,11 +13,11 @@ const ORGANISM_ORDER = [
 ];
 
 const DATA_TYPES = [
-  { id: "Single cell", dot: "dot-single", color: "#58B870" },
-  { id: "Gene activity", dot: "dot-gene", color: "#DFB74E" },
-  { id: "Proteins or metabolites", dot: "dot-prot", color: "#5B87D6" },
-  { id: "Community sequencing", dot: "dot-dna", color: "#B5A792" },
-  { id: "Tank side only", dot: "dot-tank", color: "#D8CAB6" }
+  "Single cell",
+  "Gene activity",
+  "Proteins or metabolites",
+  "Community sequencing",
+  "Tank side only"
 ];
 
 const SCALE_ORDER = [
@@ -28,33 +28,16 @@ const SCALE_ORDER = [
   "Not stated / mixed"
 ];
 
-const SCALE_RANK = {
-  "Industrial / full-scale": 5,
-  "Pilot (10 to 100 L)": 4,
-  "Bench (0.25 to 5 L)": 3,
-  "Micro / flask (< 0.25 L)": 2,
-  "Not stated / mixed": 1
-};
-
 const state = {
   datasets: [],
   sectionOrder: [],
   query: "",
   organism: "All",
-  dataTypes: new Set(),
+  dataType: "All",
   scale: "All",
-  flags: {
-    failure: false,
-    timeline: false,
-    pilot_plant: false
-  },
-  sort: "curated",
-  view: "cards",
-  openSchemas: new Set(),
-  plateSeed: 20261204
+  pilotPlantOnly: false
 };
 
-/* --- RFC-4180 CSV parser (handles quoted commas and newlines cleanly) --- */
 function parseCSV(text) {
   const rows = [];
   let row = [];
@@ -120,8 +103,6 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
-/* Italicize microbial species and genus names per standing scientific style rule.
-   Applied strictly to already-escaped text strings (never to raw URLs or attributes). */
 const ORGANISM_PATTERNS = [
   "Pseudomonas putida",
   "P\\. putida",
@@ -192,17 +173,8 @@ function fmtBio(str) {
   return esc(str).replace(ORGANISM_RE, "<em>$1</em>");
 }
 
-function slugify(str) {
-  return String(str || "dataset")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 56);
-}
-
-/* Fallback classification for any newly added row in datasets.csv that isn't yet in site/schema.json */
 function inferFallbackEntry(row, idx) {
-  const blob = `${row.section} ${row.name} ${row.what_it_is} ${row.good_for} ${row.cant_do}`.toLowerCase();
+  const blob = `${row.section} ${row.name} ${row.what_it_is} ${row.good_for}`.toLowerCase();
   let orgGroup = "Other bacteria";
   if (/yeast|cerevisiae|pastorianus|yarrowia|rhodotorula|phaffii|pichia|wine/.test(blob)) orgGroup = "Yeasts";
   if (/e\.\s*coli|escherichia/.test(blob)) orgGroup = "E. coli";
@@ -230,14 +202,11 @@ function inferFallbackEntry(row, idx) {
   }
 
   return {
-    slug: `csv-${idx}-${slugify(row.name)}`,
+    slug: `csv-${idx}`,
     organism_group: orgGroup,
-    organism_tags: [orgGroup],
     data_types: dtypes,
     scale_tier: scaleTier,
     pilot_or_plant: pilotPlant,
-    has_failure: /fail|crash|collapse|washout|acidif|foam|shock|crisis|decline|breakdown/.test(blob),
-    shared_timeline: /time course|time series|every \d|over \d|daily|weekly|monthly|hours/.test(blob),
     schema: {
       contexts: {
         organism: orgGroup,
@@ -270,51 +239,10 @@ function inferFallbackEntry(row, idx) {
         paper: "See data record",
         where_outcome_lives: "See dataset description",
         licence: "Check deposit",
-        disclosure_or_restrictions: row.cant_do || "See dataset notes"
+        disclosure_or_restrictions: "See data record"
       }
     }
   };
-}
-
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add("is-visible");
-  clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => el.classList.remove("is-visible"), 2400);
-}
-
-function copyText(text, successMsg) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(
-      () => showToast(successMsg),
-      () => fallbackCopy(text, successMsg)
-    );
-  } else {
-    fallbackCopy(text, successMsg);
-  }
-}
-
-function fallbackCopy(text, successMsg) {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand("copy");
-    showToast(successMsg);
-  } catch {
-    showToast("Could not copy automatically");
-  }
-  document.body.removeChild(ta);
-}
-
-function modalityDotClass(dtype) {
-  const match = DATA_TYPES.find((d) => d.id === dtype);
-  return match ? match.dot : "dot-tank";
 }
 
 function matchesSearch(d, q) {
@@ -336,254 +264,126 @@ function matchesSearch(d, q) {
   ]
     .join(" ")
     .toLowerCase();
-  const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return terms.every((t) => hay.includes(t));
+  return q
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((t) => hay.includes(t));
 }
 
-function getFilteredDatasets() {
-  const list = state.datasets.filter((d) => {
+function getFiltered() {
+  return state.datasets.filter((d) => {
     if (state.organism !== "All" && d.organism_group !== state.organism) return false;
-    if (state.dataTypes.size > 0) {
-      for (const dt of state.dataTypes) {
-        if (!d.data_types.includes(dt)) return false;
-      }
-    }
+    if (state.dataType !== "All" && !d.data_types.includes(state.dataType)) return false;
     if (state.scale !== "All" && d.scale_tier !== state.scale) return false;
-    if (state.flags.failure && !d.has_failure) return false;
-    if (state.flags.timeline && !d.shared_timeline) return false;
-    if (state.flags.pilot_plant && !d.pilot_or_plant) return false;
+    if (state.pilotPlantOnly && !d.pilot_or_plant) return false;
     if (!matchesSearch(d, state.query)) return false;
     return true;
   });
-
-  if (state.sort === "scale") {
-    list.sort((a, b) => (SCALE_RANK[b.scale_tier] || 0) - (SCALE_RANK[a.scale_tier] || 0) || a.num - b.num);
-  } else if (state.sort === "organism") {
-    list.sort((a, b) => a.organism_group.localeCompare(b.organism_group) || a.num - b.num);
-  } else if (state.sort === "title") {
-    list.sort((a, b) => a.title.localeCompare(b.title));
-  } else {
-    list.sort((a, b) => a.num - b.num);
-  }
-
-  return list;
 }
 
 function hasActiveFilters() {
   return (
     state.query.trim() !== "" ||
     state.organism !== "All" ||
-    state.dataTypes.size > 0 ||
+    state.dataType !== "All" ||
     state.scale !== "All" ||
-    state.flags.failure ||
-    state.flags.timeline ||
-    state.flags.pilot_plant
+    state.pilotPlantOnly
   );
 }
 
-/* --- 8-column Interactive Coverage Matrix (matches README.md) --- */
-function renderCoverageMatrix() {
+function renderCoverage() {
   const tbody = document.getElementById("coverage-tbody");
   if (!tbody) return;
 
-  const rowsHtml = ORGANISM_ORDER.map((org) => {
-    const subset = state.datasets.filter((d) => d.organism_group === org);
+  tbody.innerHTML = ORGANISM_ORDER.map((org) => {
+    const sub = state.datasets.filter((d) => d.organism_group === org);
     const cells = DATA_TYPES.map((dt) => {
-      const count = subset.filter((d) => d.data_types.includes(dt.id)).length;
-      const dotCount = Math.min(count, 8);
-      const dots =
-        count === 0
-          ? `<i class="empty"></i>`
-          : Array.from({ length: dotCount }, () => `<i style="background:${dt.color}"></i>`).join("");
-      return `
-        <td>
-          <button
-            type="button"
-            class="cell-filter-btn ${count === 0 ? "is-zero" : ""}"
-            data-org="${esc(org)}"
-            data-dtype="${esc(dt.id)}"
-            ${count === 0 ? "disabled" : ""}
-            title="${count > 0 ? `Filter catalog to ${org} with ${dt.id}` : `No ${org} datasets with ${dt.id}`}"
-          >
-            <span>${count}</span>
-            <span class="cell-dots" aria-hidden="true">${dots}</span>
-          </button>
-        </td>
-      `;
+      const n = sub.filter((d) => d.data_types.includes(dt)).length;
+      return `<td><button type="button" class="tbl-btn ${n === 0 ? "is-zero" : ""}" data-org="${esc(org)}" data-dtype="${esc(dt)}" ${n === 0 ? "disabled" : ""}>${n}</button></td>`;
     }).join("");
-
-    const ppCount = subset.filter((d) => d.pilot_or_plant).length;
-    const ppCell = `
-      <td>
-        <button
-          type="button"
-          class="cell-filter-btn ${ppCount === 0 ? "is-zero" : ""}"
-          data-org="${esc(org)}"
-          data-pp="1"
-          ${ppCount === 0 ? "disabled" : ""}
-          title="${ppCount > 0 ? `Filter catalog to ${org} at pilot or plant scale` : `No pilot or plant sets for ${org}`}"
-        >
-          <span>${ppCount}</span>
-        </button>
-      </td>
-    `;
-
+    const pp = sub.filter((d) => d.pilot_or_plant).length;
     return `
       <tr>
-        <td>
-          <button type="button" class="row-filter-btn" data-org="${esc(org)}" title="Filter catalog to ${org}">
-            <span>${fmtBio(org)}</span>
-          </button>
-        </td>
+        <td><button type="button" class="tbl-btn" data-org="${esc(org)}">${fmtBio(org)}</button></td>
         ${cells}
-        ${ppCell}
-        <td class="row-total" style="font-family: var(--font-mono); text-align: right;">${subset.length}</td>
+        <td><button type="button" class="tbl-btn ${pp === 0 ? "is-zero" : ""}" data-org="${esc(org)}" data-pp="1" ${pp === 0 ? "disabled" : ""}>${pp}</button></td>
+        <td>${sub.length}</td>
       </tr>
     `;
   }).join("");
 
-  tbody.innerHTML = rowsHtml;
-
   const total = state.datasets.length;
-  const singleCell = state.datasets.filter((d) => d.data_types.includes("Single cell")).length;
-  const pilotPlant = state.datasets.filter((d) => d.pilot_or_plant).length;
-  const staticSets = state.datasets.filter((d) => !d.shared_timeline).length;
-
-  const setTxt = (id, v) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = String(v);
-  };
-  setTxt("topbar-count", `${total} public sets`);
-  setTxt("hero-dataset-count", `${total} datasets`);
-  setTxt("stat-single-cell", singleCell);
-  setTxt("stat-pilot-plant", pilotPlant);
-  setTxt("stat-single-snap", staticSets);
-  document.querySelectorAll(".stat-total").forEach((el) => {
+  const sc = state.datasets.filter((d) => d.data_types.includes("Single cell")).length;
+  const pp = state.datasets.filter((d) => d.pilot_or_plant).length;
+  const elSc = document.getElementById("stat-sc");
+  const elPp = document.getElementById("stat-pp");
+  if (elSc) elSc.textContent = String(sc);
+  if (elPp) elPp.textContent = String(pp);
+  document.querySelectorAll(".stat-tot").forEach((el) => {
     el.textContent = String(total);
   });
 }
 
-/* --- Filter Chips --- */
-function renderFilterChips() {
-  const orgContainer = document.getElementById("organism-chips");
-  const dtContainer = document.getElementById("datatype-chips");
-  const scaleContainer = document.getElementById("scale-chips");
+function renderFilters() {
+  const orgEl = document.getElementById("organism-filters");
+  const dtEl = document.getElementById("datatype-filters");
+  const scEl = document.getElementById("scale-filters");
 
-  if (orgContainer) {
-    const orgItems = ["All", ...ORGANISM_ORDER];
-    orgContainer.innerHTML = orgItems
+  if (orgEl) {
+    orgEl.innerHTML = ["All", ...ORGANISM_ORDER]
       .map((org) => {
-        const count =
-          org === "All"
-            ? state.datasets.length
-            : state.datasets.filter((d) => d.organism_group === org).length;
+        const n = org === "All" ? state.datasets.length : state.datasets.filter((d) => d.organism_group === org).length;
         const active = state.organism === org ? "is-active" : "";
-        return `<button type="button" class="chip ${active}" data-org="${esc(org)}">${fmtBio(org)} <span class="chip-count">${count}</span></button>`;
+        return `<button type="button" class="f-link ${active}" data-org="${esc(org)}">${fmtBio(org)}<span class="n">(${n})</span></button>`;
       })
       .join("");
   }
 
-  if (dtContainer) {
-    dtContainer.innerHTML = DATA_TYPES.map((dt) => {
-      const count = state.datasets.filter((d) => d.data_types.includes(dt.id)).length;
-      const active = state.dataTypes.has(dt.id) ? "is-active" : "";
-      return `<button type="button" class="chip ${active}" data-dtype="${esc(dt.id)}"><span class="dot ${dt.dot}"></span>${esc(dt.id)} <span class="chip-count">${count}</span></button>`;
-    }).join("");
+  if (dtEl) {
+    dtEl.innerHTML = ["All", ...DATA_TYPES]
+      .map((dt) => {
+        const n = dt === "All" ? state.datasets.length : state.datasets.filter((d) => d.data_types.includes(dt)).length;
+        const active = state.dataType === dt ? "is-active" : "";
+        return `<button type="button" class="f-link ${active}" data-dtype="${esc(dt)}">${esc(dt)}<span class="n">(${n})</span></button>`;
+      })
+      .join("");
   }
 
-  if (scaleContainer) {
-    const scaleItems = ["All", ...SCALE_ORDER];
-    scaleContainer.innerHTML = scaleItems
+  if (scEl) {
+    const ppCount = state.datasets.filter((d) => d.pilot_or_plant).length;
+    const scaleLinks = ["All", ...SCALE_ORDER]
       .map((sc) => {
-        const count = sc === "All" ? state.datasets.length : state.datasets.filter((d) => d.scale_tier === sc).length;
-        const active = state.scale === sc ? "is-active" : "";
-        return `<button type="button" class="chip ${active}" data-scale="${esc(sc)}">${esc(sc)} <span class="chip-count">${count}</span></button>`;
+        const n = sc === "All" ? state.datasets.length : state.datasets.filter((d) => d.scale_tier === sc).length;
+        const active = !state.pilotPlantOnly && state.scale === sc ? "is-active" : "";
+        return `<button type="button" class="f-link ${active}" data-scale="${esc(sc)}">${esc(sc)}<span class="n">(${n})</span></button>`;
       })
       .join("");
+    const ppLink = `<button type="button" class="f-link ${state.pilotPlantOnly ? "is-active" : ""}" data-pp="1">Pilot or plant only<span class="n">(${ppCount})</span></button>`;
+    scEl.innerHTML = `${scaleLinks}${ppLink}`;
   }
-
-  document.querySelectorAll("#flag-chips .chip").forEach((btn) => {
-    const flag = btn.getAttribute("data-flag");
-    btn.classList.toggle("is-active", Boolean(state.flags[flag]));
-  });
 }
 
-/* --- Dataset Card HTML --- */
-function renderCardHtml(d) {
-  const numStr = String(d.num).padStart(2, "0");
-  const isOpen = state.openSchemas.has(d.slug);
+function renderEntry(d) {
   const s = d.schema;
-
-  const modalityTags = d.data_types
-    .map((dt) => `<span class="tag-item"><span class="dot ${modalityDotClass(dt)}"></span>${esc(dt)}</span>`)
-    .join("");
-
-  const failureTag = d.has_failure
-    ? `<span class="tag-sep">·</span><span class="tag-item tag-fail"><span class="dot dot-fail"></span>Failure or breakdown</span>`
-    : "";
+  const metaParts = [d.organism_group, d.scale_tier, d.data_types.join(", "), s.access.licence].filter(Boolean);
 
   return `
-    <article class="specimen-card ${isOpen ? "is-open" : ""}" id="dataset-${numStr}" data-slug="${esc(d.slug)}">
-      <div class="card-head">
-        <span class="specimen-num">#${numStr}</span>
-        <div class="card-title-block">
-          <h4>${fmtBio(d.title)}</h4>
-          <div class="card-tags">
-            <span class="tag-item">${fmtBio(d.organism_group)}</span>
-            <span class="tag-sep">·</span>
-            <span class="tag-item">${esc(d.scale_tier)}</span>
-            <span class="tag-sep">·</span>
-            ${modalityTags}
-            ${failureTag}
-          </div>
-        </div>
-        <div class="card-head-links">
-          <a class="data-link" href="${esc(s.access.primary_url)}" target="_blank" rel="noopener noreferrer">Data record &#8599;</a>
-          <span class="licence-tag" title="${esc(s.access.licence)}">${esc(s.access.licence)}</span>
-        </div>
+    <article class="entry">
+      <h4 class="entry-title">${fmtBio(d.title)}</h4>
+      <p class="entry-meta">${fmtBio(metaParts.join(" · "))}</p>
+      <p class="entry-body">${fmtBio(d.what_it_is)}</p>
+      <p class="entry-sub"><span>Good for:</span> ${fmtBio(d.good_for)}</p>
+      <p class="entry-sub"><span>Idea:</span> ${fmtBio(d.idea)}</p>
+      <div class="entry-actions">
+        <a href="${esc(s.access.primary_url)}" target="_blank" rel="noopener noreferrer">Data record &#8599;</a>
       </div>
-
-      <div class="card-notes">
-        <div class="note-field note-field-wide">
-          <span class="note-label">What it is</span>
-          <p class="note-text">${fmtBio(d.what_it_is)}</p>
-        </div>
-        <div class="note-field">
-          <span class="note-label">Good for</span>
-          <p class="note-text">${fmtBio(d.good_for)}</p>
-        </div>
-        <div class="note-field">
-          <span class="note-label">Idea</span>
-          <p class="note-text">${fmtBio(d.idea)}</p>
-        </div>
-      </div>
-
-      <div class="schema-bar">
-        <div class="schema-peek">
-          <span><b>Mode:</b>${esc(s.contexts.operating_mode)}</span>
-          <span><b>Type:</b>${esc(s.perturbations.study_type)}</span>
-          <span><b>Runs:</b>${esc(s.perturbations.n_runs)}</span>
-          <span><b>Outcomes:</b>${esc(s.access.where_outcome_lives)}</span>
-        </div>
-        <button
-          type="button"
-          class="schema-toggle-btn"
-          data-toggle-schema="${esc(d.slug)}"
-          aria-expanded="${isOpen ? "true" : "false"}"
-        >
-          ${isOpen ? "Hide 5-part schema" : "Inspect 5-part schema"}
-        </button>
-      </div>
-
-      <div class="schema-sheet" ${isOpen ? "" : "hidden"}>
-        <div class="schema-sheet-top">
-          <span class="schema-sheet-title">Structured 5-part atlas schema · specimen #${numStr}</span>
-          <button type="button" class="copy-json-btn" data-copy-slug="${esc(d.slug)}">Copy schema JSON</button>
-        </div>
-
-        <div class="schema-blocks">
-          <div class="schema-block">
-            <h5 class="schema-block-head"><span class="schema-block-num">01</span>Contexts</h5>
+      <details class="schema-details">
+        <summary>5-part schema</summary>
+        <div class="schema-list">
+          <div class="schema-part">
+            <p class="schema-part-title">1. Contexts</p>
             <dl class="schema-dl">
               <dt>Organism</dt><dd>${fmtBio(s.contexts.organism)}</dd>
               <dt>Strain ID</dt><dd>${fmtBio(s.contexts.strain_id)}</dd>
@@ -592,20 +392,18 @@ function renderCardHtml(d) {
               <dt>Operating mode</dt><dd>${esc(s.contexts.operating_mode)}</dd>
             </dl>
           </div>
-
-          <div class="schema-block">
-            <h5 class="schema-block-head"><span class="schema-block-num">02</span>Perturbations and study type</h5>
+          <div class="schema-part">
+            <p class="schema-part-title">2. Perturbations and study type</p>
             <dl class="schema-dl">
               <dt>Study type</dt><dd>${esc(s.perturbations.study_type)}</dd>
-              <dt>Active variables</dt><dd>${fmtBio(s.perturbations.perturbation_variables)}</dd>
+              <dt>What was varied</dt><dd>${fmtBio(s.perturbations.perturbation_variables)}</dd>
               <dt>Runs</dt><dd>${esc(s.perturbations.n_runs)}</dd>
               <dt>Conditions</dt><dd>${esc(s.perturbations.n_conditions)}</dd>
               <dt>Replicates</dt><dd>${esc(s.perturbations.replicates_per_condition)}</dd>
             </dl>
           </div>
-
-          <div class="schema-block">
-            <h5 class="schema-block-head"><span class="schema-block-num">03</span>Readouts and pairing</h5>
+          <div class="schema-part">
+            <p class="schema-part-title">3. Readouts and pairing</p>
             <dl class="schema-dl">
               <dt>Cell-state modality</dt><dd>${esc(s.readouts.cell_state_modality)}</dd>
               <dt>Tank signals</dt><dd>${esc(s.readouts.tank_signals)}</dd>
@@ -613,522 +411,226 @@ function renderCardHtml(d) {
               <dt>Pairing &amp; clock</dt><dd>${esc(s.readouts.pairing_and_clock)}</dd>
             </dl>
           </div>
-
-          <div class="schema-block">
-            <h5 class="schema-block-head"><span class="schema-block-num">04</span>Shared controls and composability</h5>
+          <div class="schema-part">
+            <p class="schema-part-title">4. Shared controls and composability</p>
             <dl class="schema-dl">
               <dt>Within-study control</dt><dd>${fmtBio(s.controls.within_study_control)}</dd>
               <dt>Cross-study anchor</dt><dd>${fmtBio(s.controls.cross_study_anchor)}</dd>
               <dt>Normalisation</dt><dd>${esc(s.controls.normalization_state)}</dd>
             </dl>
           </div>
-
-          <div class="schema-block is-full">
-            <h5 class="schema-block-head"><span class="schema-block-num">05</span>Access and provenance</h5>
+          <div class="schema-part">
+            <p class="schema-part-title">5. Access and provenance</p>
             <dl class="schema-dl">
               <dt>Accession / URL</dt><dd><a href="${esc(s.access.primary_url)}" target="_blank" rel="noopener noreferrer">${esc(s.access.accession_or_url)}</a></dd>
               <dt>Paper</dt><dd>${esc(s.access.paper)}</dd>
               <dt>Where outcome lives</dt><dd>${esc(s.access.where_outcome_lives)}</dd>
               <dt>Licence</dt><dd>${esc(s.access.licence)}</dd>
-              <dt>Restrictions</dt><dd>${fmtBio(s.access.disclosure_or_restrictions)}</dd>
+              <dt>Notes</dt><dd>${fmtBio(s.access.disclosure_or_restrictions)}</dd>
             </dl>
           </div>
         </div>
-      </div>
+      </details>
     </article>
   `;
 }
 
-function renderTableHtml(filtered) {
-  const rows = filtered
-    .map((d) => {
-      const s = d.schema;
-      const numStr = String(d.num).padStart(2, "0");
-      return `
-        <tr>
-          <td class="td-num">#${numStr}</td>
-          <td class="td-title">
-            <a href="${esc(s.access.primary_url)}" target="_blank" rel="noopener noreferrer">${fmtBio(d.title)}</a>
-          </td>
-          <td>${fmtBio(s.contexts.organism)}<br /><span class="td-mono">${esc(s.contexts.scale_and_vessel)}</span></td>
-          <td class="td-mono">${esc(d.data_types.join(", "))}</td>
-          <td>${esc(s.perturbations.study_type)}<br /><span class="td-mono">${esc(s.perturbations.n_runs)}</span></td>
-          <td>${fmtBio(s.controls.within_study_control)}</td>
-          <td>${esc(s.access.where_outcome_lives)}<br /><span class="td-mono">${esc(s.access.licence)}</span></td>
-        </tr>
-      `;
-    })
-    .join("");
-
-  return `
-    <div class="compact-table-wrap">
-      <table class="compact-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Dataset</th>
-            <th>1. Context &amp; scale</th>
-            <th>3. Data types</th>
-            <th>2. Study &amp; runs</th>
-            <th>4. Within-study control</th>
-            <th>5. Outcome &amp; licence</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-  `;
-}
-
 function renderCatalog() {
-  const output = document.getElementById("catalog-output");
+  const out = document.getElementById("catalog-output");
   const summary = document.getElementById("results-summary");
   const clearBtn = document.getElementById("clear-filters-btn");
-  const expandBtn = document.getElementById("expand-all-btn");
-
-  const filtered = getFilteredDatasets();
+  const filtered = getFiltered();
   const total = state.datasets.length;
-  const active = hasActiveFilters();
 
-  if (summary) {
-    summary.textContent =
-      filtered.length === total
-        ? `Showing all ${total} datasets`
-        : `Showing ${filtered.length} of ${total} datasets`;
-  }
-  if (clearBtn) clearBtn.hidden = !active;
-  if (expandBtn) {
-    expandBtn.hidden = state.view !== "cards" || filtered.length === 0;
-    const allOpen = filtered.length > 0 && filtered.every((d) => state.openSchemas.has(d.slug));
-    expandBtn.textContent = allOpen ? "Collapse all 5-part schemas" : "Expand all 5-part schemas";
-  }
-
-  if (!output) return;
+  if (summary) summary.textContent = `${filtered.length} of ${total}`;
+  if (clearBtn) clearBtn.hidden = !hasActiveFilters();
+  if (!out) return;
 
   if (filtered.length === 0) {
-    output.innerHTML = `
-      <div class="empty-state">
-        <p>No datasets match that combination of filters. That gap may be real in the public record.</p>
-        <button type="button" class="secondary-btn" id="empty-reset-btn">Clear filters</button>
+    out.innerHTML = `<p class="empty-msg">No datasets match that filter. <button type="button" class="clear-link" id="empty-clear">Clear filters</button></p>`;
+    return;
+  }
+
+  const parts = [];
+  for (const sec of state.sectionOrder) {
+    const items = filtered.filter((d) => d.section === sec);
+    if (items.length === 0) continue;
+    parts.push(`
+      <div class="section-head">
+        <span>${fmtBio(sec)}</span>
+        <span class="mono">${items.length}</span>
       </div>
-    `;
-    return;
+      ${items.map(renderEntry).join("")}
+    `);
   }
-
-  if (state.view === "table") {
-    output.innerHTML = renderTableHtml(filtered);
-    return;
-  }
-
-  if (state.sort === "curated") {
-    const htmlParts = [];
-    for (const sec of state.sectionOrder) {
-      const items = filtered.filter((d) => d.section === sec);
-      if (items.length === 0) continue;
-      htmlParts.push(`
-        <div class="catalog-group-heading">
-          <h3>${fmtBio(sec)}</h3>
-          <span>${items.length} ${items.length === 1 ? "set" : "sets"}</span>
-        </div>
-        <div class="dataset-list">
-          ${items.map(renderCardHtml).join("")}
-        </div>
-      `);
-    }
-    output.innerHTML = htmlParts.join("");
-  } else {
-    output.innerHTML = `<div class="dataset-list">${filtered.map(renderCardHtml).join("")}</div>`;
-  }
+  out.innerHTML = parts.join("");
 }
 
 function resetFilters() {
   state.query = "";
   state.organism = "All";
-  state.dataTypes.clear();
+  state.dataType = "All";
   state.scale = "All";
-  state.flags.failure = false;
-  state.flags.timeline = false;
-  state.flags.pilot_plant = false;
-  const searchEl = document.getElementById("search-input");
-  if (searchEl) searchEl.value = "";
-  renderFilterChips();
+  state.pilotPlantOnly = false;
+  const input = document.getElementById("search-input");
+  if (input) input.value = "";
+  renderFilters();
   renderCatalog();
 }
 
-/* --- 5-Part Submission Helper -> GitHub Issue Form URL Builder --- */
-function collectSubmission() {
-  const form = document.getElementById("submission-form");
-  const fd = new FormData(form);
-  const get = (k) => String(fd.get(k) || "").trim();
-  return {
-    title: get("title"),
-    organism: get("organism"),
-    medium_composition: get("medium_composition"),
-    scale_tier: get("scale_tier"),
-    scale_and_vessel: get("scale_and_vessel"),
-    study_type: get("study_type"),
-    n_runs: get("n_runs"),
-    perturbation_variables: get("perturbation_variables"),
-    cell_state_modality: get("cell_state_modality"),
-    tank_signals: get("tank_signals"),
-    timeline: get("timeline"),
-    outcome_variables: get("outcome_variables"),
-    within_study_control: get("within_study_control"),
-    normalization_state: get("normalization_state"),
-    primary_url: get("primary_url"),
-    licence: get("licence"),
-    paper: get("paper"),
-    where_outcome_lives: get("where_outcome_lives"),
-    other: get("other")
-  };
-}
-
-function buildGitHubIssueUrl(rec) {
-  const params = new URLSearchParams();
-  params.set("template", "add-a-dataset.yml");
-  if (rec.title) {
-    params.set("title", `Add: ${rec.title}`);
-    params.set("name", rec.title);
-  }
-  if (rec.primary_url) params.set("link", rec.primary_url);
-  if (rec.paper) params.set("paper", rec.paper);
-  if (rec.licence) params.set("licence", rec.licence);
-  if (rec.organism) params.set("organism", rec.organism);
-
-  const setupParts = [rec.scale_tier, rec.scale_and_vessel, rec.medium_composition, rec.n_runs].filter(Boolean);
-  if (setupParts.length) params.set("setup", setupParts.join("; "));
-
-  const changedParts = [rec.study_type, rec.perturbation_variables].filter(Boolean);
-  if (changedParts.length) params.set("changed", changedParts.join(": "));
-
-  if (rec.cell_state_modality) params.set("cells", rec.cell_state_modality);
-
-  const tankParts = [rec.tank_signals, rec.outcome_variables ? `Outcomes: ${rec.outcome_variables}` : ""].filter(Boolean);
-  if (tankParts.length) params.set("tank", tankParts.join("\n"));
-
-  if (rec.timeline) params.set("timeline", rec.timeline);
-  if (rec.within_study_control) params.set("control", rec.within_study_control);
-
-  const otherParts = [
-    rec.where_outcome_lives ? `Where outcome lives: ${rec.where_outcome_lives}` : "",
-    rec.normalization_state ? `Normalisation: ${rec.normalization_state}` : "",
-    rec.other
-  ].filter(Boolean);
-  if (otherParts.length) params.set("other", otherParts.join("\n"));
-
-  return `${REPO_ISSUE_BASE}?${params.toString()}`;
-}
-
-function submissionToMarkdown(rec) {
-  return [
-    `## ${rec.title || "Dataset submission"}`,
-    ``,
-    `### 1. Contexts`,
-    `- Organism and strain: ${rec.organism || "Not stated"}`,
-    `- Medium: ${rec.medium_composition || "Not stated"}`,
-    `- Scale and vessel: ${[rec.scale_tier, rec.scale_and_vessel].filter(Boolean).join("; ") || "Not stated"}`,
-    ``,
-    `### 2. Perturbations and study type`,
-    `- Study type: ${rec.study_type || "Not stated"}`,
-    `- Runs / conditions: ${rec.n_runs || "Not stated"}`,
-    `- What was changed: ${rec.perturbation_variables || "Not stated"}`,
-    ``,
-    `### 3. Readouts and pairing`,
-    `- Cell measurements: ${rec.cell_state_modality || "Not stated"}`,
-    `- Tank measurements: ${rec.tank_signals || "Not stated"}`,
-    `- Outcomes: ${rec.outcome_variables || "Not stated"}`,
-    `- Shared timeline: ${rec.timeline || "Don't know"}`,
-    ``,
-    `### 4. Shared controls and composability`,
-    `- Control or reference condition: ${rec.within_study_control || "Not stated"}`,
-    `- Normalisation state: ${rec.normalization_state || "Not stated"}`,
-    ``,
-    `### 5. Access and provenance`,
-    `- Data link: ${rec.primary_url || "Not stated"}`,
-    `- Paper: ${rec.paper || "Not stated"}`,
-    `- Where outcome lives: ${rec.where_outcome_lives || "Not stated"}`,
-    `- Licence: ${rec.licence || "Not stated"}`,
-    `- Notes: ${rec.other || "None"}`
-  ].join("\n");
-}
-
-function updateLivePreview() {
-  const rec = collectSubmission();
-  document.getElementById("pv-title").innerHTML = rec.title ? fmtBio(rec.title) : "Your dataset name appears here";
-  document.getElementById("pv-meta").textContent = [
-    rec.scale_tier || "Scale",
-    rec.study_type || "Study type",
-    rec.licence || "Licence"
-  ].join(" · ");
-
-  document.getElementById("pv-ctx").innerHTML = rec.organism
-    ? fmtBio([rec.organism, rec.scale_and_vessel, rec.medium_composition].filter(Boolean).join("; "))
-    : "Not filled yet";
-
-  document.getElementById("pv-pert").textContent = [rec.study_type, rec.n_runs, rec.perturbation_variables]
-    .filter(Boolean)
-    .join(" · ");
-
-  document.getElementById("pv-read").textContent =
-    rec.cell_state_modality || rec.tank_signals
-      ? [rec.cell_state_modality, rec.tank_signals, `Timeline: ${rec.timeline}`].filter(Boolean).join(" · ")
-      : "Not filled yet";
-
-  document.getElementById("pv-ctrl").textContent = [rec.within_study_control || "No control entered", rec.normalization_state].join(" · ");
-
-  document.getElementById("pv-acc").textContent =
-    rec.primary_url || rec.paper
-      ? [rec.primary_url || "URL pending", rec.where_outcome_lives, rec.licence].filter(Boolean).join(" · ")
-      : "Not filled yet";
-}
-
 function wireEvents() {
-  const coverageTable = document.getElementById("coverage-table");
-  if (coverageTable) {
-    coverageTable.addEventListener("click", (e) => {
-      const cellBtn = e.target.closest(".cell-filter-btn");
-      if (cellBtn && !cellBtn.disabled) {
-        state.organism = cellBtn.getAttribute("data-org");
-        state.dataTypes.clear();
-        state.flags.pilot_plant = false;
-        if (cellBtn.getAttribute("data-pp") === "1") {
-          state.flags.pilot_plant = true;
-        } else {
-          state.dataTypes.add(cellBtn.getAttribute("data-dtype"));
-        }
-        renderFilterChips();
-        renderCatalog();
-        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
+  document.getElementById("coverage-table")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tbl-btn");
+    if (!btn || btn.disabled) return;
+    const org = btn.getAttribute("data-org");
+    const dt = btn.getAttribute("data-dtype");
+    const pp = btn.getAttribute("data-pp");
+    const ppCol = btn.getAttribute("data-pp-col");
 
-      const rowBtn = e.target.closest(".row-filter-btn");
-      if (rowBtn) {
-        state.organism = rowBtn.getAttribute("data-org");
-        state.dataTypes.clear();
-        state.flags.pilot_plant = false;
-        renderFilterChips();
-        renderCatalog();
-        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
+    state.organism = org || "All";
+    state.dataType = dt || "All";
+    state.scale = "All";
+    state.pilotPlantOnly = Boolean(pp || ppCol);
+    renderFilters();
+    renderCatalog();
+    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+  });
 
-      const colBtn = e.target.closest(".col-filter-btn");
-      if (colBtn) {
-        state.organism = "All";
-        state.dataTypes.clear();
-        if (colBtn.getAttribute("data-flag-col") === "pilot_plant") {
-          state.flags.pilot_plant = true;
-        } else {
-          state.flags.pilot_plant = false;
-          state.dataTypes.add(colBtn.getAttribute("data-dtype"));
-        }
-        renderFilterChips();
-        renderCatalog();
-        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  }
-
-  const searchInput = document.getElementById("search-input");
-  searchInput?.addEventListener("input", () => {
-    state.query = searchInput.value;
+  const input = document.getElementById("search-input");
+  input?.addEventListener("input", () => {
+    state.query = input.value;
     renderCatalog();
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+    if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
       e.preventDefault();
-      searchInput?.focus();
+      input?.focus();
     }
   });
 
-  document.getElementById("sort-select")?.addEventListener("change", (e) => {
-    state.sort = e.target.value;
-    renderCatalog();
-  });
-
-  document.querySelectorAll(".view-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.view = btn.getAttribute("data-view");
-      document.querySelectorAll(".view-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderCatalog();
-    });
-  });
-
-  document.getElementById("organism-chips")?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
+  document.getElementById("organism-filters")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".f-link");
     if (!btn) return;
     state.organism = btn.getAttribute("data-org");
-    renderFilterChips();
+    renderFilters();
     renderCatalog();
   });
 
-  document.getElementById("datatype-chips")?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
+  document.getElementById("datatype-filters")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".f-link");
     if (!btn) return;
-    const dt = btn.getAttribute("data-dtype");
-    if (state.dataTypes.has(dt)) {
-      state.dataTypes.delete(dt);
+    state.dataType = btn.getAttribute("data-dtype");
+    renderFilters();
+    renderCatalog();
+  });
+
+  document.getElementById("scale-filters")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".f-link");
+    if (!btn) return;
+    if (btn.getAttribute("data-pp") === "1") {
+      state.pilotPlantOnly = !state.pilotPlantOnly;
+      state.scale = "All";
     } else {
-      state.dataTypes.add(dt);
+      state.pilotPlantOnly = false;
+      state.scale = btn.getAttribute("data-scale");
     }
-    renderFilterChips();
-    renderCatalog();
-  });
-
-  document.getElementById("scale-chips")?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    state.scale = btn.getAttribute("data-scale");
-    renderFilterChips();
-    renderCatalog();
-  });
-
-  document.getElementById("flag-chips")?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    const flag = btn.getAttribute("data-flag");
-    state.flags[flag] = !state.flags[flag];
-    renderFilterChips();
+    renderFilters();
     renderCatalog();
   });
 
   document.getElementById("clear-filters-btn")?.addEventListener("click", resetFilters);
-
-  document.getElementById("expand-all-btn")?.addEventListener("click", () => {
-    const filtered = getFilteredDatasets();
-    const allOpen = filtered.length > 0 && filtered.every((d) => state.openSchemas.has(d.slug));
-    if (allOpen) {
-      filtered.forEach((d) => state.openSchemas.delete(d.slug));
-    } else {
-      filtered.forEach((d) => state.openSchemas.add(d.slug));
-    }
-    renderCatalog();
-  });
-
   document.getElementById("catalog-output")?.addEventListener("click", (e) => {
-    if (e.target.id === "empty-reset-btn") {
-      resetFilters();
-      return;
-    }
-
-    const toggleBtn = e.target.closest("[data-toggle-schema]");
-    if (toggleBtn) {
-      const slug = toggleBtn.getAttribute("data-toggle-schema");
-      if (state.openSchemas.has(slug)) {
-        state.openSchemas.delete(slug);
-      } else {
-        state.openSchemas.add(slug);
-      }
-      renderCatalog();
-      return;
-    }
-
-    const copyBtn = e.target.closest("[data-copy-slug]");
-    if (copyBtn) {
-      const slug = copyBtn.getAttribute("data-copy-slug");
-      const ds = state.datasets.find((d) => d.slug === slug);
-      if (ds) {
-        copyText(JSON.stringify(ds, null, 2), `Copied specimen #${String(ds.num).padStart(2, "0")} JSON`);
-      }
-    }
+    if (e.target.id === "empty-clear") resetFilters();
   });
 
-  document.getElementById("reseed-btn")?.addEventListener("click", () => {
-    state.plateSeed = Math.floor(Math.random() * 90000000) + 10000000;
-    const label = document.getElementById("plate-seed-label");
-    if (label) label.textContent = `seed ${state.plateSeed}`;
-    drawPlates();
-  });
-
-  // Submission helper -> opens GitHub issue form pre-filled
+  // Pre-filled GitHub issue form submission
   const form = document.getElementById("submission-form");
   const statusEl = document.getElementById("form-status");
-  const exportOutput = document.getElementById("export-output");
-  const prefillLink = document.getElementById("github-prefill-link");
-
-  form?.addEventListener("input", updateLivePreview);
-  form?.addEventListener("change", updateLivePreview);
-  form?.addEventListener("reset", () => {
-    setTimeout(() => {
-      updateLivePreview();
-      if (exportOutput) exportOutput.hidden = true;
-      if (statusEl) {
-        statusEl.textContent = "";
-        statusEl.classList.remove("is-error");
-      }
-    }, 0);
-  });
-
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const rec = collectSubmission();
-    const missing = [];
-    if (!rec.title) missing.push("Dataset name");
-    if (!rec.organism) missing.push("Organism and strain");
-    if (!rec.scale_tier) missing.push("Scale");
-    if (!rec.primary_url) missing.push("Link to the data record");
-    if (!rec.licence) missing.push("Licence");
+    const fd = new FormData(form);
+    const get = (k) => String(fd.get(k) || "").trim();
+    const title = get("title");
+    const organism = get("organism");
+    const scale = get("scale_tier");
+    const link = get("primary_url");
+    const licence = get("licence");
 
-    if (missing.length > 0) {
+    const missing = [];
+    if (!title) missing.push("dataset name");
+    if (!organism) missing.push("organism and strain");
+    if (!scale) missing.push("scale");
+    if (!link) missing.push("data link");
+    if (!licence) missing.push("licence");
+
+    if (missing.length) {
       statusEl.textContent = `Please fill in: ${missing.join(", ")}.`;
-      statusEl.classList.add("is-error");
       return;
     }
 
-    const url = buildGitHubIssueUrl(rec);
-    if (prefillLink) prefillLink.href = url;
-    if (exportOutput) exportOutput.hidden = false;
-    statusEl.classList.remove("is-error");
-    statusEl.textContent = "Opening pre-filled GitHub issue form for hand review.";
+    const params = new URLSearchParams();
+    params.set("template", "add-a-dataset.yml");
+    params.set("title", `Add: ${title}`);
+    params.set("name", title);
+    params.set("link", link);
+    params.set("licence", licence);
+    params.set("organism", organism);
+    if (get("paper")) params.set("paper", get("paper"));
+
+    const setup = [scale, get("scale_and_vessel"), get("medium_composition"), get("n_runs")].filter(Boolean).join("; ");
+    if (setup) params.set("setup", setup);
+    const changed = [get("study_type"), get("perturbation_variables")].filter(Boolean).join(": ");
+    if (changed) params.set("changed", changed);
+    if (get("cell_state_modality")) params.set("cells", get("cell_state_modality"));
+    if (get("tank_signals")) params.set("tank", get("tank_signals"));
+    if (get("timeline")) params.set("timeline", get("timeline"));
+    if (get("within_study_control")) params.set("control", get("within_study_control"));
+
+    const other = [
+      get("where_outcome_lives") ? `Where outcome lives: ${get("where_outcome_lives")}` : "",
+      get("normalization_state") ? `Normalisation: ${get("normalization_state")}` : "",
+      get("other")
+    ]
+      .filter(Boolean)
+      .join("\n");
+    if (other) params.set("other", other);
+
+    const url = `${REPO_ISSUE_BASE}?${params.toString()}`;
+    statusEl.innerHTML = `Opened pre-filled GitHub issue. If blocked, <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">click here</a>.`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
-
-  document.getElementById("copy-sub-md-btn")?.addEventListener("click", () => {
-    const rec = collectSubmission();
-    copyText(submissionToMarkdown(rec), "Copied 5-part Markdown");
-  });
-}
-
-function drawPlates() {
-  renderHeroPlate(document.getElementById("hero-canvas"), state.plateSeed);
-  renderFooterStrip(document.getElementById("footer-canvas"), state.plateSeed);
 }
 
 async function init() {
+  initQuorumColonies(document.getElementById("colony-canvas"));
+
   try {
     const [csvRes, schemaRes] = await Promise.all([
       fetch("./datasets.csv"),
       fetch("./site/schema.json").catch(() => null)
     ]);
-    if (!csvRes.ok) throw new Error(`datasets.csv HTTP ${csvRes.status}`);
-    const csvText = await csvRes.text();
-    const rows = parseCSV(csvText);
+    if (!csvRes.ok) throw new Error(`HTTP ${csvRes.status}`);
+    const rows = parseCSV(await csvRes.text());
     const schemaMap = schemaRes && schemaRes.ok ? await schemaRes.json() : {};
 
     const seenSections = [];
     state.datasets = rows.map((row, i) => {
-      const num = i + 1;
       const url = row.data.trim();
-      const meta = schemaMap[url] || inferFallbackEntry(row, num);
+      const meta = schemaMap[url] || inferFallbackEntry(row, i + 1);
       if (!seenSections.includes(row.section)) seenSections.push(row.section);
       return {
-        num,
+        num: i + 1,
         slug: meta.slug,
         section: row.section,
         title: row.name,
         what_it_is: row.what_it_is,
         good_for: row.good_for,
-        cant_do: row.cant_do,
         idea: row.idea,
         organism_group: meta.organism_group,
-        organism_tags: meta.organism_tags || [meta.organism_group],
         data_types: meta.data_types,
         scale_tier: meta.scale_tier,
         pilot_or_plant: Boolean(meta.pilot_or_plant),
-        has_failure: Boolean(meta.has_failure),
-        shared_timeline: Boolean(meta.shared_timeline),
         schema: {
           ...meta.schema,
           access: {
@@ -1141,24 +643,14 @@ async function init() {
     state.sectionOrder = seenSections;
   } catch (err) {
     const out = document.getElementById("catalog-output");
-    if (out) {
-      out.innerHTML = `<div class="empty-state"><p>Could not load datasets.csv (${esc(err.message)}).</p></div>`;
-    }
+    if (out) out.innerHTML = `<p class="empty-msg">Could not load datasets.csv (${esc(err.message)}).</p>`;
     return;
   }
 
-  renderCoverageMatrix();
-  renderFilterChips();
+  renderCoverage();
+  renderFilters();
   renderCatalog();
-  updateLivePreview();
   wireEvents();
-  drawPlates();
-
-  let resizeTimer;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(drawPlates, 140);
-  });
 }
 
 init();
