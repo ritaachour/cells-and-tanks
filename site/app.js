@@ -1,4 +1,4 @@
-import { initQuorumColonies } from "./colonies.js";
+import { initQuorumColonies } from "./colonies.js?v=20261204d";
 
 const REPO_ISSUE_BASE = "https://github.com/ritaachour/cells-and-tanks/issues/new";
 
@@ -386,19 +386,19 @@ function renderEntry(d) {
 
   return `
     <article class="entry">
-      <h4 class="entry-title">${fmtBio(d.title)}</h4>
+      <div class="entry-top">
+        <h4 class="entry-title">${fmtBio(d.title)}</h4>
+        <a class="entry-data-link" href="${esc(s.access.primary_url)}" target="_blank" rel="noopener noreferrer">Data &#8599;</a>
+      </div>
       <p class="entry-meta">${fmtBio(metaParts.join(" · "))}</p>
       <p class="entry-body">${fmtBio(d.what_it_is)}</p>
 
       <dl class="entry-facts">
-        <dt>What changed</dt>
+        <dt>Changed</dt>
         <dd>${fmtBio(s.perturbations.perturbation_variables)}</dd>
 
-        <dt>Measured (cells)</dt>
-        <dd>${esc(s.readouts.cell_state_modality)}</dd>
-
-        <dt>Measured (tank)</dt>
-        <dd>${esc(s.readouts.tank_signals)}</dd>
+        <dt>Measured</dt>
+        <dd>Cells: ${esc(s.readouts.cell_state_modality)} · Tank: ${esc(s.readouts.tank_signals)}</dd>
 
         <dt>Shared timeline</dt>
         <dd>${formatTimelineLine(d.shared_timeline, s.readouts.pairing_and_clock)}</dd>
@@ -413,9 +413,6 @@ function renderEntry(d) {
         <dd class="is-soft">${fmtBio(d.idea)}</dd>
       </dl>
 
-      <div class="entry-actions">
-        <a href="${esc(s.access.primary_url)}" target="_blank" rel="noopener noreferrer">Data record &#8599;</a>
-      </div>
       <details class="schema-details">
         <summary>Full 5-part schema</summary>
         <div class="schema-list">
@@ -489,12 +486,12 @@ function renderCatalog() {
   }
 
   const parts = [];
-  for (const sec of state.sectionOrder) {
-    const items = filtered.filter((d) => d.section === sec);
+  for (const grp of ORGANISM_ORDER) {
+    const items = filtered.filter((d) => d.organism_group === grp);
     if (items.length === 0) continue;
     parts.push(`
       <div class="section-head">
-        <span>${fmtBio(sec)}</span>
+        <span>${fmtBio(grp)}</span>
         <span class="mono">${items.length}</span>
       </div>
       ${items.map(renderEntry).join("")}
@@ -644,8 +641,8 @@ async function init() {
 
   try {
     const [csvRes, schemaRes] = await Promise.all([
-      fetch("./datasets.csv"),
-      fetch("./site/schema.json").catch(() => null)
+      fetch("./datasets.csv?v=20261204d", { cache: "no-store" }),
+      fetch("./site/schema.json?v=20261204d", { cache: "no-store" }).catch(() => null)
     ]);
     if (!csvRes.ok) throw new Error(`HTTP ${csvRes.status}`);
     const rows = parseCSV(await csvRes.text());

@@ -354,6 +354,19 @@ table.coverage thead th {
   border-bottom: 1px solid var(--line);
 }
 
+.entry-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.entry-data-link {
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .entry-title {
   font-size: 16px;
   font-weight: 500;
