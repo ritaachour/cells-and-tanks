@@ -2,7 +2,7 @@
 
 We've been collecting public datasets where researchers measured cells and recorded the culture conditions in the same experiment. A few sets have no tank or culture data, and we mark them as such. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
 
-We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :)
+We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :) Open the [interactive map](https://ritaachour.github.io/cells-and-tanks/map/) to see where public datasets sit across organisms and scales, and where the gaps are. Its [scale lines view](https://ritaachour.github.io/cells-and-tanks/map/?view=lines) tracks which organisms have data from flask to plant.
 
 Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection ([Nature Methods, 2024](https://www.nature.com/articles/s41592-024-02201-0)). Data on microbes in tanks is scattered across papers and repositories, with no common list of what exists or what each set can be used for.
 
