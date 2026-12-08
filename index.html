@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Public datasets that pair microbial cell measurements with tank data</title>
+  <meta name="description" content="Public datasets where researchers measured microbial cells and logged what the tank was doing in the same experiment." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="./site/styles.css?v=20261207b" />
+</head>
+<body>
+  <canvas id="colony-canvas" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <nav class="top-nav" aria-label="Page navigation">
+      <span>cells and tanks</span>
+      <div class="top-nav-links">
+        <a href="#coverage">coverage</a>
+        <a href="#catalog">datasets</a>
+        <a href="#add-yours">add yours</a>
+        <a href="https://github.com/ritaachour/cells-and-tanks" target="_blank" rel="noopener noreferrer">github</a>
+      </div>
+    </nav>
+
+    <main>
+      <h1>Public datasets that pair microbial cell measurements with tank data</h1>
+
+      <p>
+        We've been collecting public datasets where researchers measured cells and logged what the tank was doing in the same experiment. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
+      </p>
+      <p>
+        We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :)
+      </p>
+      <p>
+        Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection (<a href="https://www.nature.com/articles/s41592-024-02201-0" target="_blank" rel="noopener noreferrer">Nature Methods, 2024</a>). There's no equivalent shared home for data on microbes in tanks yet.
+      </p>
+      <p>
+        For each dataset, we describe what it contains and what it's good for. We note what changed in the experiment, what was measured, whether the cell and tank data share a timeline, and whether the study included a control. We checked the data records and most of the papers, but only downloaded some of the files. Check the files before building on a dataset. We've flagged the records that didn't load.
+      </p>
+      <p>
+        If you have a dataset like this or know of one we missed, we'd like to add it. The gaps are listed below, and you can <a href="#add-yours">submit a link through the dataset form</a>. The same list is in <a href="https://github.com/ritaachour/cells-and-tanks/blob/main/datasets.csv" target="_blank" rel="noopener noreferrer">datasets.csv</a>.
+      </p>
+
+      <h2 id="coverage">What the list covers</h2>
+      <div class="table-scroll">
+        <table class="coverage" id="coverage-table">
+          <thead>
+            <tr>
+              <th>Organism</th>
+              <th><button type="button" class="tbl-btn" data-dtype="Single cell">Single cell</button></th>
+              <th><button type="button" class="tbl-btn" data-dtype="Gene activity">Gene activity</button></th>
+              <th><button type="button" class="tbl-btn" data-dtype="Proteins or metabolites">Proteins / metab.</button></th>
+              <th><button type="button" class="tbl-btn" data-dtype="Community sequencing">Community seq.</button></th>
+              <th><button type="button" class="tbl-btn" data-dtype="Tank side only">Tank only</button></th>
+              <th><button type="button" class="tbl-btn" data-pp-col="1">Pilot / plant</button></th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="coverage-tbody"></tbody>
+        </table>
+      </div>
+
+      <h2 id="catalog">Datasets</h2>
+
+      <div class="controls" role="region" aria-label="Search and filter datasets">
+        <div class="search-row">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search organism, strain, accession, method..."
+            aria-label="Search datasets"
+            autocomplete="off"
+          />
+          <span class="count-label" id="results-summary">76 of 76</span>
+          <button type="button" class="clear-link" id="clear-filters-btn" hidden>clear</button>
+        </div>
+
+        <div class="filter-line">
+          <span class="filter-key">Organism</span>
+          <div class="filter-opts" id="organism-filters"></div>
+        </div>
+
+        <div class="filter-line">
+          <span class="filter-key">Data type</span>
+          <div class="filter-opts" id="datatype-filters"></div>
+        </div>
+
+        <div class="filter-line">
+          <span class="filter-key">Scale</span>
+          <div class="filter-opts" id="scale-filters"></div>
+        </div>
+      </div>
+
+      <div id="catalog-output"></div>
+
+      <h2 id="add-yours">Add yours</h2>
+      <p>What we're looking for most:</p>
+      <ul class="notes-list" style="color: var(--beige);">
+        <li>Single-cell or gene-activity data paired with tank readings on one timeline.</li>
+        <li>Pilot and plant scale runs, including runs that went wrong.</li>
+        <li>Bacteria and filamentous fungi making products at scale.</li>
+        <li>Runs with a reference strain or condition so sets can line up.</li>
+      </ul>
+      <p class="muted" style="margin-top: 12px; font-size: 13.5px;">
+        Send a public repository link (Zenodo, GEO, SRA, ENA, PRIDE, GitHub), not files. Reviewed by hand before listing.
+      </p>
+
+      <div class="submit-links">
+        <a
+          class="plain-btn"
+          href="https://github.com/ritaachour/cells-and-tanks/issues/new?template=add-a-dataset.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Submit a dataset on GitHub</a>
+        <a
+          href="https://github.com/ritaachour/cells-and-tanks/blob/main/datasets.csv"
+          target="_blank"
+          rel="noopener noreferrer"
+        >or edit datasets.csv</a>
+      </div>
+
+      <details class="prefill-details">
+        <summary>Or pre-fill the 5-part schema here</summary>
+        <form class="prefill-form" id="submission-form" novalidate>
+          <p class="form-block-title">1. Contexts</p>
+          <div class="f-row">
+            <label for="f-title">Dataset name (required)</label>
+            <input type="text" id="f-title" name="title" required placeholder="e.g. P. putida fed-batches with online cytometry and off-gas logs" />
+          </div>
+          <div class="f-row">
+            <label for="f-organism">Organism and strain (required)</label>
+            <input type="text" id="f-organism" name="organism" required placeholder="e.g. Komagataella phaffii CBS7435" />
+          </div>
+          <div class="f-row">
+            <label for="f-medium">Medium composition</label>
+            <input type="text" id="f-medium" name="medium_composition" placeholder="Defined vs complex, primary C/N sources" />
+          </div>
+          <div class="f-row">
+            <label for="f-scale">Scale (required)</label>
+            <select id="f-scale" name="scale_tier" required>
+              <option value="">Choose scale...</option>
+              <option value="Micro / flask (< 0.25 L)">Micro / flask (&lt; 0.25 L)</option>
+              <option value="Bench (0.25 to 10 L)">Bench (0.25 to 10 L)</option>
+              <option value="Pilot (10 to 1,000 L)">Pilot (10 to 1,000 L)</option>
+              <option value="Industrial / full-scale">Industrial / full-scale</option>
+              <option value="Not stated / mixed">Not stated / mixed</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label for="f-vessel">Vessel and operating mode</label>
+            <input type="text" id="f-vessel" name="scale_and_vessel" placeholder="e.g. 2.5 L STR, fed-batch, chemostat" />
+          </div>
+
+          <p class="form-block-title">2. Perturbations and study type</p>
+          <div class="f-row">
+            <label for="f-study">Study type</label>
+            <select id="f-study" name="study_type">
+              <option value="">Choose...</option>
+              <option value="Interventional perturbation">Interventional perturbation</option>
+              <option value="Observational panel">Observational panel</option>
+              <option value="Time course">Time course</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label for="f-runs">Runs, conditions and replicates</label>
+            <input type="text" id="f-runs" name="n_runs" placeholder="e.g. 18 runs (6 conditions x 3 replicates)" />
+          </div>
+          <div class="f-row">
+            <label for="f-perturbs">What changed</label>
+            <textarea id="f-perturbs" name="perturbation_variables" placeholder="Active variables, timing or setpoint shifts"></textarea>
+          </div>
+
+          <p class="form-block-title">3. Readouts and pairing</p>
+          <div class="f-row">
+            <label for="f-cells">Measured (cells)</label>
+            <textarea id="f-cells" name="cell_state_modality" placeholder="Flow cytometry, RNA-seq, proteomics, metabolomics, 16S"></textarea>
+          </div>
+          <div class="f-row">
+            <label for="f-tank">Measured (tank)</label>
+            <textarea id="f-tank" name="tank_signals" placeholder="DO, pH, stirrer, off-gas, feed, titre, biomass"></textarea>
+          </div>
+          <div class="f-row">
+            <label for="f-timeline">Shared timeline?</label>
+            <select id="f-timeline" name="timeline">
+              <option value="">Choose...</option>
+              <option value="Yes">Yes</option>
+              <option value="Partly">Partly</option>
+              <option value="No">No</option>
+              <option value="Don't know">Don't know</option>
+            </select>
+          </div>
+
+          <p class="form-block-title">4. Shared controls and composability</p>
+          <div class="f-row">
+            <label for="f-control">Control or reference condition</label>
+            <input type="text" id="f-control" name="within_study_control" placeholder="Reference strain, baseline condition or t0" />
+          </div>
+          <div class="f-row">
+            <label for="f-norm">Normalisation state</label>
+            <select id="f-norm" name="normalization_state">
+              <option value="">Choose...</option>
+              <option value="Raw">Raw</option>
+              <option value="Processed / summary">Processed / summary</option>
+              <option value="Ratio to control">Ratio to control</option>
+              <option value="Mixed / varies">Mixed / varies</option>
+            </select>
+          </div>
+
+          <p class="form-block-title">5. Access and provenance</p>
+          <div class="f-row">
+            <label for="f-url">Data link (required)</label>
+            <input type="url" id="f-url" name="primary_url" required placeholder="https://zenodo.org/records/..." />
+          </div>
+          <div class="f-row">
+            <label for="f-licence">Licence (required)</label>
+            <select id="f-licence" name="licence" required>
+              <option value="">Choose...</option>
+              <option value="CC BY 4.0">CC BY 4.0</option>
+              <option value="CC0">CC0</option>
+              <option value="Other (say below)">Other (say below)</option>
+              <option value="None stated">None stated</option>
+              <option value="Don't know">Don't know</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label for="f-paper">Paper (DOI or link)</label>
+            <input type="text" id="f-paper" name="paper" placeholder="Authors, year, journal or DOI" />
+          </div>
+          <div class="f-row">
+            <label for="f-where">Where outcome lives</label>
+            <select id="f-where" name="where_outcome_lives">
+              <option value="">Choose...</option>
+              <option value="Deposit table">Deposit table</option>
+              <option value="SI table">SI table</option>
+              <option value="Figure only">Figure only</option>
+              <option value="Paper text">Paper text</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label for="f-other">Notes</label>
+            <textarea id="f-other" name="other" placeholder="Licence notes or credit preference"></textarea>
+          </div>
+
+          <div class="submit-links" style="margin-bottom: 6px;">
+            <button type="submit" class="plain-btn">Open pre-filled GitHub issue</button>
+            <button type="reset" class="clear-link">reset</button>
+          </div>
+          <p class="form-msg" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+    </main>
+
+    <footer>
+      <p>
+        Every dataset belongs to its authors; being listed doesn't imply endorsement. To fix or remove an entry, <a href="https://github.com/ritaachour/cells-and-tanks/issues/new" target="_blank" rel="noopener noreferrer">open an issue</a>.
+      </p>
+      <p style="margin-top: 8px;">
+        Started by Rita and Leonardo at <a href="https://quorumintelligence.ai" target="_blank" rel="noopener noreferrer">Quorum</a>. List and <a href="https://github.com/ritaachour/cells-and-tanks/blob/main/datasets.csv" target="_blank" rel="noopener noreferrer">datasets.csv</a> under <a href="https://github.com/ritaachour/cells-and-tanks/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Each dataset keeps its own licence.
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="./site/app.js?v=20261207b"></script>
+</body>
+</html>

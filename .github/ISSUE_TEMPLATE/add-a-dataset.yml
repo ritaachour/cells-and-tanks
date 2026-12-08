@@ -1,0 +1,90 @@
+name: Add a dataset
+description: Suggest a public dataset where cells were measured next to what the tank was doing.
+title: "Add: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Send a link, not files. Issues are public, so only send what can be public. Fill in what you know and leave the rest blank. We check every submission by hand before it goes on the list.
+  - type: input
+    id: name
+    attributes:
+      label: Dataset name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the data record
+      description: Zenodo, GEO, SRA, ENA, PRIDE, MetaboLights, Figshare, Dryad, GitHub or another public repository.
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper (DOI or link)
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence of the data
+      options:
+        - CC BY 4.0
+        - CC0
+        - Other (say below)
+        - None stated
+        - Don't know
+    validations:
+      required: true
+  - type: input
+    id: organism
+    attributes:
+      label: Organism and strain
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: Scale (lab, pilot, plant), mode (batch, fed-batch, chemostat, other), volume.
+  - type: textarea
+    id: changed
+    attributes:
+      label: What was changed
+  - type: textarea
+    id: cells
+    attributes:
+      label: What was measured in the cells
+  - type: textarea
+    id: tank
+    attributes:
+      label: What was measured in the tank
+  - type: dropdown
+    id: timeline
+    attributes:
+      label: Do the cell and tank data share a timeline?
+      options:
+        - "Yes"
+        - Partly
+        - "No"
+        - Don't know
+  - type: input
+    id: control
+    attributes:
+      label: Control or reference condition
+  - type: dropdown
+    id: author
+    attributes:
+      label: Are you one of the authors?
+      options:
+        - "Yes"
+        - No, I found it
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: The data is already public and holds no personal or confidential information.
+          required: true
+        - label: You can credit me by name next to the entry.
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
