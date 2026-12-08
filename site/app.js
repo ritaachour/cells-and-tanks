@@ -1,4 +1,4 @@
-import { initQuorumColonies } from "./colonies.js?v=20261208a";
+import { initQuorumColonies } from "./colonies.js?v=20261208b";
 
 const REPO_ISSUE_BASE = "https://github.com/ritaachour/cells-and-tanks/issues/new";
 
@@ -34,7 +34,23 @@ const state = {
   organism: "All",
   dataType: "All",
   scale: "All",
+  scaleSpan: "All",
   pilotPlantOnly: false
+};
+
+const SPAN_ORDER = [
+  "multi-scale in one set",
+  "scale-down (mimics large tanks at bench)",
+  "no tank data",
+  "single scale",
+  "not stated"
+];
+const SPAN_LABEL = {
+  "multi-scale in one set": "Multi-scale in one set",
+  "scale-down (mimics large tanks at bench)": "Scale-down",
+  "no tank data": "No tank data",
+  "single scale": "Single scale",
+  "not stated": "Not stated"
 };
 
 function parseCSV(text) {
@@ -256,6 +272,8 @@ function matchesSearch(d, q) {
     d.what_it_is,
     d.good_for,
     d.scale_tier,
+    d.scale_span,
+    d.scale_line,
     ...(d.data_types || []),
     ...Object.values(d.schema.contexts),
     ...Object.values(d.schema.perturbations),
@@ -278,6 +296,7 @@ function getFiltered() {
     if (state.organism !== "All" && d.organism_group !== state.organism) return false;
     if (state.dataType !== "All" && !d.data_types.includes(state.dataType)) return false;
     if (state.scale !== "All" && d.scale_tier !== state.scale) return false;
+    if (state.scaleSpan !== "All" && d.scale_span !== state.scaleSpan) return false;
     if (state.pilotPlantOnly && !d.pilot_or_plant) return false;
     if (!matchesSearch(d, state.query)) return false;
     return true;
@@ -290,6 +309,7 @@ function hasActiveFilters() {
     state.organism !== "All" ||
     state.dataType !== "All" ||
     state.scale !== "All" ||
+    state.scaleSpan !== "All" ||
     state.pilotPlantOnly
   );
 }
@@ -331,6 +351,7 @@ function renderFilters() {
   const orgEl = document.getElementById("organism-filters");
   const dtEl = document.getElementById("datatype-filters");
   const scEl = document.getElementById("scale-filters");
+  const spEl = document.getElementById("span-filters");
 
   if (orgEl) {
     orgEl.innerHTML = ["All", ...ORGANISM_ORDER]
@@ -348,6 +369,18 @@ function renderFilters() {
         const n = dt === "All" ? state.datasets.length : state.datasets.filter((d) => d.data_types.includes(dt)).length;
         const active = state.dataType === dt ? "is-active" : "";
         return `<button type="button" class="f-link ${active}" data-dtype="${esc(dt)}">${esc(dt)}<span class="n">(${n})</span></button>`;
+      })
+      .join("");
+  }
+
+  if (spEl) {
+    const present = SPAN_ORDER.filter((v) => state.datasets.some((d) => d.scale_span === v));
+    spEl.innerHTML = ["All", ...present]
+      .map((v) => {
+        const n = v === "All" ? state.datasets.length : state.datasets.filter((d) => d.scale_span === v).length;
+        const active = state.scaleSpan === v ? "is-active" : "";
+        const label = v === "All" ? "All" : SPAN_LABEL[v] || v;
+        return `<button type="button" class="f-link ${active}" data-span="${esc(v)}">${esc(label)}<span class="n">(${n})</span></button>`;
       })
       .join("");
   }
@@ -388,7 +421,8 @@ function formatTimelineLine(shared, pairing) {
 
 function renderEntry(d) {
   const s = d.schema;
-  const metaParts = [d.organism_group, d.scale_tier, d.data_types.join(", "), s.access.licence].filter(Boolean);
+  const spanPart = d.scale_span && d.scale_span !== "single scale" ? SPAN_LABEL[d.scale_span] || d.scale_span : "";
+  const metaParts = [d.organism_group, d.scale_tier, spanPart, d.scale_line ? `scale line: ${d.scale_line}` : "", d.data_types.join(", "), s.access.licence].filter(Boolean);
 
   return `
     <article class="entry">
@@ -508,6 +542,7 @@ function resetFilters() {
   state.organism = "All";
   state.dataType = "All";
   state.scale = "All";
+  state.scaleSpan = "All";
   state.pilotPlantOnly = false;
   const input = document.getElementById("search-input");
   if (input) input.value = "";
@@ -527,6 +562,7 @@ function wireEvents() {
     state.organism = org || "All";
     state.dataType = dt || "All";
     state.scale = "All";
+    state.scaleSpan = "All";
     state.pilotPlantOnly = Boolean(pp || ppCol);
     renderFilters();
     renderCatalog();
@@ -572,6 +608,14 @@ function wireEvents() {
       state.pilotPlantOnly = false;
       state.scale = btn.getAttribute("data-scale");
     }
+    renderFilters();
+    renderCatalog();
+  });
+
+  document.getElementById("span-filters")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".f-link");
+    if (!btn) return;
+    state.scaleSpan = btn.getAttribute("data-span");
     renderFilters();
     renderCatalog();
   });
@@ -644,8 +688,8 @@ async function init() {
 
   try {
     const [csvRes, schemaRes] = await Promise.all([
-      fetch("./datasets.csv?v=20261208a", { cache: "no-store" }),
-      fetch("./site/schema.json?v=20261208a", { cache: "no-store" }).catch(() => null)
+      fetch("./datasets.csv?v=20261208b", { cache: "no-store" }),
+      fetch("./site/schema.json?v=20261208b", { cache: "no-store" }).catch(() => null)
     ]);
     if (!csvRes.ok) throw new Error(`HTTP ${csvRes.status}`);
     const rows = parseCSV(await csvRes.text());
@@ -666,6 +710,8 @@ async function init() {
         organism_group: meta.organism_group,
         data_types: meta.data_types,
         scale_tier: meta.scale_tier,
+        scale_span: (row.scale_span || "").trim().toLowerCase() || "single scale",
+        scale_line: (row.scale_line || "").trim(),
         pilot_or_plant: Boolean(meta.pilot_or_plant),
         shared_timeline: meta.shared_timeline ?? null,
         schema: {

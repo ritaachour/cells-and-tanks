@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Public datasets that pair microbial cell measurements with tank data</title>
-  <meta name="description" content="Public datasets where researchers measured microbial cells and logged what the tank was doing in the same experiment." />
+  <meta name="description" content="Public datasets where researchers measured microbial cells and recorded the culture conditions in the same experiment." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Public datasets that pair microbial cell measurements with tank data" />
@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Public datasets that pair microbial cell measurements with tank data" />
   <meta name="twitter:description" content="76 public datasets, what each is good for and what it can't do. Add yours." />
   <meta name="twitter:image" content="https://ritaachour.github.io/cells-and-tanks/assets/og.png" />
-  <link rel="stylesheet" href="./site/styles.css?v=20261208a" />
+  <link rel="stylesheet" href="./site/styles.css?v=20261208b" />
 </head>
 <body>
   <canvas id="colony-canvas" aria-hidden="true"></canvas>
@@ -39,7 +39,7 @@
       <h1>Public datasets that pair microbial cell measurements with tank data</h1>
 
       <p>
-        We've been collecting public datasets where researchers measured cells and logged what the tank was doing in the same experiment. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
+        We've been collecting public datasets where researchers measured cells and recorded the culture conditions in the same experiment. A few sets have no tank or culture data, and we mark them as such. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
       </p>
       <p>
         We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :)
@@ -59,7 +59,7 @@
         <a href="./map/" aria-label="Open the interactive map">
           <img src="./assets/map.svg" alt="Map of 76 public datasets by organism and scale. Only 15 are pilot or plant scale and none are E. coli." style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;" />
         </a>
-        <span class="muted" style="font-size:13.5px;"><a href="./map/">Open the interactive map</a>: hover a dot for the dataset, click through to the source, filter by organism, scale and single-cell data.</span>
+        <span class="muted" style="font-size:13.5px;"><a href="./map/">Open the interactive map</a>: hover a dot for the dataset, click through to the source, filter by organism, scale and single-cell data, or switch to the scale lines view.</span>
       </p>
       <div class="table-scroll">
         <table class="coverage" id="coverage-table">
@@ -108,6 +108,11 @@
         <div class="filter-line">
           <span class="filter-key">Scale</span>
           <div class="filter-opts" id="scale-filters"></div>
+        </div>
+
+        <div class="filter-line">
+          <span class="filter-key">Scale type</span>
+          <div class="filter-opts" id="span-filters"></div>
         </div>
       </div>
 
@@ -280,6 +285,6 @@
     </footer>
   </div>
 
-  <script type="module" src="./site/app.js?v=20261208a"></script>
+  <script type="module" src="./site/app.js?v=20261208b"></script>
 </body>
 </html>

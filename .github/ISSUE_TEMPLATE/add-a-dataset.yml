@@ -1,5 +1,5 @@
 name: Add a dataset
-description: Suggest a public dataset where cells were measured next to what the tank was doing.
+description: Suggest a public dataset where cells were measured alongside the culture or tank conditions.
 title: "Add: "
 body:
   - type: markdown

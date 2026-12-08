@@ -334,20 +334,20 @@
         "cell_state_modality": "Flow cytometry (89 time points) plus 27 16S amplicon runs",
         "tank_signals": "pH, gas production and composition, substrate degradation",
         "outcome_variables": "Caproate and caprylate production; loss of selectivity at pH 7.0",
-        "pairing_and_clock": "Shared reactor day timeline; process values require extraction from PDF supplement"
+        "pairing_and_clock": "Shared reactor day timeline; daily process values have to be read off plotted figures"
       },
       "controls": {
         "within_study_control": "Baseline pH stage before shifts",
         "cross_study_anchor": "None across labs",
-        "normalization_state": "Raw FCS on FlowRepository; summary tables in PDF"
+        "normalization_state": "Raw FCS on FlowRepository; 31 gates x 89 time points in PDF Table S10"
       },
       "access": {
         "accession_or_url": "ENA/NCBI PRJNA504543; FlowRepository FR-FCM-ZYL3",
         "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA504543",
         "paper": "Lambrecht J. et al. 2019, Microbial Cell Factories 18:92, DOI 10.1186/s12934-019-1143-8",
-        "where_outcome_lives": "SI PDF (Additional file 1 sections S3 to S5)",
+        "where_outcome_lives": "Plotted figures only (article Fig. 1; Additional file 1 sections S4, S5 and S7)",
         "licence": "CC BY 4.0 (article); FlowRepository licence not seen",
-        "disclosure_or_restrictions": "FlowRepository record returned an error when checked; process tables are in PDF."
+        "disclosure_or_restrictions": "FlowRepository record opens over http only, its https certificate has expired (checked 8 Dec 2026); daily process values are plotted, not tabulated."
       }
     }
   },
@@ -1845,15 +1845,15 @@
       "controls": {
         "within_study_control": "Uncontaminated baseline runs across 3 stable strains",
         "cross_study_anchor": "None across labs",
-        "normalization_state": "Raw NIR spectra and HPLC tables (GitHub NREL/nirbdoms)"
+        "normalization_state": "Raw NIR spectra and HPLC tables (GitHub NatLabRockies/nirbdoms)"
       },
       "access": {
-        "accession_or_url": "DOI 10.7799/2572585 (NREL Data Catalog 285); GitHub NREL/nirbdoms",
+        "accession_or_url": "DOI 10.7799/2572585 (NREL Data Catalog 285); GitHub NatLabRockies/nirbdoms",
         "primary_url": "https://doi.org/10.7799/2572585",
         "paper": "Tillman et al. 2025, Biotechnology for Biofuels and Bioproducts 18:60",
         "where_outcome_lives": "Deposit table (NREL catalog)",
         "licence": "Check NREL Data Catalog licence link",
-        "disclosure_or_restrictions": "NREL catalog returned an error when checked; most spectra are cell-free broth."
+        "disclosure_or_restrictions": "NREL catalog offline for maintenance on 8 Dec 2026; most spectra are cell-free broth."
       }
     }
   },
@@ -3613,7 +3613,7 @@
         "paper": "Corcoran et al. 2024, Data 9(11):126",
         "where_outcome_lives": "SI table (43-column CSV)",
         "licence": "CC0 (CSV dataset); CC BY 4.0 (article)",
-        "disclosure_or_restrictions": "The CSV didn't download when we checked; no explicit crash flag."
+        "disclosure_or_restrictions": "No explicit crash flag."
       }
     }
   },
@@ -3663,7 +3663,7 @@
         "paper": "Knoshaug et al. 2018, Scientific Data 5:180267",
         "where_outcome_lives": "Deposit table (NREL Data Catalog CSVs)",
         "licence": "CC0 metadata; check NREL licence link",
-        "disclosure_or_restrictions": "NREL data catalog returned an error when checked; coarse composition."
+        "disclosure_or_restrictions": "NREL data catalog offline for maintenance on 8 Dec 2026, field studies also on OpenEI (openei.org/wiki/ATP3_Data); coarse composition."
       }
     }
   },

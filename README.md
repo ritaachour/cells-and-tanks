@@ -1,6 +1,6 @@
 # Public datasets that pair microbial cell measurements with tank data
 
-We've been collecting public datasets where researchers measured cells and logged what the tank was doing in the same experiment. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
+We've been collecting public datasets where researchers measured cells and recorded the culture conditions in the same experiment. A few sets have no tank or culture data, and we mark them as such. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
 
 We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :)
 
@@ -74,7 +74,7 @@ Data: https://www.ebi.ac.uk/ena/browser/view/PRJEB27800
 
 ### Chain-elongation reactor, 241 days (Lambrecht 2019)
 
-- **What it is:** One continuous chain-elongation reactor over 241 days and eight pH stages, measuring 89 flow cytometry time points and 27 16S runs alongside caproate and caprylate production. The FlowRepository page returned an error when we checked.
+- **What it is:** One continuous chain-elongation reactor over 241 days and eight pH stages, measuring 89 flow cytometry time points and 27 16S runs alongside caproate and caprylate production. The cytometry gate abundances are a table in the paper's PDF supplement (Table S10). The FlowRepository record opens at http://flowrepository.org/id/FR-FCM-ZYL3, but not over https, because its certificate has expired (checked 8 Dec 2026).
 - **Good for:** Seeing how a microbial community's cytometry fingerprint tracks product formation as pH changes.
 
 Data: https://www.ebi.ac.uk/ena/browser/view/PRJNA504543
@@ -314,7 +314,7 @@ Data: https://github.com/JBEI/KineticLearning
 
 ### *Zymomonas mobilis* 2,3-butanediol campaign (NREL)
 
-- **What it is:** 194 bench and pilot fermentations of engineered *Zymomonas mobilis* making 2,3-butanediol, measuring at-line and in-line near-infrared spectra alongside per-sample HPLC chemistry. The NREL data catalog returned an error when we checked.
+- **What it is:** 194 bench and pilot fermentations of engineered *Zymomonas mobilis* making 2,3-butanediol, measuring at-line and in-line near-infrared spectra alongside per-sample HPLC chemistry. The NREL data catalog was offline for maintenance on 8 Dec 2026.
 - **Good for:** A large set pairing spectra with measured chemistry.
 
 Data: https://doi.org/10.7799/2572585
@@ -565,14 +565,14 @@ Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA230567
 
 ### OSPREY outdoor *Nannochloropsis* ponds, 2020 to 2023
 
-- **What it is:** Outdoor semi-continuous *Nannochloropsis* ponds across three sites from 2020 to 2023, measuring chlorophyll fluorescence alongside biomass productivity and pest treatments. The CSV didn't download when we checked.
+- **What it is:** Outdoor semi-continuous *Nannochloropsis* ponds across three sites from 2020 to 2023, measuring chlorophyll fluorescence alongside biomass productivity and pest treatments. The CSV is in the article's supplement: https://www.mdpi.com/article/10.3390/data9110126/s1
 - **Good for:** Years of outdoor data with a simple health signal.
 
 Data: https://doi.org/10.3390/data9110126
 
 ### ATP3 outdoor algae raceways at 5 US sites
 
-- **What it is:** Seasonal outdoor microalgae raceway runs across 5 US sites from 2013 to 2015, measuring coarse biomass composition alongside pond operations and harvest productivity. The NREL data catalog returned an error when we checked.
+- **What it is:** Seasonal outdoor microalgae raceway runs across 5 US sites from 2013 to 2015, measuring coarse biomass composition alongside pond operations and harvest productivity. The NREL data catalog was offline for maintenance on 8 Dec 2026. The seven field studies are also on OpenEI: https://openei.org/wiki/ATP3_Data
 - **Good for:** Large multi-site outdoor data with state and productivity.
 
 Data: https://doi.org/10.1038/sdata.2018.267
@@ -604,7 +604,7 @@ The list itself (the descriptions and `datasets.csv`) is shared under [CC BY 4.0
 
 ## Files
 
-- `datasets.csv`: the list. Columns after `data` (`organism_group`, `scale`, `pilot_or_plant`, `single_cell`, `scale_detail`) feed the map. `scale` is one of flask or plate, bench, pilot, plant or field, not stated. Leave them blank on a new row and the map guesses from the text, so check the guess.
+- `datasets.csv`: the list. Columns after `data` (`organism_group`, `scale`, `pilot_or_plant`, `single_cell`, `scale_detail`) feed the map. `scale` is one of flask or plate, bench, pilot, plant or field, not stated. Three more columns describe scale in more detail: `scale_span` (single scale, multi-scale in one set, scale-down (mimics large tanks at bench), no tank data, or not stated), `scale_line` (a name shared by sets that follow one organism or process across scales, blank if none) and `scales_covered` (the scale columns a set spans, separated by semicolons, usually the same as `scale`). Leave them blank on a new row and the map guesses from the text, so check the guess.
 - `scripts/make_map.py`: redraws `assets/map.svg` and the PNGs from `datasets.csv`. Run `pip install cairosvg` then `python scripts/make_map.py`.
 - `.github/workflows/update-map.yml`: runs the script on every change to `datasets.csv`.
 - `map/index.html`: the interactive map. It reads `../datasets.csv`, so it needs no build step.

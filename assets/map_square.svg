@@ -39,7 +39,7 @@
 <circle cx="601.4" cy="492.6" r="10.0" fill="#D8CAB6"/>
 <circle cx="499.4" cy="526.6" r="10.0" fill="#D8CAB6"/>
 <circle cx="720.0" cy="441.6" r="10.0" fill="#D8CAB6"/>
-<circle cx="1059.2" cy="441.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="1059.2" cy="441.6" r="8.8" fill="none" stroke="#D8CAB6" stroke-width="3.4"/>
 <line x1="56" x2="1144" y1="566.0" y2="566.0" stroke="#D8CAB6" stroke-opacity="0.14"/>
 <text x="56.0" y="623.9" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >Yeasts</text>
 <text x="56.0" y="655.4" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >18</text>
@@ -48,7 +48,7 @@
 <circle cx="363.8" cy="605.4" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
 <circle cx="363.8" cy="605.4" r="10.0" fill="#D8CAB6"/>
 <circle cx="397.8" cy="605.4" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
-<circle cx="397.8" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="397.8" cy="605.4" r="8.8" fill="none" stroke="#D8CAB6" stroke-width="3.4"/>
 <circle cx="431.8" cy="605.4" r="10.0" fill="#D8CAB6"/>
 <circle cx="329.8" cy="639.4" r="10.0" fill="#D8CAB6"/>
 <circle cx="363.8" cy="639.4" r="10.0" fill="#D8CAB6"/>
@@ -102,7 +102,7 @@
 <circle cx="567.4" cy="865.0" r="10.0" fill="#D8CAB6"/>
 <circle cx="601.4" cy="865.0" r="10.0" fill="#D8CAB6"/>
 <circle cx="499.4" cy="899.0" r="10.0" fill="#D8CAB6"/>
-<circle cx="1059.2" cy="882.0" r="10.0" fill="#D8CAB6"/>
+<circle cx="1059.2" cy="882.0" r="8.8" fill="none" stroke="#D8CAB6" stroke-width="3.4"/>
 <line x1="56" x2="1144" y1="938.4" y2="938.4" stroke="#D8CAB6" stroke-opacity="0.14"/>
 <text x="56.0" y="979.3" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >Microalgae</text>
 <text x="56.0" y="1010.8" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >2</text>
@@ -129,5 +129,7 @@
 <circle cx="474.68000000000006" cy="1125.7" r="12.6" fill="none" stroke="#45C968" stroke-width="3"/>
 <circle cx="474.68000000000006" cy="1125.7" r="8.1" fill="#D8CAB6"/>
 <text x="493.7" y="1134.7" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="24.0" font-weight="400" fill="#D8CAB6" text-anchor="start" >single-cell data</text>
+<circle cx="745.72" cy="1125.7" r="6.6" fill="none" stroke="#D8CAB6" stroke-width="3"/>
+<text x="764.7" y="1134.7" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="24.0" font-weight="400" fill="#D8CAB6" text-anchor="start" >no tank data</text>
 <text x="1144.0" y="1172.2" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="24.0" font-weight="400" fill="#8D8375" text-anchor="end" >ritaachour.github.io/cells-and-tanks</text>
 </svg>

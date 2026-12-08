@@ -67,6 +67,7 @@ def load(path=CSV_PATH):
             out.append({
                 "name": r["name"], "url": r["data"].strip(), "org": org, "scale": scale,
                 "single": sc == "yes", "pp": pp == "yes",
+                "notank": (r.get("scale_span") or "").strip().lower() == "no tank data",
                 "ecoli": bool(ECOLI_RE.search(r["name"] + " " + r["what_it_is"])),
             })
     return out
@@ -183,15 +184,22 @@ def render(rows, W, H, title_size, head_size, label_size, base_pitch, footer=Tru
                 fill = CORAL if it["ecoli"] else BEIGE
                 if it["single"]:
                     parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_dot + stroke * 0.9:.1f}" fill="none" stroke="{GREEN}" stroke-width="{stroke:.1f}"/>')
-                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_dot * 0.82:.1f}" fill="{fill}"/>')
+                if it["notank"]:
+                    # hollow dot: the set has no tank or culture data
+                    parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_dot * 0.72:.1f}" fill="none" stroke="{fill}" stroke-width="{max(2.0, r_dot * 0.28):.1f}"/>')
+                else:
+                    parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_dot * 0.82:.1f}" fill="{fill}"/>')
         y += h
     if footer:
         fy = H - pad * 0.55 - label_size * 1.15
         lx = pad
-        for fill, ring, lab in ((BEIGE, False, "dataset"), (CORAL, False, "includes E. coli"), (BEIGE, True, "single-cell data")):
-            if ring:
+        for fill, ring, lab in ((BEIGE, False, "dataset"), (CORAL, False, "includes E. coli"), (BEIGE, True, "single-cell data"), (BEIGE, None, "no tank data")):
+            if ring is None:
+                parts.append(f'<circle cx="{lx + 11}" cy="{fy - label_size * 0.3:.1f}" r="{label_size * 0.22:.1f}" fill="none" stroke="{fill}" stroke-width="3"/>')
+            elif ring:
                 parts.append(f'<circle cx="{lx + 11}" cy="{fy - label_size * 0.3:.1f}" r="{label_size * 0.42:.1f}" fill="none" stroke="{GREEN}" stroke-width="3"/>')
-            parts.append(f'<circle cx="{lx + 11}" cy="{fy - label_size * 0.3:.1f}" r="{label_size * 0.27:.1f}" fill="{fill}"/>')
+            if ring is not None:
+                parts.append(f'<circle cx="{lx + 11}" cy="{fy - label_size * 0.3:.1f}" r="{label_size * 0.27:.1f}" fill="{fill}"/>')
             if lab == "includes E. coli":
                 parts.append(text(lx + 30, fy, 'includes <tspan font-style="italic">E. coli</tspan>', label_size * 0.8, BEIGE))
                 lx += 30 + label_size * 0.8 * 8.4 + 26
