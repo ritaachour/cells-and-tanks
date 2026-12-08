@@ -1,4 +1,4 @@
-import { initQuorumColonies } from "./colonies.js?v=20261207b";
+import { initQuorumColonies } from "./colonies.js?v=20261208a";
 
 const REPO_ISSUE_BASE = "https://github.com/ritaachour/cells-and-tanks/issues/new";
 
@@ -644,8 +644,8 @@ async function init() {
 
   try {
     const [csvRes, schemaRes] = await Promise.all([
-      fetch("./datasets.csv?v=20261207b", { cache: "no-store" }),
-      fetch("./site/schema.json?v=20261207b", { cache: "no-store" }).catch(() => null)
+      fetch("./datasets.csv?v=20261208a", { cache: "no-store" }),
+      fetch("./site/schema.json?v=20261208a", { cache: "no-store" }).catch(() => null)
     ]);
     if (!csvRes.ok) throw new Error(`HTTP ${csvRes.status}`);
     const rows = parseCSV(await csvRes.text());

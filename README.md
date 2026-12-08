@@ -4,13 +4,17 @@ We've been collecting public datasets where researchers measured cells and logge
 
 We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :)
 
-Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection ([Nature Methods, 2024](https://www.nature.com/articles/s41592-024-02201-0)). There's no equivalent shared home for data on microbes in tanks yet.
+Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection ([Nature Methods, 2024](https://www.nature.com/articles/s41592-024-02201-0)). Data on microbes in tanks is scattered across papers and repositories, with no common list of what exists or what each set can be used for.
 
 For each dataset, we describe what it contains and what it's good for. We note what changed in the experiment, what was measured, whether the cell and tank data share a timeline, and whether the study included a control. We checked the data records and most of the papers, but only downloaded some of the files. Check the files before building on a dataset. We've flagged the records that didn't load.
 
 If you have a dataset like this or know of one we missed, we'd like to add it. The gaps are listed below, and you can [submit a link through the dataset form](#add-yours). The same list is in [`datasets.csv`](datasets.csv).
 
 ## What the list covers
+
+[![Map of public datasets by organism and scale](assets/map.svg)](https://ritaachour.github.io/cells-and-tanks/map/)
+
+[Interactive version](https://ritaachour.github.io/cells-and-tanks/map/). The map is redrawn from `datasets.csv` whenever the list changes.
 
 | Organism | Single cell | Gene activity | Proteins or metabolites | Community sequencing | Tank side only | Pilot or plant scale | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -23,12 +27,13 @@ If you have a dataset like this or know of one we missed, we'd like to add it. T
 
 ## Where we started: public runs with the tank's readings
 
-### *Pseudomonas putida* in continuous culture, ULiège and Delvigne lab (Sehrt 2026)
+### *Pseudomonas putida* in continuous culture with benzoate (Sehrt 2026, Delvigne lab)
 
-- **What it is:** Continuous bioreactor runs of *Pseudomonas putida* exposed to repeated stressor pulses, measuring raw flow cytometry every 10 to 15 minutes alongside online reactor readings and population collapse.
-- **Good for:** Looking at how a population reacts to repeated pulses of a stressor, with cells measured every 10 to 15 minutes.
+- **What it is:** Continuous bioreactor runs of *Pseudomonas putida* KT2440 with fluorescent reporters under benzoate exposure, with automated flow cytometry every 10 to 15 minutes (Segregostat), from a paper on population collapse.
+- **Good for:** Looking at how a population reacts to repeated benzoate pulses, with cells measured every 10 to 15 minutes.
+- **Can't do:** One organism and one lab. The Zenodo record is a single 16.9 GB RAR archive with no file list, so open it to see which cytometry files and reactor logs are inside before you plan around it.
 
-Data: https://zenodo.org/records/24502745
+Paper: Sehrt et al., mSystems 2026, [doi:10.1128/msystems.00768-26](https://doi.org/10.1128/msystems.00768-26). Data (open, CC BY 4.0): https://zenodo.org/records/24502745
 
 ### Brewing yeast cultivations with inline and offline data
 
@@ -97,10 +102,11 @@ Data: https://zenodo.org/records/4776009
 
 ### Online cytometry every 12 minutes in chemostats and Segregostats (Henrion 2023, Delvigne lab)
 
-- **What it is:** Eight 1 L chemostat and Segregostat runs across four fluorescent reporter systems in *E. coli*, *S. cerevisiae* and *B. subtilis*, measuring online flow cytometry every 12 minutes alongside dilution rates and subpopulation washout.
+- **What it is:** Continuous cultures of fluorescent reporter strains of *E. coli*, *S. cerevisiae* and *B. subtilis*, run as chemostats and as Segregostats, with automated flow cytometry every 12 minutes. The paper reports two biological replicates per system.
 - **Good for:** Seeing how subpopulations appear and disappear over time.
+- **Can't do:** Only the processed source data is public, not the raw cytometry files. No oxygen, pH or off-gas logs.
 
-Data: https://www.nature.com/articles/s41467-023-41917-z
+Paper: Henrion et al., Nature Communications 2023, [doi:10.1038/s41467-023-41917-z](https://doi.org/10.1038/s41467-023-41917-z). Data (CC BY 4.0): the Source Data file with the paper.
 
 ### *E. coli* and yeast chemostats with glucose pulses
 
@@ -114,7 +120,7 @@ Data: https://www.frontiersin.org/journals/bioengineering-and-biotechnology/arti
 - **What it is:** 1 L lab-scale and two-compartment scale-down bioreactor runs of *E. coli* and *S. cerevisiae* carrying stress reporters, with and without Segregostat glucose pulses, measuring online flow cytometry every 12 minutes alongside reactor logs.
 - **Good for:** Seeing how a population's stress response holds up when cells cycle through uneven zones.
 
-Data: https://zenodo.org/records/17453611
+Paper: Delvenne et al., Microbial Biotechnology 2026, [doi:10.1111/1751-7915.70329](https://doi.org/10.1111/1751-7915.70329). Data (open, CC BY 4.0): https://zenodo.org/records/17453611
 
 ### Six connected reactors with a wastewater community, 110 days (Li 2022)
 
@@ -595,3 +601,10 @@ If you sent a set in, your name goes next to it, if you want it there.
 This list was started by Rita and Leonardo at Quorum (https://quorumintelligence.ai). The descriptions are ours and can be wrong. To fix one, or to have your data taken off, [open an issue](https://github.com/ritaachour/cells-and-tanks/issues/new).
 
 The list itself (the descriptions and `datasets.csv`) is shared under [CC BY 4.0](LICENSE). Each dataset keeps its own licence.
+
+## Files
+
+- `datasets.csv`: the list. Columns after `data` (`organism_group`, `scale`, `pilot_or_plant`, `single_cell`, `scale_detail`) feed the map. `scale` is one of flask or plate, bench, pilot, plant or field, not stated. Leave them blank on a new row and the map guesses from the text, so check the guess.
+- `scripts/make_map.py`: redraws `assets/map.svg` and the PNGs from `datasets.csv`. Run `pip install cairosvg` then `python scripts/make_map.py`.
+- `.github/workflows/update-map.yml`: runs the script on every change to `datasets.csv`.
+- `map/index.html`: the interactive map. It reads `../datasets.csv`, so it needs no build step.

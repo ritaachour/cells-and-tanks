@@ -6,7 +6,19 @@
   <title>Public datasets that pair microbial cell measurements with tank data</title>
   <meta name="description" content="Public datasets where researchers measured microbial cells and logged what the tank was doing in the same experiment." />
   <meta name="theme-color" content="#000000" />
-  <link rel="stylesheet" href="./site/styles.css?v=20261207b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Public datasets that pair microbial cell measurements with tank data" />
+  <meta property="og:description" content="76 public datasets, what each is good for and what it can't do. Add yours." />
+  <meta property="og:url" content="https://ritaachour.github.io/cells-and-tanks/" />
+  <meta property="og:image" content="https://ritaachour.github.io/cells-and-tanks/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Map of 76 public microbial datasets by organism and scale" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Public datasets that pair microbial cell measurements with tank data" />
+  <meta name="twitter:description" content="76 public datasets, what each is good for and what it can't do. Add yours." />
+  <meta name="twitter:image" content="https://ritaachour.github.io/cells-and-tanks/assets/og.png" />
+  <link rel="stylesheet" href="./site/styles.css?v=20261208a" />
 </head>
 <body>
   <canvas id="colony-canvas" aria-hidden="true"></canvas>
@@ -16,6 +28,7 @@
       <span>cells and tanks</span>
       <div class="top-nav-links">
         <a href="#coverage">coverage</a>
+        <a href="./map/">map</a>
         <a href="#catalog">datasets</a>
         <a href="#add-yours">add yours</a>
         <a href="https://github.com/ritaachour/cells-and-tanks" target="_blank" rel="noopener noreferrer">github</a>
@@ -32,7 +45,7 @@
         We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :)
       </p>
       <p>
-        Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection (<a href="https://www.nature.com/articles/s41592-024-02201-0" target="_blank" rel="noopener noreferrer">Nature Methods, 2024</a>). There's no equivalent shared home for data on microbes in tanks yet.
+        Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection (<a href="https://www.nature.com/articles/s41592-024-02201-0" target="_blank" rel="noopener noreferrer">Nature Methods, 2024</a>). Data on microbes in tanks is scattered across papers and repositories, with no common list of what exists or what each set can be used for.
       </p>
       <p>
         For each dataset, we describe what it contains and what it's good for. We note what changed in the experiment, what was measured, whether the cell and tank data share a timeline, and whether the study included a control. We checked the data records and most of the papers, but only downloaded some of the files. Check the files before building on a dataset. We've flagged the records that didn't load.
@@ -42,6 +55,12 @@
       </p>
 
       <h2 id="coverage">What the list covers</h2>
+      <p>
+        <a href="./map/" aria-label="Open the interactive map">
+          <img src="./assets/map.svg" alt="Map of 76 public datasets by organism and scale. Only 15 are pilot or plant scale and none are E. coli." style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;" />
+        </a>
+        <span class="muted" style="font-size:13.5px;"><a href="./map/">Open the interactive map</a>: hover a dot for the dataset, click through to the source, filter by organism, scale and single-cell data.</span>
+      </p>
       <div class="table-scroll">
         <table class="coverage" id="coverage-table">
           <thead>
@@ -261,6 +280,6 @@
     </footer>
   </div>
 
-  <script type="module" src="./site/app.js?v=20261207b"></script>
+  <script type="module" src="./site/app.js?v=20261208a"></script>
 </body>
 </html>

@@ -11,8 +11,8 @@
     "scale_tier": "Bench (0.25 to 10 L)",
     "pilot_or_plant": false,
     "has_failure": true,
-    "shared_timeline": true,
-    "has_tank_logs": true,
+    "shared_timeline": null,
+    "has_tank_logs": null,
     "schema": {
       "contexts": {
         "organism": "Pseudomonas putida",
@@ -29,23 +29,23 @@
         "replicates_per_condition": "Duplicate runs per arm"
       },
       "readouts": {
-        "cell_state_modality": "Raw online flow cytometry (FCS archives, every 10 to 15 min)",
-        "tank_signals": "Online bioreactor readings paired on shared clock",
+        "cell_state_modality": "Online flow cytometry every 10 to 15 min (per the paper)",
+        "tank_signals": "Not confirmed: the Zenodo record is one archive with no file list",
         "outcome_variables": "Population shift and population collapse",
-        "pairing_and_clock": "Shared run ID and timeline; cytometry every 10 to 15 min alongside reactor logs"
+        "pairing_and_clock": "Not confirmed from the public record"
       },
       "controls": {
         "within_study_control": "Ethylene glycol pulse runs as non-collapse controls",
         "cross_study_anchor": "None across labs",
-        "normalization_state": "Raw FCS files and reactor tables"
+        "normalization_state": "Not confirmed: archive contents are not listed on the record"
       },
       "access": {
         "accession_or_url": "Zenodo 24502745",
         "primary_url": "https://zenodo.org/records/24502745",
-        "paper": "Sehrt et al. 2026 (ULiège / Delvigne lab)",
+        "paper": "Sehrt et al., mSystems 2026, doi:10.1128/msystems.00768-26",
         "where_outcome_lives": "Deposit table and raw archives",
         "licence": "CC BY 4.0",
-        "disclosure_or_restrictions": "Large download with compressed cytometry archives."
+        "disclosure_or_restrictions": "One 16.9 GB RAR archive on Zenodo, open, CC BY 4.0."
       }
     }
   },
@@ -528,9 +528,9 @@
       "perturbations": {
         "study_type": "Interventional perturbation",
         "perturbation_variables": "Constant chemostat dilution vs Segregostat pulsing triggered by GFP fluorescence threshold",
-        "n_runs": "8",
-        "n_conditions": "4 reporter systems x 2 operating modes",
-        "replicates_per_condition": "1 run per mode/reporter"
+        "n_runs": "Two biological replicates per reporter system (per the paper)",
+        "n_conditions": "Chemostat and Segregostat modes across the reporter systems",
+        "replicates_per_condition": "2 biological replicates per system (per the paper)"
       },
       "readouts": {
         "cell_state_modality": "Online flow cytometry every 12 minutes (processed entropy, cell flux and subpopulation traces)",
@@ -546,7 +546,7 @@
       "access": {
         "accession_or_url": "Nature Communications Source Data (DOI 10.1038/s41467-023-41917-z)",
         "primary_url": "https://www.nature.com/articles/s41467-023-41917-z",
-        "paper": "Henrion L. et al. 2023, Nature Communications 14:6128",
+        "paper": "Henrion et al., Nature Communications 2023, doi:10.1038/s41467-023-41917-z",
         "where_outcome_lives": "SI table (Source Data file and Table S2)",
         "licence": "CC BY 4.0",
         "disclosure_or_restrictions": "Only processed source data is public; raw FCS files not deposited."

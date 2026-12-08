@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Map of public microbial datasets by organism and scale | cells and tanks</title>
+  <meta name="description" content="Each dot is one public dataset that pairs microbial cell measurements with tank data. Filter by organism, scale and single-cell data." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="Public microbial datasets, by organism and scale" />
+  <meta property="og:description" content="Each dot is one public dataset that pairs microbial cell measurements with tank data." />
+  <meta property="og:image" content="https://ritaachour.github.io/cells-and-tanks/assets/og.png" />
+  <meta property="og:url" content="https://ritaachour.github.io/cells-and-tanks/map/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --beige:#D8CAB6; --bright:#EFE5D6; --dim:#8D8375; --line:rgba(216,202,182,.16); --green:#45C968; --coral:#E85B3C; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; background:#000; color:var(--beige); }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:15px; line-height:1.55; }
+    .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 56px; }
+    nav { display:flex; justify-content:space-between; font-size:13px; color:var(--dim); margin-bottom:28px; }
+    nav a { color:var(--beige); text-decoration:none; margin-left:16px; }
+    h1 { font-size:clamp(1.5rem,3vw,2rem); font-weight:500; color:var(--bright); margin:0 0 6px; }
+    p.lede { margin:0 0 18px; color:var(--beige); }
+    .controls { display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:14px; align-items:center; }
+    .group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .group > span { color:var(--dim); font-size:12px; text-transform:lowercase; margin-right:2px; }
+    button.chip { font:inherit; font-size:13px; color:var(--beige); background:transparent; border:1px solid var(--line); border-radius:999px; padding:3px 11px; cursor:pointer; }
+    button.chip[aria-pressed="true"] { border-color:var(--beige); color:#000; background:var(--beige); }
+    button.chip:focus-visible, a:focus-visible circle { outline:2px solid var(--green); }
+    #count { color:var(--dim); font-size:13px; margin-left:auto; }
+    #chart { overflow-x:auto; }
+    #chart svg { width:100%; min-width:820px; height:auto; display:block; }
+    #chart circle { transition: opacity .12s; }
+    #tip { position:fixed; pointer-events:none; z-index:5; background:#111; border:1px solid rgba(216,202,182,.4); border-radius:8px; padding:9px 12px; max-width:340px; font-size:13px; line-height:1.4; display:none; }
+    #tip b { color:var(--bright); font-weight:500; display:block; margin-bottom:3px; }
+    #tip .m { color:var(--dim); }
+    #tip .go { color:var(--green); margin-top:4px; display:block; }
+    .legend { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:13px; color:var(--beige); margin-top:10px; }
+    .legend i { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--beige); vertical-align:-1px; margin-right:6px; }
+    .legend i.e { background:var(--coral); } .legend i.s { background:var(--beige); box-shadow:0 0 0 2px #000, 0 0 0 4px var(--green); margin-left:4px; margin-right:10px; }
+    .foot { color:var(--dim); font-size:13px; margin-top:22px; }
+    .foot a { color:var(--beige); }
+    #err { color:var(--coral); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span>cells and tanks</span><span><a href="../">list</a><a href="https://github.com/ritaachour/cells-and-tanks" rel="noopener">github</a></span></nav>
+  <h1>Public datasets, by organism and scale</h1>
+  <p class="lede">Each dot is one dataset where cells were measured next to what the tank was doing. Hover for the name, click to open the source.</p>
+  <div class="controls" id="controls"></div>
+  <div id="chart"><p id="err" hidden></p></div>
+  <div class="legend"><span><i></i>dataset</span><span><i class="e"></i>includes <em>E. coli</em></span><span><i class="s"></i>single-cell data</span></div>
+  <p class="foot">Built from <a href="../datasets.csv">datasets.csv</a>, so it updates when the list does. Data is CC BY 4.0. Every dataset belongs to the people who made it.</p>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+(function () {
+  var SCALES = ["flask or plate","bench","pilot","plant or field","not stated"];
+  var SCALE_LABEL = {"flask or plate":["flask or","plate"],"bench":["bench"],"pilot":["pilot"],"plant or field":["plant or","field"],"not stated":["not","stated"]};
+  var ORG_ORDER = ["Bacteria","Yeasts","Mixed communities","Filamentous fungi","Microalgae","Multi-organism"];
+  var ORG_LABEL = {"Filamentous fungi":"Fungi","Multi-organism":"More than one"};
+  var ECOLI = /e\.\s*coli|escherichia/i;
+  var BEIGE="#D8CAB6", CORAL="#E85B3C", GREEN="#45C968";
+  var src = new URLSearchParams(location.search).get("src") || "../datasets.csv";
+  var state = { org:"All", scale:"All", single:false, pp:false, ecoli:false };
+  var rows = [];
+
+  function parseCSV(t) {
+    var out=[],row=[],f="",q=false;
+    for (var i=0;i<t.length;i++){var c=t[i];
+      if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+      else if(c==='"') q=true;
+      else if(c===","){row.push(f);f="";}
+      else if(c==="\r"){ if(t[i+1]==="\n")i++; row.push(f);out.push(row);row=[];f=""; }
+      else if(c==="\n"){row.push(f);out.push(row);row=[];f="";}
+      else f+=c; }
+    if(f.length||row.length){row.push(f);out.push(row);}
+    var h=out.shift().map(function(x){return x.trim();});
+    return out.filter(function(r){return r.length>1;}).map(function(r){var o={};h.forEach(function(k,i){o[k]=(r[i]||"");});return o;});
+  }
+  function inferScale(b){ b=b.toLowerCase();
+    if(/full-scale|industrial|10,000|commercial|plant|pond|raceway/.test(b))return "plant or field";
+    if(/pilot|100 l|20 l|10 l/.test(b))return "pilot";
+    if(/plate|flask|20 ml|50 ml|100 ml|bottle/.test(b))return "flask or plate";
+    return "bench"; }
+  function inferOrg(b){ b=b.toLowerCase(); var g="Bacteria";
+    if(/yeast|cerevisiae|pastorianus|yarrowia|rhodotorula|phaffii|pichia|wine/.test(b))g="Yeasts";
+    if(/trichoderma|penicillium|fusarium|filamentous/.test(b))g="Filamentous fungi";
+    if(/digester|biogas|sludge|wastewater|chain-elongation|mixed communit/.test(b))g="Mixed communities";
+    if(/algae|nannochloropsis|raceway|chlorella/.test(b))g="Microalgae";
+    return g; }
+  function norm(r){
+    var blob=[r.section,r.name,r.what_it_is,r.good_for].join(" ");
+    var scale=(r.scale||"").trim()||inferScale(blob);
+    var org=(r.organism_group||"").trim()||inferOrg(blob);
+    var sc=(r.single_cell||"").trim().toLowerCase()||(/cytometr|single-cell/i.test(blob)?"yes":"no");
+    var pp=(r.pilot_or_plant||"").trim().toLowerCase()||((scale==="pilot"||scale==="plant or field")?"yes":"no");
+    return { name:r.name, url:(r.data||"").trim(), org:org, scale:scale, single:sc==="yes", pp:pp==="yes", ecoli:ECOLI.test(r.name+" "+r.what_it_is), detail:r.scale_detail||"" };
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function match(d){
+    if(state.org!=="All"&&d.org!==state.org)return false;
+    if(state.scale!=="All"&&d.scale!==state.scale)return false;
+    if(state.single&&!d.single)return false;
+    if(state.pp&&!d.pp)return false;
+    if(state.ecoli&&!d.ecoli)return false;
+    return true; }
+
+  function controls(){
+    var orgs=ORG_ORDER.filter(function(o){return rows.some(function(r){return r.org===o;});});
+    rows.forEach(function(r){ if(orgs.indexOf(r.org)<0) orgs.push(r.org); });
+    var el=document.getElementById("controls"); el.innerHTML="";
+    function group(label,items,key){
+      var g=document.createElement("div"); g.className="group"; g.innerHTML="<span>"+label+"</span>";
+      items.forEach(function(it){ var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=it.label;
+        b.setAttribute("aria-pressed", String(state[key]===it.value)); b.onclick=function(){ state[key]=it.value; controls(); draw(); }; g.appendChild(b); });
+      el.appendChild(g); }
+    group("organism",[{label:"all",value:"All"}].concat(orgs.map(function(o){return {label:(ORG_LABEL[o]||o).toLowerCase(),value:o};})),"org");
+    group("scale",[{label:"all",value:"All"}].concat(SCALES.map(function(s){return {label:s,value:s};})),"scale");
+    var t=document.createElement("div"); t.className="group";
+    [["single","single-cell only"],["pp","pilot or plant only"],["ecoli","E. coli only"]].forEach(function(p){
+      var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=p[1]; b.setAttribute("aria-pressed",String(state[p[0]]));
+      b.onclick=function(){ state[p[0]]=!state[p[0]]; controls(); draw(); }; t.appendChild(b); });
+    el.appendChild(t);
+    var c=document.createElement("span"); c.id="count"; el.appendChild(c);
+  }
+
+  function draw(){
+    var W=1200, pad=24, labelW=210, gx0=pad+labelW, colw=(W-pad-gx0)/SCALES.length, pitch=30, per=Math.max(1,Math.floor((colw-14)/pitch));
+    var orgs=ORG_ORDER.filter(function(o){return rows.some(function(r){return r.org===o;});});
+    rows.forEach(function(r){ if(orgs.indexOf(r.org)<0) orgs.push(r.org); });
+    var cells={}; rows.forEach(function(r){ (cells[r.org+"|"+r.scale]=cells[r.org+"|"+r.scale]||[]).push(r); });
+    Object.keys(cells).forEach(function(k){ cells[k].sort(function(a,b){return (b.ecoli-a.ecoli)||(b.single-a.single);}); });
+    var hts=orgs.map(function(o){ var n=1; SCALES.forEach(function(s){ n=Math.max(n,Math.ceil((cells[o+"|"+s]||[]).length/per)); }); return n*pitch+24; });
+    var headH=64, H=headH+hts.reduce(function(a,b){return a+b;},0)+8;
+    var ppN=rows.filter(function(r){return r.pp;}).length;
+    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Datasets by organism and scale">';
+    s+='<rect x="'+(gx0+colw*2)+'" y="2" width="'+(colw*2)+'" height="'+(H-4)+'" fill="none" stroke="'+BEIGE+'" stroke-opacity=".35" stroke-width="1.5" rx="10"/>';
+    s+='<text x="'+(gx0+colw*3)+'" y="20" text-anchor="middle" fill="'+GREEN+'" font-size="15" font-weight="600">'+ppN+' of '+rows.length+'</text>';
+    SCALES.forEach(function(sc,i){ SCALE_LABEL[sc].forEach(function(ln,k){ s+='<text x="'+(gx0+colw*(i+.5))+'" y="'+(40+k*16)+'" text-anchor="middle" fill="'+((sc==="pilot"||sc==="plant or field")?"#EFE5D6":BEIGE)+'" font-size="14" font-weight="600">'+ln+'</text>'; }); });
+    var y=headH, n=0, dots=[];
+    orgs.forEach(function(o,oi){
+      var h=hts[oi];
+      if(oi>0) s+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y+'" y2="'+y+'" stroke="'+BEIGE+'" stroke-opacity=".14"/>';
+      var tot=rows.filter(function(r){return r.org===o;}).length;
+      s+='<text x="'+pad+'" y="'+(y+h/2)+'" fill="#EFE5D6" font-size="16" font-weight="500">'+esc(ORG_LABEL[o]||o)+'</text><text x="'+pad+'" y="'+(y+h/2+18)+'" fill="#8D8375" font-size="13">'+tot+'</text>';
+      SCALES.forEach(function(sc,si){
+        var items=cells[o+"|"+sc]||[]; if(!items.length)return;
+        var nr=Math.ceil(items.length/per), bh=nr*pitch;
+        var x0=gx0+colw*si+(colw-Math.min(per,items.length)*pitch)/2+pitch/2, y0=y+(h-bh)/2+pitch/2;
+        items.forEach(function(it,k){
+          var cx=x0+(k%per)*pitch, cy=y0+Math.floor(k/per)*pitch, on=match(it); if(on)n++;
+          var idx=dots.push(it)-1;
+          s+='<a href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer" data-i="'+idx+'" style="cursor:pointer">'
+           +'<circle cx="'+cx+'" cy="'+cy+'" r="14" fill="transparent" />'
+           +(it.single?'<circle cx="'+cx+'" cy="'+cy+'" r="10.5" fill="none" stroke="'+GREEN+'" stroke-width="2.4" opacity="'+(on?1:.12)+'"/>':'')
+           +'<circle cx="'+cx+'" cy="'+cy+'" r="7.2" fill="'+(it.ecoli?CORAL:BEIGE)+'" opacity="'+(on?1:.12)+'"/></a>';
+        });
+      });
+      y+=h;
+    });
+    s+='</svg>';
+    var chart=document.getElementById("chart"); chart.innerHTML=s;
+    document.getElementById("count").textContent=n+" of "+rows.length;
+    var tip=document.getElementById("tip");
+    chart.querySelectorAll("a").forEach(function(a){
+      var d=dots[+a.getAttribute("data-i")];
+      function show(e){ var r=a.getBoundingClientRect();
+        tip.innerHTML="<b>"+esc(d.name)+"</b><span class='m'>"+esc((ORG_LABEL[d.org]||d.org)+" · "+d.scale+(d.single?" · single-cell":"")+(d.detail?" · "+d.detail:""))+"</span><span class='go'>click to open the source</span>";
+        tip.style.display="block"; var tw=tip.offsetWidth, th=tip.offsetHeight;
+        var left=Math.min(Math.max(8,r.left+r.width/2-tw/2),window.innerWidth-tw-8);
+        var top=r.top-th-10; if(top<8) top=r.bottom+10; tip.style.left=left+"px"; tip.style.top=top+"px"; }
+      a.addEventListener("mouseenter",show); a.addEventListener("focus",show);
+      a.addEventListener("mouseleave",function(){tip.style.display="none";}); a.addEventListener("blur",function(){tip.style.display="none";});
+    });
+  }
+
+  fetch(src,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+    .then(function(t){ rows=parseCSV(t).map(norm).filter(function(r){return r.name;}); controls(); draw(); })
+    .catch(function(e){ var el=document.getElementById("err"); el.hidden=false; el.textContent="Could not load "+src+" ("+e.message+"). Open this page from the site, not from a file."; });
+})();
+</script>
+</body>
+</html>

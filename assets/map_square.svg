@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Map of 76 public microbial datasets by organism and scale">
+<rect width="1200" height="1200" fill="#000000"/>
+<text x="56.0" y="97.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="52" font-weight="600" fill="#EFE5D6" text-anchor="start" >76 public datasets, by organism and scale</text>
+<text x="56.0" y="137.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#D8CAB6" text-anchor="start" >each dot is one dataset.</text>
+<text x="56.0" y="177.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="400" fill="#D8CAB6" text-anchor="start" >only 15 are pilot or plant scale, and none are <tspan font-style="italic">E. coli</tspan></text>
+<text x="380.8" y="273.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#D8CAB6" text-anchor="middle" >flask or</text>
+<text x="380.8" y="307.2" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#D8CAB6" text-anchor="middle" >plate</text>
+<text x="550.4" y="273.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#D8CAB6" text-anchor="middle" >bench</text>
+<text x="720.0" y="273.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#EFE5D6" text-anchor="middle" >pilot</text>
+<text x="889.6" y="273.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#EFE5D6" text-anchor="middle" >plant or</text>
+<text x="889.6" y="307.2" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#EFE5D6" text-anchor="middle" >field</text>
+<text x="1059.2" y="273.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#D8CAB6" text-anchor="middle" >not</text>
+<text x="1059.2" y="307.2" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#D8CAB6" text-anchor="middle" >stated</text>
+<rect x="635.2" y="196.8" width="339.2" height="905.2" fill="none" stroke="#D8CAB6" stroke-opacity="0.35" stroke-width="2" rx="10"/>
+<text x="804.8" y="225.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="600" fill="#45C968" text-anchor="middle" >15 of 76</text>
+<text x="56.0" y="443.1" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >Bacteria</text>
+<text x="56.0" y="474.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >24</text>
+<circle cx="380.8" cy="441.6" r="10.0" fill="#E85B3C"/>
+<circle cx="499.4" cy="356.6" r="10.0" fill="#E85B3C"/>
+<circle cx="533.4" cy="356.6" r="10.0" fill="#E85B3C"/>
+<circle cx="567.4" cy="356.6" r="10.0" fill="#E85B3C"/>
+<circle cx="601.4" cy="356.6" r="10.0" fill="#E85B3C"/>
+<circle cx="499.4" cy="390.6" r="10.0" fill="#E85B3C"/>
+<circle cx="533.4" cy="390.6" r="10.0" fill="#E85B3C"/>
+<circle cx="567.4" cy="390.6" r="10.0" fill="#E85B3C"/>
+<circle cx="601.4" cy="390.6" r="10.0" fill="#E85B3C"/>
+<circle cx="499.4" cy="424.6" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="499.4" cy="424.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="424.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="424.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="424.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="458.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="458.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="458.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="458.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="492.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="492.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="492.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="492.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="526.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="720.0" cy="441.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="1059.2" cy="441.6" r="10.0" fill="#D8CAB6"/>
+<line x1="56" x2="1144" y1="566.0" y2="566.0" stroke="#D8CAB6" stroke-opacity="0.14"/>
+<text x="56.0" y="623.9" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >Yeasts</text>
+<text x="56.0" y="655.4" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >18</text>
+<circle cx="329.8" cy="605.4" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="329.8" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="363.8" cy="605.4" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="363.8" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="397.8" cy="605.4" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="397.8" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="431.8" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="329.8" cy="639.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="363.8" cy="639.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="605.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="639.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="639.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="639.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="639.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="703.0" cy="622.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="737.0" cy="622.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="872.6" cy="622.4" r="10.0" fill="#D8CAB6"/>
+<circle cx="906.6" cy="622.4" r="10.0" fill="#D8CAB6"/>
+<line x1="56" x2="1144" y1="678.8" y2="678.8" stroke="#D8CAB6" stroke-opacity="0.14"/>
+<text x="56.0" y="753.7" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >Mixed communities</text>
+<text x="56.0" y="785.2" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >20</text>
+<circle cx="363.8" cy="752.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="397.8" cy="752.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="718.2" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="499.4" cy="718.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="718.2" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="533.4" cy="718.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="718.2" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="567.4" cy="718.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="718.2" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="601.4" cy="718.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="752.2" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="499.4" cy="752.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="752.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="752.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="752.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="786.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="786.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="720.0" cy="752.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="838.6" cy="735.2" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="838.6" cy="735.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="872.6" cy="735.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="906.6" cy="735.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="940.6" cy="735.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="838.6" cy="769.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="872.6" cy="769.2" r="10.0" fill="#D8CAB6"/>
+<circle cx="906.6" cy="769.2" r="10.0" fill="#D8CAB6"/>
+<line x1="56" x2="1144" y1="825.6" y2="825.6" stroke="#D8CAB6" stroke-opacity="0.14"/>
+<text x="56.0" y="883.5" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >Fungi</text>
+<text x="56.0" y="915.0" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >6</text>
+<circle cx="499.4" cy="865.0" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="499.4" cy="865.0" r="10.0" fill="#D8CAB6"/>
+<circle cx="533.4" cy="865.0" r="10.0" fill="#D8CAB6"/>
+<circle cx="567.4" cy="865.0" r="10.0" fill="#D8CAB6"/>
+<circle cx="601.4" cy="865.0" r="10.0" fill="#D8CAB6"/>
+<circle cx="499.4" cy="899.0" r="10.0" fill="#D8CAB6"/>
+<circle cx="1059.2" cy="882.0" r="10.0" fill="#D8CAB6"/>
+<line x1="56" x2="1144" y1="938.4" y2="938.4" stroke="#D8CAB6" stroke-opacity="0.14"/>
+<text x="56.0" y="979.3" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >Microalgae</text>
+<text x="56.0" y="1010.8" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >2</text>
+<circle cx="872.6" cy="977.8" r="10.0" fill="#D8CAB6"/>
+<circle cx="906.6" cy="977.8" r="10.0" fill="#D8CAB6"/>
+<line x1="56" x2="1144" y1="1017.2" y2="1017.2" stroke="#D8CAB6" stroke-opacity="0.14"/>
+<text x="56.0" y="1058.1" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="30" font-weight="500" fill="#EFE5D6" text-anchor="start" >More than one</text>
+<text x="56.0" y="1089.6" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="25.5" font-weight="400" fill="#8D8375" text-anchor="start" >6</text>
+<circle cx="380.8" cy="1056.6" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="380.8" cy="1056.6" r="10.0" fill="#E85B3C"/>
+<circle cx="499.4" cy="1056.6" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="499.4" cy="1056.6" r="10.0" fill="#E85B3C"/>
+<circle cx="533.4" cy="1056.6" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="533.4" cy="1056.6" r="10.0" fill="#E85B3C"/>
+<circle cx="567.4" cy="1056.6" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="567.4" cy="1056.6" r="10.0" fill="#E85B3C"/>
+<circle cx="601.4" cy="1056.6" r="15.6" fill="none" stroke="#45C968" stroke-width="3.7"/>
+<circle cx="601.4" cy="1056.6" r="10.0" fill="#D8CAB6"/>
+<circle cx="1059.2" cy="1056.6" r="10.0" fill="#E85B3C"/>
+<circle cx="67" cy="1125.7" r="8.1" fill="#D8CAB6"/>
+<text x="86.0" y="1134.7" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="24.0" font-weight="400" fill="#D8CAB6" text-anchor="start" >dataset</text>
+<circle cx="217.08" cy="1125.7" r="8.1" fill="#E85B3C"/>
+<text x="236.1" y="1134.7" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="24.0" font-weight="400" fill="#D8CAB6" text-anchor="start" >includes <tspan font-style="italic">E. coli</tspan></text>
+<circle cx="474.68000000000006" cy="1125.7" r="12.6" fill="none" stroke="#45C968" stroke-width="3"/>
+<circle cx="474.68000000000006" cy="1125.7" r="8.1" fill="#D8CAB6"/>
+<text x="493.7" y="1134.7" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="24.0" font-weight="400" fill="#D8CAB6" text-anchor="start" >single-cell data</text>
+<text x="1144.0" y="1172.2" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="24.0" font-weight="400" fill="#8D8375" text-anchor="end" >ritaachour.github.io/cells-and-tanks</text>
+</svg>
