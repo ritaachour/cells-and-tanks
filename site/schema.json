@@ -30,14 +30,14 @@
       },
       "readouts": {
         "cell_state_modality": "Online flow cytometry every 10 to 15 min (per the paper)",
-        "tank_signals": "Not confirmed: the Zenodo record is one archive with no file list",
+        "tank_signals": "The Zenodo record holds one 16.9 GB archive (Published Data Responsiveness.rar) and does not list its files or state which tank logs are included",
         "outcome_variables": "Population shift and population collapse",
-        "pairing_and_clock": "Not confirmed from the public record"
+        "pairing_and_clock": "The Zenodo record does not list the files inside the archive or their timestamps"
       },
       "controls": {
         "within_study_control": "Ethylene glycol pulse runs as non-collapse controls",
         "cross_study_anchor": "None across labs",
-        "normalization_state": "Not confirmed: archive contents are not listed on the record"
+        "normalization_state": "The Zenodo record does not list the files inside the archive or their processing state"
       },
       "access": {
         "accession_or_url": "Zenodo 24502745",
@@ -396,9 +396,9 @@
         "accession_or_url": "ENA/NCBI PRJNA745084; FlowRepository FR-FCM-Z46E",
         "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJNA745084",
         "paper": "Li S. et al. 2022, Frontiers in Microbiology 12:737831, DOI 10.3389/fmicb.2021.737831",
-        "where_outcome_lives": "Figure only (tables unconfirmed)",
+        "where_outcome_lives": "Main figures and Supplementary Table 3.1 in the PDF supplement (Data_Sheet_1.PDF); no standalone spreadsheet deposit",
         "licence": "CC BY 4.0 (article); FlowRepository licence not seen",
-        "disclosure_or_restrictions": "Process series plotted in main figures; table deposit unconfirmed."
+        "disclosure_or_restrictions": "Process series are plotted in the main figures and summarized in Supplementary Table 3.1 inside Data_Sheet_1.PDF; raw cytometry is on FlowRepository (FR-FCM-Z46E) and 16S reads on NCBI (PRJNA745084)."
       }
     }
   },
@@ -1192,7 +1192,7 @@
         "pairing_and_clock": "Continuous aligned spreadsheet time series per run"
       },
       "controls": {
-        "within_study_control": "Not confirmed (none stated in the deposit)",
+        "within_study_control": "None (no dedicated control run is listed in the deposit or paper; experiment 6 had no detected permittivity anomalies)",
         "cross_study_anchor": "None across labs",
         "normalization_state": "Raw probe and pump logs in single spreadsheet"
       },
@@ -1334,7 +1334,7 @@
         "perturbation_variables": "Three nutrient/substrate limitation regimes driving growth-rate shifts",
         "n_runs": "Not specified in deposit summary",
         "n_conditions": "3 limitation regimes across 2 species",
-        "replicates_per_condition": "Not confirmed"
+        "replicates_per_condition": "Quadruplicate bioreactor runs for C. necator; duplicate bioreactor runs for K. phaffii"
       },
       "readouts": {
         "cell_state_modality": "Proteomics (PXD041491) and flow cytometry (FR-FCM-Z6Y6)",
@@ -1352,7 +1352,7 @@
         "primary_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD041491",
         "paper": "Sakarika M. et al. 2023, Microbial Cell Factories 22:254",
         "where_outcome_lives": "Figure only (other data on request)",
-        "licence": "CC0 (PRIDE data); FlowRepository not checked",
+        "licence": "CC0 (PRIDE PXD041491); CC BY 4.0 (article); no licence stated on FlowRepository record FR-FCM-Z6Y6",
         "disclosure_or_restrictions": "Outcomes are not deposited; paper states other data is available on request."
       }
     }
@@ -1939,7 +1939,7 @@
       },
       "readouts": {
         "cell_state_modality": "RNA-seq (12 samples on GEO) plus metabolomics described in study",
-        "tank_signals": "Gas-liquid transfer rates (location of full table unconfirmed)",
+        "tank_signals": "Gas-liquid mass transfer rates and steady-state physiology are reported in the Cell Systems article; GEO GSE90792 holds transcriptomics files only",
         "outcome_variables": "Metabolic shift and acetyl-CoA depletion at highest biomass",
         "pairing_and_clock": "Condition-level steady states"
       },
@@ -1952,9 +1952,9 @@
         "accession_or_url": "GEO GSE90792",
         "primary_url": "https://www.omicsdi.org/dataset/geo/GSE90792",
         "paper": "Valgepea et al. 2017, Cell Systems, PMID 28527885",
-        "where_outcome_lives": "Unverified (physiology table location not confirmed)",
+        "where_outcome_lives": "Cell Systems article (not deposited in GEO GSE90792, which holds RPKM and expression-change tables only)",
         "licence": "Not stated on GEO record",
-        "disclosure_or_restrictions": "Exact location of the physiology table could not be confirmed."
+        "disclosure_or_restrictions": "GEO GSE90792 holds processed transcriptomics tables only; steady-state physiology and gas-transfer data are published in the Cell Systems article and its supplement."
       }
     }
   },
@@ -2103,7 +2103,7 @@
         "primary_url": "https://www.omicsdi.org/dataset/pride/PXD062027",
         "paper": "Ingelman et al., Microbial Biotechnology 2025",
         "where_outcome_lives": "SI table (Tables S1 to S6) and paper text",
-        "licence": "CC0 (PRIDE data); article licence not checked",
+        "licence": "CC0 (PRIDE PXD062027); CC BY 4.0 (article)",
         "disclosure_or_restrictions": "One proteome per run across 5 strains."
       }
     }
@@ -2152,9 +2152,9 @@
         "accession_or_url": "PMC3389018; GEO GSE31076",
         "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3389018",
         "paper": "Bron et al. 2012, PLoS ONE",
-        "where_outcome_lives": "Paper Table 1 (FermDB organic acids unconfirmed)",
+        "where_outcome_lives": "Paper Table 1 (growth rate and ODmax); organic acid profiles were hosted on FermDB, which did not respond on 16 Dec 2026",
         "licence": "CC BY (PLoS ONE); GEO terms",
-        "disclosure_or_restrictions": "Organic acid data linked to FermDB platform whose availability is unconfirmed."
+        "disclosure_or_restrictions": "Organic acid profiles were hosted on FermDB (http://www.cmbi.ru.nl/fermdb), which did not respond on 16 Dec 2026."
       }
     }
   },
@@ -3730,7 +3730,7 @@
     "scale_tier": "Bench (0.25 to 10 L)",
     "pilot_or_plant": false,
     "has_failure": false,
-    "shared_timeline": null,
+    "shared_timeline": true,
     "has_tank_logs": false,
     "schema": {
       "contexts": {
@@ -3751,7 +3751,7 @@
         "cell_state_modality": "Flow cytometry (448 samples, 80 gates) plus 16S of whole communities and sorted cells",
         "tank_signals": "COD, ammonium and phosphate removal, dry weight and cell number",
         "outcome_variables": "Community stability and nutrient removal (no product outcome)",
-        "pairing_and_clock": "Same reactors; sampling times of the process values not checked"
+        "pairing_and_clock": "Shared 110-day clock across the 6 reactors; GitHub all.csv pairs the 80 cytometry gates with OD, pH, EC, COD, ammonium, phosphate, dry weight and cell number by Reactor and Time (days)"
       },
       "controls": {
         "within_study_control": "Unconnected phases before and after the connected ones",
@@ -3759,12 +3759,12 @@
         "normalization_state": "Raw FCS on FlowRepository; function tables in the supplement"
       },
       "access": {
-        "accession_or_url": "NCBI PRJNA756026; FlowRepository FR-FCM-Z3MU",
+        "accession_or_url": "NCBI PRJNA756026; FlowRepository FR-FCM-Z3MU; GitHub ufzshuangli/mc_masstransfer",
         "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9169928",
         "paper": "Li S. et al. 2022, PNAS, DOI 10.1073/pnas.2117814119",
-        "where_outcome_lives": "SI tables (Appendix section S3)",
+        "where_outcome_lives": "GitHub (code_lis_210406/all.csv and parameters/*.csv) and PNAS SI tables (Appendix section S3)",
         "licence": "CC BY-NC-ND 4.0 (article); FlowRepository licence not seen",
-        "disclosure_or_restrictions": "One connected system, so the reactors are not independent. We didn't open the FlowRepository record."
+        "disclosure_or_restrictions": "One connected system, so the reactors are not independent. Combined cytometry gate and parameter tables are on GitHub (ufzshuangli/mc_masstransfer)."
       }
     }
   },
