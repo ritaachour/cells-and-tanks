@@ -2158,7 +2158,7 @@
       }
     }
   },
-  "https://www.omicsdi.org/dataset/geo/GSE72042": {
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72045": {
     "slug": "dijkstra-2016-llactis-three-strains",
     "organism_group": "Bacteria",
     "organism_tags": [
@@ -2183,12 +2183,12 @@
       "perturbations": {
         "study_type": "Interventional perturbation",
         "perturbation_variables": "12 fermentation conditions followed by heat and oxidative stress survival assays",
-        "n_runs": "36 (32 arrays each in GEO for IL1403 and KF147)",
+        "n_runs": "36 (96 arrays in GEO SuperSeries GSE72045: 32 each for IL1403, KF147 and SK11)",
         "n_conditions": "12 conditions x 3 strains",
         "replicates_per_condition": "Biological replicates"
       },
       "readouts": {
-        "cell_state_modality": "Transcriptomics (GEO GSE72042, GSE72043)",
+        "cell_state_modality": "Transcriptomics (GEO SuperSeries GSE72045: IL1403 GSE72042, KF147 GSE72043, SK11 GSE72044; 32 arrays each)",
         "tank_signals": "Fermentation condition metadata",
         "outcome_variables": "Post-fermentation survival under heat and oxidative stress",
         "pairing_and_clock": "Single harvest transcriptome paired with stress survival"
@@ -2199,12 +2199,12 @@
         "normalization_state": "GEO processed transcriptomes"
       },
       "access": {
-        "accession_or_url": "GEO GSE72042, GSE72043",
-        "primary_url": "https://www.omicsdi.org/dataset/geo/GSE72042",
+        "accession_or_url": "GEO GSE72045 (GSE72042, GSE72043, GSE72044); BioProject PRJNA292808",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72045",
         "paper": "Dijkstra et al. 2016, PLoS ONE 11(12):e0167944, PMC5156439",
-        "where_outcome_lives": "SI table (expected in PLoS ONE SI; unconfirmed)",
-        "licence": "Not stated on opened pages",
-        "disclosure_or_restrictions": "SK11 accession not confirmed; outcome is lab stress survival rather than tank failure."
+        "where_outcome_lives": "Paper Table 1 and S1 Table (heat and oxidative stress survival, growth rate and ODfinal)",
+        "licence": "CC BY 4.0 (PLoS ONE article); GEO terms",
+        "disclosure_or_restrictions": "All three strains are in GEO SuperSeries GSE72045 (IL1403: GSE72042, KF147: GSE72043, SK11: GSE72044); outcome is lab stress survival instead of tank failure."
       }
     }
   },
