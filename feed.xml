@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cells and tanks: recently added datasets</title>
+    <link>https://ritaachour.github.io/cells-and-tanks/</link>
+    <description>Public datasets added to the cells and tanks list, newest first.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://ritaachour.github.io/cells-and-tanks/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Pseudomonas putida in continuous culture with benzoate (Sehrt 2026, Delvigne lab)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-sehrt-2026-p-putida-continuous</link>
+      <guid isPermaLink="false">https://zenodo.org/records/24502745</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Looking at how a population reacts to repeated benzoate pulses, with cells measured every 10 to 15 minutes.</description>
+    </item>
+    <item>
+      <title>Brewing yeast cultivations with inline and offline data</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-brewing-yeast-inline-offline</link>
+      <guid isPermaLink="false">https://zenodo.org/records/19690248</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A clean, time-aligned set of tank readings across many runs with different settings.</description>
+    </item>
+    <item>
+      <title>E. coli scale-down fed-batches with RNA-seq (Bafna-Rührer 2024, glucose oscillations)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-bafna-ruhrer-2024-glucose-oscillations</link>
+      <guid isPermaLink="false">https://github.com/jonruh/Effects-of-glucose-oscillations-on-E.-coli</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Matching a gene-activity snapshot to the full reactor log of the same run.</description>
+    </item>
+    <item>
+      <title>E. coli with glucose and oxygen oscillations (Bafna-Rührer 2024, second study)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-bafna-ruhrer-2024-glucose-oxygen</link>
+      <guid isPermaLink="false">https://doi.org/10.5281/zenodo.10642598</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A second, similar set to test whether what you learned on the first one carries over.</description>
+    </item>
+    <item>
+      <title>E. coli in a stirred tank plus plug-flow loop (Löffler 2016, Simen 2017, Takors lab)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-takors-str-pfr-ecoli</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90743</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how gene activity changes over 28 hours when cells cycle through different zones of a tank.</description>
+    </item>
+    <item>
+      <title>Biogas reactor fed glycolate for 526 days (Günther 2018)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-gunther-2018-biogas-glycolate-526d</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJEB27800</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A long series with real failures and the cytometry data in the same table as the process data.</description>
+    </item>
+    <item>
+      <title>Chain-elongation reactor, 241 days (Lambrecht 2019)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-lambrecht-2019-chain-elongation-241d</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJNA504543</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how a microbial community&apos;s cytometry fingerprint tracks product formation as pH changes.</description>
+    </item>
+    <item>
+      <title>Wastewater community hit with fosfomycin, 672 hours</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-li-2022-wastewater-fosfomycin-672h</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJNA745084</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Watching a community respond to an antibiotic over four weeks.</description>
+    </item>
+    <item>
+      <title>Mock community, then a wastewater community, with pH and temperature pulses, 435 hours</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-liu-2018-mock-wastewater-pulses-435h</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC5770544</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A test bed for early-warning ideas, since the community&apos;s stability is the outcome.</description>
+    </item>
+    <item>
+      <title>ReacSight: eight parallel yeast cultures with cytometry every 2 hours</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-reacsight-bertaux-2022</link>
+      <guid isPermaLink="false">https://zenodo.org/records/4776009</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dense cell measurements from many cultures run at once.</description>
+    </item>
+    <item>
+      <title>Online cytometry every 12 minutes in chemostats and Segregostats (Henrion 2023, Delvigne lab)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-henrion-2023-segregostats</link>
+      <guid isPermaLink="false">https://www.nature.com/articles/s41467-023-41917-z</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how subpopulations appear and disappear over time.</description>
+    </item>
+    <item>
+      <title>E. coli and yeast chemostats with glucose pulses</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-heins-2019-ecoli-yeast-glucose-pulses</link>
+      <guid isPermaLink="false">https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2019.00187/full</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>One of the few sets with cytometry and the usual tank sensors in the same runs.</description>
+    </item>
+    <item>
+      <title>Segregostat and scale-down reactors with cytometry every 12 minutes (Delvenne 2026, Delvigne lab)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-delvenne-2026-segregostat-scale-down</link>
+      <guid isPermaLink="false">https://zenodo.org/records/17453611</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how a population&apos;s stress response holds up when cells cycle through uneven zones.</description>
+    </item>
+    <item>
+      <title>Six connected reactors with a wastewater community, 110 days (Li 2022)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-li-2022-looped-mass-transfer</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC9169928</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Watching five communities that started the same drift apart, then line up once they&apos;re connected.</description>
+    </item>
+    <item>
+      <title>Yeast secretion platform, eight parallel turbidostats (Sosa-Carrillo 2023)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-sosa-carrillo-2023-yeast-secretion</link>
+      <guid isPermaLink="false">https://zenodo.org/records/7418639</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Pairing a stress response inside the cell with how much protein comes out.</description>
+    </item>
+    <item>
+      <title>Two Brazilian sugarcane ethanol plants (Lino 2024)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-lino-2024-brazilian-ethanol-plants</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJEB33675</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A rare look at a real industrial yeast fermentation and the bacteria living in it.</description>
+    </item>
+    <item>
+      <title>258 yeast and bacteria ethanol fermentations (Lino 2021)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-lino-2021-258-yeast-bacteria-ethanol</link>
+      <guid isPermaLink="false">https://doi.org/10.1038/s41467-021-21844-7</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing which contaminant combinations hurt ethanol yield.</description>
+    </item>
+    <item>
+      <title>Rhodotorula toruloides under nitrogen limitation (multi-omics)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-gluth-2025-rhodotorula-toruloides</link>
+      <guid isPermaLink="false">https://doi.org/10.25584/3367537</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A deep look at how an oil-making yeast rewires itself when nitrogen runs out.</description>
+    </item>
+    <item>
+      <title>Yarrowia lipolytica 20 L fed-batch (transcriptome time course)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-morin-2011-yarrowia-20l-fedbatch</link>
+      <guid isPermaLink="false">https://omicsdi.org/dataset/biostudies-arrayexpress/E-GEOD-29046</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing gene activity in a larger tank as cells change what they do.</description>
+    </item>
+    <item>
+      <title>Yarrowia lipolytica at pH 2, 4 and 6 (Zhang 2019)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-zhang-2019-yarrowia-ph</link>
+      <guid isPermaLink="false">https://databank.illinois.edu/datasets/IDB-1819918</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how pH moves a yeast between making citric acid and making lipids.</description>
+    </item>
+    <item>
+      <title>TU Delft yeast chemostat compendium (170 arrays, 55 conditions)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-knijnenburg-2009-tu-delft-chemostat</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE11452</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A many-condition expression set for one lab strain.</description>
+    </item>
+    <item>
+      <title>INRAE wine fermentation design (15 runs)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-godillot-2023-inrae-wine-design</link>
+      <guid isPermaLink="false">https://doi.org/10.57745/MUFRM9</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Matching off-gas readings to a designed set of conditions.</description>
+    </item>
+    <item>
+      <title>Wine yeast phenomics (Peltier 2018)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-peltier-2018-wine-yeast-phenomics</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC5774694</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Many strains in many conditions, so you can see how strain and environment combine.</description>
+    </item>
+    <item>
+      <title>Protein burden in chemostats (6 strains)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-kastberg-2025-kphaffii-protein-burden</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJNA1144800</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing what making a foreign protein costs the cell.</description>
+    </item>
+    <item>
+      <title>Retentostat time courses of a VHH-secreting strain (Rebnegger)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-rebnegger-2024-kphaffii-retentostat</link>
+      <guid isPermaLink="false">https://doi.org/10.5281/zenodo.10148579</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Cells at near-zero growth, where protein production per cell can be tracked over time.</description>
+    </item>
+    <item>
+      <title>Oxygen-limited chemostats with redox sensors</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-kostopoulou-2025-kphaffii-oxygen-redox</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE277464</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A look at cell redox state during a shift in oxygen.</description>
+    </item>
+    <item>
+      <title>Eight fed-batches with dielectric spectroscopy</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-bolmanis-2025-kphaffii-dielectric</link>
+      <guid isPermaLink="false">https://doi.org/10.5281/zenodo.14264619</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Process logs paired with a live-biomass probe across eight runs.</description>
+    </item>
+    <item>
+      <title>Nine clones with one copy of the same gene</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-aw-2017-kphaffii-nine-clones</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5124</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The productivity spread comes from the clone, so you can look for what explains it.</description>
+    </item>
+    <item>
+      <title>10,000 L industrial phytase fed-batch</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-zhang-2020-kphaffii-10000l-phytase</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142326</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>One of the few public views of gene activity at 10,000 L.</description>
+    </item>
+    <item>
+      <title>Growth rate and limitation vs cell composition (K. phaffii and Cupriavidus necator)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-sakarika-2023-kphaffii-cnecator</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/pride/archive/projects/PXD041491</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how cell composition shifts with growth rate.</description>
+    </item>
+    <item>
+      <title>Raw flow cytometry of K. phaffii across pH and buffers</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-eigenfeld-kphaffii-raw-cytometry</link>
+      <guid isPermaLink="false">https://doi.org/10.5281/zenodo.20157668</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>One of the few raw cytometry sets for this yeast, with real single-cell structure.</description>
+    </item>
+    <item>
+      <title>19 high-density fed-batches of three yeasts with an online optical signal</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-del-hierro-2026-19-yeast-fedbatches</link>
+      <guid isPermaLink="false">https://doi.org/10.5281/zenodo.17540316</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A clean multi-batch set for testing soft sensors (models that infer a hard-to-measure value from easy ones).</description>
+    </item>
+    <item>
+      <title>Phenylalanine-producing E. coli, stirred tank vs scale-down</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-arulrajah-2026-ecoli-phe-proteome</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/pride/archive/projects/PXD078680</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how the proteome changes when cells cycle through uneven zones.</description>
+    </item>
+    <item>
+      <title>24 designed fed-batches of an industrial E. coli process</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-ruedt-2025-24-industrial-ecoli-scfv</link>
+      <guid isPermaLink="false">https://zenodo.org/records/16315733</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A rare set that links process settings to product quality in an industrial-style process.</description>
+    </item>
+    <item>
+      <title>Intracellular and extracellular metabolome of succinate runs</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-cortada-garcia-2023-ecoli-succinate-metabolome</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/metabolights/MTBLS6667</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A time course of what&apos;s inside the cells next to what&apos;s in the broth.</description>
+    </item>
+    <item>
+      <title>On-line broth metabolomics every 5 minutes</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-cortada-garcia-2024-online-broth-metabolomics</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/metabolights/MTBLS7889</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dense, fast chemistry of the broth.</description>
+    </item>
+    <item>
+      <title>Four E. coli lineages in 12 batch fermentations (Tanaka 2026)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-tanaka-2026-four-ecoli-lineages</link>
+      <guid isPermaLink="false">https://doi.org/10.1021/acs.analchem.6c01820</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Comparing how different lineages handle the same conditions.</description>
+    </item>
+    <item>
+      <title>Bioprocess Atlas, 171 published runs across six organisms</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-bioprocess-atlas-171-runs</link>
+      <guid isPermaLink="false">https://zenodo.org/records/24287599</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A shared schema and a map of what&apos;s already published.</description>
+    </item>
+    <item>
+      <title>Engineered E. coli making isopentenol and limonene</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-jbei-kineticlearning-ecoli</link>
+      <guid isPermaLink="false">https://github.com/JBEI/KineticLearning</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A design-build-test example with cell state and production side by side.</description>
+    </item>
+    <item>
+      <title>Zymomonas mobilis 2,3-butanediol campaign (NREL)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-nrel-zymomonas-bdo-campaign</link>
+      <guid isPermaLink="false">https://doi.org/10.7799/2572585</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A large set pairing spectra with measured chemistry.</description>
+    </item>
+    <item>
+      <title>Clostridium autoethanogenum growth-rate chemostats</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-mahamkali-2022-cauto-growth-rate</link>
+      <guid isPermaLink="false">https://www.omicsdi.org/dataset/geo/GSE196640</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how a gas-fermenting bacterium&apos;s gene activity changes with growth rate.</description>
+    </item>
+    <item>
+      <title>C. autoethanogenum ATP homeostasis chemostats</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-valgepea-2017-cauto-atp-homeostasis</link>
+      <guid isPermaLink="false">https://www.omicsdi.org/dataset/geo/GSE90792</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A look at what happens near a metabolic limit.</description>
+    </item>
+    <item>
+      <title>C. autoethanogenum on CO, high-H2 CO and syngas</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-valgepea-2018-cauto-gas-mixes</link>
+      <guid isPermaLink="false">https://link.springer.com/doi/10.1186/s13068-018-1052-9</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Proteome plus metabolites across three gas mixes.</description>
+    </item>
+    <item>
+      <title>C. autoethanogenum evolved on gas, with washout events</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-liew-2024-cauto-evolved-washout</link>
+      <guid isPermaLink="false">https://www.omicsdi.org/dataset/pride/PXD048075</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A small set with real washout events (the culture failing to hold).</description>
+    </item>
+    <item>
+      <title>C. autoethanogenum reverse-engineered mutants</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-valgepea-2025-cauto-reverse-engineered</link>
+      <guid isPermaLink="false">https://www.omicsdi.org/dataset/pride/PXD062027</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Testing which mutations explain the evolved behaviour.</description>
+    </item>
+    <item>
+      <title>Lactiplantibacillus plantarum across 24 to 29 conditions</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-stevens-2012-lplantarum-29-conditions</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC3389018</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Mapping fermentation conditions to gene activity.</description>
+    </item>
+    <item>
+      <title>Lactococcus lactis, three strains over 12 conditions</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-dijkstra-2016-llactis-three-strains</link>
+      <guid isPermaLink="false">https://www.omicsdi.org/dataset/geo/GSE72042</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Comparing strains under the same conditions.</description>
+    </item>
+    <item>
+      <title>Clostridium beijerinckii ABE fermentation time course</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-sedlar-2018-cbeijerinckii-abe</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC5975590</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A within-run gene-activity time course with a solvent outcome.</description>
+    </item>
+    <item>
+      <title>Bacillus licheniformis enzyme production fed-batches</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-wiegand-2013-blicheniformis-protease</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC3878961/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Gene and protein activity over an industrial-style fed-batch.</description>
+    </item>
+    <item>
+      <title>C. autoethanogenum with more hydrogen</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-davin-2024-cauto-more-hydrogen</link>
+      <guid isPermaLink="false">https://link.springer.com/10.1186/s13068-024-02554-w</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how extra hydrogen changes the cell&apos;s proteins.</description>
+    </item>
+    <item>
+      <title>Trichoderma reesei protein production load (Pakula 2016)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-pakula-2016-treesei-protein-load</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJNA293671</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A well-labelled set of how protein production loads a fungus over time.</description>
+    </item>
+    <item>
+      <title>Streptomyces coelicolor fermenter time series</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-nieselt-2010-scoelicolor-stream</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-GEOD-18489</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>High-resolution gene activity through a nutrient shift.</description>
+    </item>
+    <item>
+      <title>S. coelicolor M145 vs M1152, 6 batch fermentations</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-sulheim-2020-scoelicolor-m145-m1152</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132487</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing what removing gene clusters does to the cell over a run.</description>
+    </item>
+    <item>
+      <title>Penicillium chrysogenum designed fed-batches (14 runs)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-veiter-2020-pchrysogenum-14-fedbatches</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC7020361/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A designed set with a cytometry readout and production per run. Only run-level values are public (Tables 1 and 2), not time series.</description>
+    </item>
+    <item>
+      <title>P. chrysogenum penicillin decline in long chemostats</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-douma-2011-pchrysogenum-decline</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24212</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A rare public case of a production decline with gene activity before and after.</description>
+    </item>
+    <item>
+      <title>T. reesei Rut-C30 lactose chemostats</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-arvas-2011-treesei-rutc30-chemostats</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30458</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Linking gene activity to protein production rate.</description>
+    </item>
+    <item>
+      <title>T. reesei lactose fed-batches, NG14 vs Rut-C30</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-poggi-parodi-2014-treesei-ng14-rutc30</link>
+      <guid isPermaLink="false">https://pmc.ncbi.nlm.nih.gov/articles/PMC4279801/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Early gene response after induction in two strains.</description>
+    </item>
+    <item>
+      <title>Streptomyces albidoflavus nybomycin strains</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-stegmuller-2024-salbidoflavus-nybomycin</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240471</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how each engineering step changes gene activity over time.</description>
+    </item>
+    <item>
+      <title>Mycoprotein fungus Fusarium venenatum, colonial variants</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-connell-2025-fusarium-venenatum-variants</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJNA1151243</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Context on why a commercial fungal fermentation loses output.</description>
+    </item>
+    <item>
+      <title>Glycerol-shocked sludge reactors (Krohn 2025)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-krohn-2025-glycerol-sludge-reactors</link>
+      <guid isPermaLink="false">https://github.com/Andy-Ball-Lab/j.watres.2025.123548</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Daily gas data next to regular microbial samples through real failures.</description>
+    </item>
+    <item>
+      <title>Six full-scale biogas reactors in Italy, 18 months (Santinello 2024)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-santinello-2024-italy-biogas</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1101514</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A rare full-scale set with genomes of the organisms.</description>
+    </item>
+    <item>
+      <title>Swedish commercial biogas plants (Singh 2021)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-singh-2021-swedish-biogas</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA723176</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full-scale plants around real disturbances.</description>
+    </item>
+    <item>
+      <title>Sludge digesters with fat, oil and grease shocks</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-berninghaus-2022-sludge-fog-shocks</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803944</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Both failing and non-failing shocks, so you have contrasts.</description>
+    </item>
+    <item>
+      <title>20 full-scale digesters, monthly for a year</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-calusinska-2018-20-fullscale-digesters</link>
+      <guid isPermaLink="false">https://doi.org/10.1186/s13068-018-1195-8</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A baseline of normal swings in healthy plants.</description>
+    </item>
+    <item>
+      <title>German biogas plant through an ammonia crisis</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-fischer-2019-german-biogas-ammonia</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A long full-scale series through an inhibition event.</description>
+    </item>
+    <item>
+      <title>Two chain-elongation reactors with machine-learning prediction</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-liu-2022-two-chain-elongation-ml</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJEB38353</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A worked example of predicting productivity from community data.</description>
+    </item>
+    <item>
+      <title>Digesters across 10 doses of ammonia and phenol</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-poirier-2018-digesters-ammonia-phenol</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA450311</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dose-response across many inhibitor levels.</description>
+    </item>
+    <item>
+      <title>Dairy-manure digesters with a propionic acid shock</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-khafipour-2020-dairy-manure-propionic</link>
+      <guid isPermaLink="false">https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2020.604838/full</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A long series with a known failure trigger.</description>
+    </item>
+    <item>
+      <title>Pilot digesters overfed to acidosis</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-goux-2015-100l-pilot-acidosis</link>
+      <guid isPermaLink="false">https://link.springer.com/article/10.1186/s13068-015-0309-9</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A clean failure and recovery in small pilots.</description>
+    </item>
+    <item>
+      <title>80 full-scale digester samples (Germany, Austria, Netherlands)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-otto-2024-80-fullscale-digesters</link>
+      <guid isPermaLink="false">https://link.springer.com/article/10.1186/s13068-024-02525-1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A cross-plant snapshot, including industrial wastewater plants.</description>
+    </item>
+    <item>
+      <title>64 Belgian digesters with several readouts (De Vrieze 2021)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-de-vrieze-2021-64-belgian-digesters</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/pride/archive/projects/PXD024788</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Four views of the same sample, including cytometry.</description>
+    </item>
+    <item>
+      <title>Manure reactors with two ammonia shocks</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-gaspari-2024-manure-ammonia-shocks</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA983118</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Fast response to a shock, in DNA and RNA.</description>
+    </item>
+    <item>
+      <title>Hydrogen-making serum bottles with an invader</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-navarro-diaz-2024-hydrogen-invader</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA814689</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Diversity and invasion in a controlled setup, with uninvaded controls.</description>
+    </item>
+    <item>
+      <title>Activated-sludge foam community</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-delogu-2023-activated-sludge-foam</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA230567</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A multi-omic series with plant sensors on an engineered community.</description>
+    </item>
+    <item>
+      <title>OSPREY outdoor Nannochloropsis ponds, 2020 to 2023</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-corcoran-2024-osprey-nannochloropsis</link>
+      <guid isPermaLink="false">https://doi.org/10.3390/data9110126</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Years of outdoor data with a simple health signal.</description>
+    </item>
+    <item>
+      <title>ATP3 outdoor algae raceways at 5 US sites</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-knoshaug-2018-atp3-algae-raceways</link>
+      <guid isPermaLink="false">https://doi.org/10.1038/sdata.2018.267</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Large multi-site outdoor data with state and productivity.</description>
+    </item>
+  </channel>
+</rss>
