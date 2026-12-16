@@ -6,7 +6,7 @@ We're sharing the list because more people are building virtual cells (computer 
 
 Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection ([Nature Methods, 2024](https://www.nature.com/articles/s41592-024-02201-0)). Data on microbes in tanks is scattered across papers and repositories, with no common list of what exists or what each set can be used for.
 
-For each dataset, we describe what it contains and what it's good for. We note what changed in the experiment, what was measured, whether the cell and tank data share a timeline, and whether the study included a control. We checked the data records and most of the papers, but only downloaded some of the files. Check the files before building on a dataset. We've flagged the records that didn't load.
+For each dataset, we describe what it contains and what it's good for. We note what changed in the experiment, what was measured, whether the cell and tank data share a timeline, and whether the study included a control. Check the files before building on a dataset. We've flagged the records that didn't load.
 
 If you have a dataset like this or know of one we missed, we'd like to add it. The gaps are listed below, and you can [submit a link through the dataset form](#add-yours). The same list is in [`datasets.csv`](datasets.csv).
 
