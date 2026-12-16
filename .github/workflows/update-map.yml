@@ -1,0 +1,39 @@
+name: Update map
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - datasets.csv
+      - scripts/make_map.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fonts and cairosvg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y fonts-liberation fonts-dejavu-core
+          pip install cairosvg
+      - name: Redraw the map
+        run: python scripts/make_map.py
+      - name: Commit the new map
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "Map unchanged"
+          else
+            git commit -m "Redraw map from datasets.csv"
+            git push
+          fi
