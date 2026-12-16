@@ -2973,28 +2973,28 @@
     "scale_tier": "Bench (0.25 to 10 L)",
     "pilot_or_plant": false,
     "has_failure": true,
-    "shared_timeline": null,
+    "shared_timeline": true,
     "has_tank_logs": false,
     "schema": {
       "contexts": {
         "organism": "Mixed anaerobic digester community (municipal sludge + FOG)",
         "strain_id": "Mixed sludge community",
         "medium_composition": "Municipal sludge with fat, oil and grease (FOG) shock loads",
-        "scale_and_vessel": "3 lab-scale sludge digesters (over 335 days)",
+        "scale_and_vessel": "3 continuously stirred digesters, 1.5 L working volume, 37 °C (one for 335 days, two for 100 days)",
         "operating_mode": "Continuous with shock pulses"
       },
       "perturbations": {
         "study_type": "Interventional perturbation",
-        "perturbation_variables": "Moderate single, large single and repeated FOG shocks (5 failing, 8 non-failing)",
+        "perturbation_variables": "Long-term reactor: 11 FOG shocks (A twice, B six times, C three times); single-shock reactors: one B or one C shock (5 failing, 8 non-failing)",
         "n_runs": "3 reactors (128 16S runs across 3 BioProjects)",
         "n_conditions": "Failing vs non-failing FOG shock regimes",
-        "replicates_per_condition": "Repeated shock episodes"
+        "replicates_per_condition": "Repeated shock episodes in the long-term reactor; one reactor per single shock"
       },
       "readouts": {
         "cell_state_modality": "16S amplicon sequencing (128 runs across PRJNA803944, PRJNA804324, PRJNA804334)",
-        "tank_signals": "Plotted in companion paywalled paper (J. Cleaner Production)",
-        "outcome_variables": "5 failure shocks and 8 non-failure shocks (recovery 27 to 43 days)",
-        "pairing_and_clock": "Alignment unverified because papers are paywalled"
+        "tank_signals": "Biogas production, methane content, organic acids and loading rate plotted by day in both papers",
+        "outcome_variables": "5 failure shocks and 8 non-failure shocks; after the three large shocks, organic acids took 35, 39 and 43 days and methane 27.5, 26.5 and 34.5 days to recover",
+        "pairing_and_clock": "16S sampling days are marked on the same day axis as the process data (Fig. 1, Bioresource Technology 2022)"
       },
       "controls": {
         "within_study_control": "Non-failing moderate FOG shocks",
@@ -3005,9 +3005,9 @@
         "accession_or_url": "NCBI PRJNA803944, PRJNA804324, PRJNA804334",
         "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803944",
         "paper": "Berninghaus and Radniecki 2022, Bioresour Technol 359:127400 & J Clean Prod 362:132447",
-        "where_outcome_lives": "Paywalled paper figures (no tabulated deposit found)",
-        "licence": "Not stated (paywalled papers; SRA public)",
-        "disclosure_or_restrictions": "Papers are paywalled; sample-to-process alignment could not be verified."
+        "where_outcome_lives": "Paper figures (no tabulated deposit found)",
+        "licence": "Not stated (SRA reads public)",
+        "disclosure_or_restrictions": "Process data are only in the papers' figures, so pairing samples with process values means reading them off the plots."
       }
     }
   },
@@ -3171,7 +3171,7 @@
     "data_types": [
       "Community sequencing"
     ],
-    "scale_tier": "Micro / flask (< 0.25 L)",
+    "scale_tier": "Not stated / mixed",
     "pilot_or_plant": false,
     "has_failure": true,
     "shared_timeline": true,
@@ -3181,7 +3181,7 @@
         "organism": "Mesophilic anaerobic digester community",
         "strain_id": "Mixed AD inoculum",
         "medium_composition": "Anaerobic batch medium with ammonia (0 to 50 g/L) or phenol (0 to 5 g/L)",
-        "scale_and_vessel": "60 small batch digester bottles",
+        "scale_and_vessel": "60 batch digester bottles, each with 20 g sludge and 50 g biowaste (bottle size not stated)",
         "operating_mode": "Batch"
       },
       "perturbations": {
@@ -3206,8 +3206,8 @@
         "accession_or_url": "NCBI BioProject PRJNA450311",
         "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA450311",
         "paper": "Poirier et al. 2018, Data in Brief (PMC6141805)",
-        "where_outcome_lives": "SI table / Data in Brief article (not opened)",
-        "licence": "CC BY 4.0 (expected per Data in Brief policy; not verified on page)",
+        "where_outcome_lives": "Supplementary Tables 2 to 11 of the Data in Brief article",
+        "licence": "CC BY",
         "disclosure_or_restrictions": "Batch only and older Ion Torrent sequencing reads."
       }
     }
