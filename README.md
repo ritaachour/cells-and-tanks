@@ -477,7 +477,7 @@ Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA723176
 
 ### Sludge digesters with fat, oil and grease shocks
 
-- **What it is:** Three lab-scale sludge digesters given moderate single, large single and repeated fat, oil and grease shocks, measuring 128 16S runs across three BioProjects alongside failing and non-failing shock episodes. The papers are paywalled, so process details come from record titles.
+- **What it is:** Three 1.5 L lab-scale sludge digesters: one run for 335 days through 11 fat, oil and grease shocks of three strengths with a recovery after each, and two run for 100 days, each with one moderate or large shock that ended in failure. Measuring 128 16S runs across three BioProjects alongside biogas, methane and organic acid data. The process data are in the papers' figures, not in a table.
 - **Good for:** Both failing and non-failing shocks, so you have contrasts.
 
 Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803944
