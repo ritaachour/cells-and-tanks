@@ -361,10 +361,10 @@ Data: https://pmc.ncbi.nlm.nih.gov/articles/PMC3389018
 
 ### *Lactococcus lactis*, three strains over 12 conditions
 
-- **What it is:** 36 batch fermentations of three *Lactococcus lactis* strains (IL1403, KF147 and SK11) across 12 conditions, measuring 32 transcriptomes each for IL1403 and KF147 alongside heat and oxidative stress survival.
+- **What it is:** 36 batch fermentations of three *Lactococcus lactis* strains (IL1403, KF147 and SK11) across 12 conditions, measuring 32 transcriptomes for each strain alongside heat and oxidative stress survival.
 - **Good for:** Comparing strains under the same conditions.
 
-Data: https://www.omicsdi.org/dataset/geo/GSE72042
+Data: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72045
 
 ### *Clostridium beijerinckii* ABE fermentation time course
 
