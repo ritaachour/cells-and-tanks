@@ -1,261 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="../">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Map of public microbial datasets by organism and scale | cells and tanks</title>
-  <meta name="description" content="Each dot is one public dataset with cell measurements and culture conditions from the same runs. Filter by organism, scale and single-cell data, or switch to the scale view." />
+  <meta name="description" content="Each mark is one public dataset with cell measurements and culture conditions from the same runs, placed by organism and scale." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:title" content="Public microbial datasets, by organism and scale" />
-  <meta property="og:description" content="Each dot is one public dataset with cell measurements and culture conditions from the same runs." />
+  <meta property="og:description" content="Each mark is one public dataset with cell measurements and culture conditions from the same runs, placed by organism and scale." />
   <meta property="og:image" content="https://ritaachour.github.io/cells-and-tanks/assets/og.png" />
   <meta property="og:url" content="https://ritaachour.github.io/cells-and-tanks/map/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <style>
-    :root { --beige:#D8CAB6; --bright:#EFE5D6; --dim:#8D8375; --line:rgba(216,202,182,.16); --green:#45C968; --coral:#E85B3C; }
-    * { box-sizing: border-box; }
-    html, body { margin:0; background:#000; color:var(--beige); }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:15px; line-height:1.55; }
-    .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 56px; }
-    nav { display:flex; justify-content:space-between; font-size:13px; color:var(--dim); margin-bottom:28px; }
-    nav a { color:var(--beige); text-decoration:none; margin-left:16px; }
-    h1 { font-size:clamp(1.5rem,3vw,2rem); font-weight:500; color:var(--bright); margin:0 0 6px; }
-    p.lede { margin:0 0 18px; color:var(--beige); }
-    .controls { display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:14px; align-items:center; }
-    .group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-    .group > span { color:var(--dim); font-size:12px; text-transform:lowercase; margin-right:2px; }
-    button.chip { font:inherit; font-size:13px; color:var(--beige); background:transparent; border:1px solid var(--line); border-radius:999px; padding:3px 11px; cursor:pointer; }
-    button.chip[aria-pressed="true"] { border-color:var(--beige); color:#000; background:var(--beige); }
-    button.chip:focus-visible, a:focus-visible circle { outline:2px solid var(--green); }
-    #count { color:var(--dim); font-size:13px; margin-left:auto; }
-    #chart { overflow-x:auto; }
-    #chart svg { width:100%; min-width:820px; height:auto; display:block; }
-    #chart circle { transition: opacity .12s; }
-    #tip { position:fixed; pointer-events:none; z-index:5; background:#111; border:1px solid rgba(216,202,182,.4); border-radius:8px; padding:9px 12px; max-width:340px; font-size:13px; line-height:1.4; display:none; }
-    #tip b { color:var(--bright); font-weight:500; display:block; margin-bottom:3px; }
-    #tip .m { color:var(--dim); }
-    #tip .go { color:var(--green); margin-top:4px; display:block; }
-    .legend { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:13px; color:var(--beige); margin-top:10px; }
-    .legend i { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--beige); vertical-align:-1px; margin-right:6px; }
-    .legend i.e { background:var(--coral); } .legend i.s { background:var(--beige); box-shadow:0 0 0 2px #000, 0 0 0 4px var(--green); margin-left:4px; margin-right:10px; }
-    .legend i.h { background:transparent; border:2.4px solid var(--beige); }
-    .legend i.d { border-radius:1px; transform:rotate(45deg) scale(.85); margin-right:8px; }
-    p.viewnote { color:var(--dim); font-size:13px; margin:8px 0 0; }
-    .foot { color:var(--dim); font-size:13px; margin-top:22px; }
-    .foot a { color:var(--beige); }
-    #err { color:var(--coral); }
-  </style>
+  <link rel="alternate" type="application/rss+xml" title="Recently added datasets" href="../feed.xml" />
+  <link rel="stylesheet" href="../site/styles.css?v=20261216m" />
 </head>
 <body>
-<div class="wrap">
-  <nav><span>cells and tanks</span><span><a href="../">list</a><a href="https://github.com/ritaachour/cells-and-tanks" rel="noopener">github</a></span></nav>
-  <h1>Public datasets, by organism and scale</h1>
-  <p class="lede">Each dot is one public dataset with cell measurements and culture conditions from the same runs. Hover for the name, click to open the source.</p>
-  <div class="controls" id="controls"></div>
-  <div id="chart"><p id="err" hidden></p></div>
-  <div class="legend"><span><i></i>dataset</span><span><i class="e"></i>includes <em>E. coli</em></span><span><i class="s"></i>single-cell data</span><span><i class="h"></i>no tank data</span><span><i class="d"></i>scale-down at bench</span></div>
-  <p class="viewnote" id="viewnote" hidden>Each row follows one organism or process across scales. A line joins the scales where the list has a dataset, and &ldquo;no set&rdquo; marks a scale in between with none. Sets that cover two scales are joined by a bar.</p>
-  <p class="foot">The dataset list (<a href="../datasets.csv">datasets.csv</a>) is updated weekly or so. List descriptions are CC BY 4.0, and every dataset belongs to the people who made it.</p>
-</div>
-<div id="tip" role="tooltip"></div>
-<script>
-(function () {
-  var SCALES = ["flask or plate","bench","pilot","plant or field","not stated"];
-  var SCALE_LABEL = {"flask or plate":["flask or","plate"],"bench":["bench"],"pilot":["pilot"],"plant or field":["plant or","field"],"not stated":["not","stated"]};
-  var ORG_ORDER = ["Bacteria","Yeasts","Mixed communities","Filamentous fungi","Microalgae","Multi-organism"];
-  var ORG_LABEL = {"Filamentous fungi":"Fungi","Multi-organism":"More than one"};
-  var ECOLI = /e\.\s*coli|escherichia/i;
-  var BEIGE="#D8CAB6", CORAL="#E85B3C", GREEN="#45C968";
-  var src = new URLSearchParams(location.search).get("src") || "../datasets.csv";
-  var SPAN_LABEL = {"single scale":"single scale","multi-scale in one set":"multi-scale in one set","scale-down (mimics large tanks at bench)":"scale-down","no tank data":"no tank data","not stated":"not stated"};
-  var SPAN_ORDER = ["multi-scale in one set","scale-down (mimics large tanks at bench)","no tank data","single scale","not stated"];
-  var qs = new URLSearchParams(location.search);
-  var state = { view:(qs.get("view")==="lines"?"lines":"org"), org:"All", scale:"All", span:"All", single:false, pp:false, ecoli:false };
-  var rows = [];
+  <canvas id="colony-canvas" aria-hidden="true"></canvas>
 
-  function parseCSV(t) {
-    var out=[],row=[],f="",q=false;
-    for (var i=0;i<t.length;i++){var c=t[i];
-      if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
-      else if(c==='"') q=true;
-      else if(c===","){row.push(f);f="";}
-      else if(c==="\r"){ if(t[i+1]==="\n")i++; row.push(f);out.push(row);row=[];f=""; }
-      else if(c==="\n"){row.push(f);out.push(row);row=[];f="";}
-      else f+=c; }
-    if(f.length||row.length){row.push(f);out.push(row);}
-    var h=out.shift().map(function(x){return x.trim();});
-    return out.filter(function(r){return r.length>1;}).map(function(r){var o={};h.forEach(function(k,i){o[k]=(r[i]||"");});return o;});
-  }
-  function inferScale(b){ b=b.toLowerCase();
-    if(/full-scale|industrial|10,000|commercial|plant|pond|raceway/.test(b))return "plant or field";
-    if(/pilot|100 l|20 l|10 l/.test(b))return "pilot";
-    if(/plate|flask|20 ml|50 ml|100 ml|bottle/.test(b))return "flask or plate";
-    return "bench"; }
-  function inferOrg(b){ b=b.toLowerCase(); var g="Bacteria";
-    if(/yeast|cerevisiae|pastorianus|yarrowia|rhodotorula|phaffii|pichia|wine/.test(b))g="Yeasts";
-    if(/trichoderma|penicillium|fusarium|filamentous/.test(b))g="Filamentous fungi";
-    if(/digester|biogas|sludge|wastewater|chain-elongation|mixed communit/.test(b))g="Mixed communities";
-    if(/algae|nannochloropsis|raceway|chlorella/.test(b))g="Microalgae";
-    return g; }
-  function norm(r){
-    var blob=[r.section,r.name,r.what_it_is,r.good_for].join(" ");
-    var scale=(r.scale||"").trim()||inferScale(blob);
-    var org=(r.organism_group||"").trim()||inferOrg(blob);
-    var sc=(r.single_cell||"").trim().toLowerCase()||(/cytometr|single-cell/i.test(blob)?"yes":"no");
-    var pp=(r.pilot_or_plant||"").trim().toLowerCase()||((scale==="pilot"||scale==="plant or field")?"yes":"no");
-    var span=(r.scale_span||"").trim().toLowerCase()||"single scale";
-    var cov=(r.scales_covered||"").split(";").map(function(x){return x.trim();}).filter(function(x){return SCALES.indexOf(x)>=0;});
-    if(!cov.length) cov=[scale];
-    return { name:r.name, url:(r.data||"").trim(), org:org, scale:scale, single:sc==="yes", pp:pp==="yes", ecoli:ECOLI.test(r.name+" "+r.what_it_is), detail:r.scale_detail||"", span:span, line:(r.scale_line||"").trim(), cov:cov };
-  }
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function match(d){
-    if(state.org!=="All"&&d.org!==state.org)return false;
-    if(state.scale!=="All"&&(state.view==="lines"?d.cov.indexOf(state.scale)<0:d.scale!==state.scale))return false;
-    if(state.span!=="All"&&d.span!==state.span)return false;
-    if(state.single&&!d.single)return false;
-    if(state.pp&&!d.pp)return false;
-    if(state.ecoli&&!d.ecoli)return false;
-    return true; }
+  <div class="page">
+    <nav class="top-nav" aria-label="Page navigation">
+      <span>cells and tanks</span>
+      <div class="top-nav-links">
+        <a href="../">list</a>
+        <a href="../#catalog">datasets</a>
+        <a href="../#add-yours">add yours</a>
+        <a href="../feed.xml">rss</a>
+        <a href="https://github.com/ritaachour/cells-and-tanks" target="_blank" rel="noopener noreferrer">github</a>
+      </div>
+    </nav>
 
-  function controls(){
-    var orgs=ORG_ORDER.filter(function(o){return rows.some(function(r){return r.org===o;});});
-    rows.forEach(function(r){ if(orgs.indexOf(r.org)<0) orgs.push(r.org); });
-    var el=document.getElementById("controls"); el.innerHTML="";
-    function group(label,items,key){
-      var g=document.createElement("div"); g.className="group"; g.innerHTML="<span>"+label+"</span>";
-      items.forEach(function(it){ var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=it.label;
-        b.setAttribute("aria-pressed", String(state[key]===it.value)); b.onclick=function(){ state[key]=it.value; controls(); draw(); }; g.appendChild(b); });
-      el.appendChild(g); }
-    group("view",[{label:"by organism",value:"org"},{label:"scale lines",value:"lines"}],"view");
-    group("organism",[{label:"all",value:"All"}].concat(orgs.map(function(o){return {label:(ORG_LABEL[o]||o).toLowerCase(),value:o};})),"org");
-    group("scale",[{label:"all",value:"All"}].concat(SCALES.map(function(s){return {label:s,value:s};})),"scale");
-    var spans=SPAN_ORDER.filter(function(v){return rows.some(function(r){return r.span===v;});});
-    group("scale type",[{label:"all",value:"All"}].concat(spans.map(function(v){return {label:(SPAN_LABEL[v]||v)+" ("+rows.filter(function(r){return r.span===v;}).length+")",value:v};})),"span");
-    var t=document.createElement("div"); t.className="group";
-    [["single","single-cell only"],["pp","pilot or plant only"],["ecoli","E. coli only"]].forEach(function(p){
-      var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=p[1]; b.setAttribute("aria-pressed",String(state[p[0]]));
-      b.onclick=function(){ state[p[0]]=!state[p[0]]; controls(); draw(); }; t.appendChild(b); });
-    el.appendChild(t);
-    var c=document.createElement("span"); c.id="count"; el.appendChild(c);
-  }
+    <main>
+      <h1>Public datasets, by organism and scale</h1>
 
-  function dotSvg(it,cx,cy,on,idx){
-    var op=on?1:.12, col=it.ecoli?CORAL:BEIGE, g='<a href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer" data-i="'+idx+'" style="cursor:pointer"><circle cx="'+cx+'" cy="'+cy+'" r="14" fill="transparent" />';
-    if(it.single) g+='<circle cx="'+cx+'" cy="'+cy+'" r="10.5" fill="none" stroke="'+GREEN+'" stroke-width="2.4" opacity="'+op+'"/>';
-    if(it.span==="no tank data") g+='<circle cx="'+cx+'" cy="'+cy+'" r="5.4" fill="none" stroke="'+col+'" stroke-width="2.4" opacity="'+op+'"/>';
-    else if(it.span.indexOf("scale-down")===0) g+='<rect x="'+(cx-5.6)+'" y="'+(cy-5.6)+'" width="11.2" height="11.2" transform="rotate(45 '+cx+' '+cy+')" fill="'+col+'" opacity="'+op+'"/>';
-    else g+='<circle cx="'+cx+'" cy="'+cy+'" r="7.2" fill="'+col+'" opacity="'+op+'"/>';
-    return g+'</a>'; }
-  function wireTips(chart,dots){
-    var tip=document.getElementById("tip");
-    chart.querySelectorAll("a").forEach(function(a){
-      var d=dots[+a.getAttribute("data-i")];
-      function show(e){ var r=a.getBoundingClientRect();
-        var meta=(ORG_LABEL[d.org]||d.org)+" · "+d.scale+(d.single?" · single-cell":"")+(d.span!=="single scale"?" · "+d.span:"")+(d.detail?" · "+d.detail:"")+(d.line?" · scale line: "+d.line:"");
-        tip.innerHTML="<b>"+esc(d.name)+"</b><span class='m'>"+esc(meta)+"</span><span class='go'>click to open the source</span>";
-        tip.style.display="block"; var tw=tip.offsetWidth, th=tip.offsetHeight;
-        var left=Math.min(Math.max(8,r.left+r.width/2-tw/2),window.innerWidth-tw-8);
-        var top=r.top-th-10; if(top<8) top=r.bottom+10; tip.style.left=left+"px"; tip.style.top=top+"px"; }
-      a.addEventListener("mouseenter",show); a.addEventListener("focus",show);
-      a.addEventListener("mouseleave",function(){tip.style.display="none";}); a.addEventListener("blur",function(){tip.style.display="none";});
-    }); }
-  function wrap(t,n){ var w=t.split(" "),out=[],cur=""; w.forEach(function(x){ if((cur+" "+x).trim().length>n&&cur){out.push(cur);cur=x;} else cur=(cur+" "+x).trim(); }); if(cur)out.push(cur); if(out.length>2){ out=[out[0],out.slice(1).join(" ")]; } if(out[1]&&out[1].length>n+4) out[1]=out[1].slice(0,n+1)+"…"; return out; }
-  function draw(){
-    document.getElementById("viewnote").hidden=(state.view!=="lines");
-    if(state.view==="lines") drawLines(); else drawOrg(); }
-  function drawLines(){
-    var W=1200, pad=24, labelW=210, gx0=pad+labelW, colw=(W-pad-gx0)/SCALES.length, pitch=28, per=Math.max(1,Math.floor((colw-6)/pitch));
-    var lineMap={}; rows.forEach(function(r){ if(r.line) (lineMap[r.line]=lineMap[r.line]||[]).push(r); });
-    var lineNames=Object.keys(lineMap).sort(function(a,b){return lineMap[b].length-lineMap[a].length||a.localeCompare(b);});
-    var multi=rows.filter(function(r){return r.span==="multi-scale in one set";});
-    var down=rows.filter(function(r){return r.span.indexOf("scale-down")===0;});
-    var secs=[];
-    if(lineNames.length) secs.push({title:"scale lines: one organism or process followed across scales",rows:lineNames.map(function(n){return {label:n,sub:lineMap[n].length+" sets",sets:lineMap[n],line:true};})});
-    if(multi.length) secs.push({title:"multi-scale inside one set",rows:multi.map(function(r){return {label:r.name.replace(/\s+(with|\().*$/,""),sub:r.cov.join(" to "),sets:[r],line:false};})});
-    if(down.length) secs.push({title:"scale-down: large-tank conditions copied in a small reactor",rows:[{label:"scale-down at bench",sub:down.length+" sets",sets:down,line:false}]});
-    var headH=64, secH=34, y=headH, out="", dots=[], seen={}, items=[];
-    secs.forEach(function(sec){ sec.y=y; y+=secH; sec.rows.forEach(function(rw){
-      rw.cells={}; rw.sets.forEach(function(r){ r.cov.forEach(function(sc){ (rw.cells[sc]=rw.cells[sc]||[]).push(r); }); });
-      var mx=1; SCALES.forEach(function(sc){ mx=Math.max(mx,Math.ceil((rw.cells[sc]||[]).length/per)); });
-      rw.h=Math.max(mx*pitch+30,58); rw.y=y; y+=rw.h; }); });
-    var H=y+8;
-    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Datasets that cover more than one scale, or follow one organism across scales">';
-    SCALES.forEach(function(sc,i){ SCALE_LABEL[sc].forEach(function(ln,k){ s+='<text x="'+(gx0+colw*(i+.5))+'" y="'+(40+k*16)+'" text-anchor="middle" fill="'+BEIGE+'" font-size="14" font-weight="600">'+ln+'</text>'; }); });
-    var under="", over="";
-    secs.forEach(function(sec,si){
-      under+='<text x="'+pad+'" y="'+(sec.y+22)+'" fill="#8D8375" font-size="13">'+esc(sec.title)+'</text>';
-      sec.rows.forEach(function(rw){
-        var cy0=rw.y+rw.h/2, pos={}, idxs=[];
-        under+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+rw.y+'" y2="'+rw.y+'" stroke="'+BEIGE+'" stroke-opacity=".14"/>';
-        var ls=wrap(rw.label,24), top=cy0-((ls.length)*17)/2+4;
-        ls.forEach(function(l,k){ under+='<text x="'+pad+'" y="'+(top+k*17)+'" fill="#EFE5D6" font-size="15" font-weight="500">'+esc(l)+'</text>'; });
-        under+='<text x="'+pad+'" y="'+(top+ls.length*17)+'" fill="#8D8375" font-size="12.5">'+esc(rw.sub)+'</text>';
-        var used=[]; SCALES.forEach(function(sc,i){ if((rw.cells[sc]||[]).length) used.push(i); });
-        if(rw.line&&used.length>1){
-          var a=used[0], b=used[used.length-1];
-          under+='<line x1="'+(gx0+colw*(a+.5))+'" x2="'+(gx0+colw*(b+.5))+'" y1="'+cy0+'" y2="'+cy0+'" stroke="'+BEIGE+'" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>';
-          for(var g=a+1;g<b;g++) if(used.indexOf(g)<0) under+='<text x="'+(gx0+colw*(g+.5))+'" y="'+(cy0-9)+'" text-anchor="middle" fill="#8D8375" font-size="12" font-style="italic">no set</text>';
-        }
-        SCALES.forEach(function(sc,i){
-          var its=rw.cells[sc]||[]; if(!its.length) return;
-          function side(d){ var lo=SCALES.indexOf(d.cov[0]), hi=SCALES.indexOf(d.cov[d.cov.length-1]); if(hi>i&&lo===i) return 1; if(lo<i&&hi===i) return -1; return 0; }
-          its=its.slice().sort(function(a,b){return side(a)-side(b);});
-          var nr=Math.ceil(its.length/per), bh=nr*pitch, x0=gx0+colw*i+(colw-Math.min(per,its.length)*pitch)/2+pitch/2, y0=rw.y+(rw.h-bh)/2+pitch/2;
-          its.forEach(function(it,k){ var cx=x0+(k%per)*pitch, cy=y0+Math.floor(k/per)*pitch;
-            (pos[it.name]=pos[it.name]||[]).push([cx,cy]); items.push([it,cx,cy]); });
-        });
-        Object.keys(pos).forEach(function(nm){ var p=pos[nm]; if(p.length>1){ var r0=rows.filter(function(r){return r.name===nm;})[0], on=match(r0);
-          under+='<line x1="'+p[0][0]+'" y1="'+p[0][1]+'" x2="'+p[p.length-1][0]+'" y2="'+p[p.length-1][1]+'" stroke="'+(r0.ecoli?CORAL:BEIGE)+'" stroke-width="5" stroke-linecap="round" opacity="'+(on?.55:.1)+'"/>'; } });
-        // dots for this row
-        items.forEach(function(t){ var it=t[0], on=match(it); if(on) seen[it.name]=1; var idx=dots.push(it)-1; over+=dotSvg(it,t[1],t[2],on,idx); });
-        items=[];
-      });
-    });
-    s+=under+over+'</svg>';
-    var chart=document.getElementById("chart"); chart.innerHTML=s;
-    document.getElementById("count").textContent=Object.keys(seen).length+" sets shown";
-    wireTips(chart,dots); }
-  function drawOrg(){
-    var W=1200, pad=24, labelW=210, gx0=pad+labelW, colw=(W-pad-gx0)/SCALES.length, pitch=30, per=Math.max(1,Math.floor((colw-14)/pitch));
-    var orgs=ORG_ORDER.filter(function(o){return rows.some(function(r){return r.org===o;});});
-    rows.forEach(function(r){ if(orgs.indexOf(r.org)<0) orgs.push(r.org); });
-    var cells={}; rows.forEach(function(r){ (cells[r.org+"|"+r.scale]=cells[r.org+"|"+r.scale]||[]).push(r); });
-    Object.keys(cells).forEach(function(k){ cells[k].sort(function(a,b){return (b.ecoli-a.ecoli)||(b.single-a.single);}); });
-    var hts=orgs.map(function(o){ var n=1; SCALES.forEach(function(s){ n=Math.max(n,Math.ceil((cells[o+"|"+s]||[]).length/per)); }); return n*pitch+24; });
-    var headH=64, H=headH+hts.reduce(function(a,b){return a+b;},0)+8;
-    var ppN=rows.filter(function(r){return r.pp;}).length;
-    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Datasets by organism and scale">';
-    s+='<rect x="'+(gx0+colw*2)+'" y="2" width="'+(colw*2)+'" height="'+(H-4)+'" fill="none" stroke="'+BEIGE+'" stroke-opacity=".35" stroke-width="1.5" rx="10"/>';
-    s+='<text x="'+(gx0+colw*3)+'" y="20" text-anchor="middle" fill="'+GREEN+'" font-size="15" font-weight="600">'+ppN+' of '+rows.length+'</text>';
-    SCALES.forEach(function(sc,i){ SCALE_LABEL[sc].forEach(function(ln,k){ s+='<text x="'+(gx0+colw*(i+.5))+'" y="'+(40+k*16)+'" text-anchor="middle" fill="'+((sc==="pilot"||sc==="plant or field")?"#EFE5D6":BEIGE)+'" font-size="14" font-weight="600">'+ln+'</text>'; }); });
-    var y=headH, n=0, dots=[];
-    orgs.forEach(function(o,oi){
-      var h=hts[oi];
-      if(oi>0) s+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+y+'" y2="'+y+'" stroke="'+BEIGE+'" stroke-opacity=".14"/>';
-      var tot=rows.filter(function(r){return r.org===o;}).length;
-      s+='<text x="'+pad+'" y="'+(y+h/2)+'" fill="#EFE5D6" font-size="16" font-weight="500">'+esc(ORG_LABEL[o]||o)+'</text><text x="'+pad+'" y="'+(y+h/2+18)+'" fill="#8D8375" font-size="13">'+tot+'</text>';
-      SCALES.forEach(function(sc,si){
-        var items=cells[o+"|"+sc]||[]; if(!items.length)return;
-        var nr=Math.ceil(items.length/per), bh=nr*pitch;
-        var x0=gx0+colw*si+(colw-Math.min(per,items.length)*pitch)/2+pitch/2, y0=y+(h-bh)/2+pitch/2;
-        items.forEach(function(it,k){
-          var cx=x0+(k%per)*pitch, cy=y0+Math.floor(k/per)*pitch, on=match(it); if(on)n++;
-          var idx=dots.push(it)-1; s+=dotSvg(it,cx,cy,on,idx);
-        });
-      });
-      y+=h;
-    });
-    s+='</svg>';
-    var chart=document.getElementById("chart"); chart.innerHTML=s;
-    document.getElementById("count").textContent=n+" of "+rows.length;
-    wireTips(chart,dots);
-  }
+      <section class="map" id="map">
+        <h2>Which organisms have data from flask to plant?</h2>
+        <p class="map-lede muted">Studies on one line can differ in strain, product or feed. Click a mark to open its details, then add it to compare it side by side with others.</p>
+        <a class="skip-link" href="../#catalog">Skip the map and go to the list</a>
+        <div class="map-sticky" id="map-sticky">
+        
+        <div class="map-keys" id="map-keys">
+          <button type="button" class="span-key" data-span="no tank data" aria-pressed="false"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>no tank data</button>
+          <button type="button" class="span-key" data-span="scale-down (mimics large tanks at bench)" aria-pressed="false"><svg viewBox="0 0 12 15" width="12" height="15" aria-hidden="true"><circle cx="6" cy="6" r="4.8" fill="currentColor"/><rect x="1" y="12.5" width="10" height="2" fill="currentColor"/></svg>scale-down at bench</button>
+          <button type="button" class="span-key" data-span="multi-scale in one set" aria-pressed="false"><svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.8" fill="currentColor"/><rect x="10" y="4.5" width="10" height="3" rx="1.5" fill="currentColor"/><circle cx="24" cy="6" r="4.8" fill="currentColor"/></svg>one set, more than one vessel size</button>
+          <span class="key" id="map-key-new" hidden><i class="new-dot is-key"></i>new</span>
+          </div>
+          <div class="map-kinds" id="map-kinds" role="group" aria-label="Kind of cell data">
+        </div>
+          <div class="map-keys map-keys-more">
+          <span class="key"><svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><rect x="0.75" y="0.75" width="32.5" height="12.5" rx="6.25" fill="none" stroke="currentColor" stroke-width="1"/><rect x="7" y="3.5" width="7" height="7" fill="currentColor"/><path d="M23.5 3 L28 11 L19 11 Z" fill="currentColor"/></svg>one dataset, several kinds of cell data</span>
+          <span class="key"><svg viewBox="0 0 26 12" width="26" height="12" aria-hidden="true"><line x1="1" y1="6" x2="25" y2="6" stroke="currentColor" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>same organism or process, separate studies</span>
+          <span class="key"><b>+</b>none yet, add one</span>
+          </div>
+        </div>
+        <div class="map-chart" id="map-chart"></div>
+        <div class="map-info" id="map-info" aria-live="polite"><span>Hover or tap a mark to see the dataset. Click it to read its card.</span></div>
+      </section>
+    </main>
 
-  fetch(src,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
-    .then(function(t){ rows=parseCSV(t).map(norm).filter(function(r){return r.name;}); controls(); draw(); })
-    .catch(function(e){ var el=document.getElementById("err"); el.hidden=false; el.textContent="Could not load "+src+" ("+e.message+"). Open this page from the site, not from a file."; });
-})();
-</script>
+    <footer>
+      <p>
+        Every dataset belongs to its authors; being listed doesn't imply endorsement. To fix or remove an entry, <a href="https://github.com/ritaachour/cells-and-tanks/issues/new" target="_blank" rel="noopener noreferrer">open an issue</a>.
+      </p>
+      <p style="margin-top: 8px;">
+        Started by Rita and Leonardo at <a href="https://quorumintelligence.ai" target="_blank" rel="noopener noreferrer">Quorum</a>. List and <a href="https://github.com/ritaachour/cells-and-tanks/blob/main/datasets.csv" target="_blank" rel="noopener noreferrer">datasets.csv</a> under <a href="https://github.com/ritaachour/cells-and-tanks/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Each dataset keeps its own licence.
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="../site/app.js?v=20261216m"></script>
+  <script>
+    (function () {
+      var s = document.getElementById("map-sticky"), m = document.getElementById("map");
+      if (!s || !m || !window.ResizeObserver) return;
+      new ResizeObserver(function () { m.style.setProperty("--map-sticky-h", s.offsetHeight + "px"); }).observe(s);
+    })();
+  </script>
 </body>
 </html>
