@@ -607,6 +607,12 @@ function buildMap() {
     label.id = "map-label";
     label.hidden = true;
     el.appendChild(label);
+    const tip = document.createElement("div");
+    tip.className = "map-tip";
+    tip.id = "map-tip";
+    tip.setAttribute("aria-hidden", "true");
+    tip.hidden = true;
+    el.appendChild(tip);
     const cmp = document.createElement("div");
     cmp.className = "compare";
     cmp.id = "compare";
@@ -653,7 +659,6 @@ function updateMap() {
 function showInfo(d, scaleName, pin, mk) {
   const label = document.getElementById("map-label");
   const chart = document.getElementById("map-chart");
-  chart?.querySelectorAll(".mk.is-hot").forEach((b) => b.classList.remove("is-hot"));
   if (!label) return;
   if (!d) {
     state.infoId = null;
@@ -673,13 +678,43 @@ function showInfo(d, scaleName, pin, mk) {
     ? `<span class="info-links">${pickButton("pick-btn", d)}<a href="${CARD_HREF}${esc(permalinkId(d))}">Read the card</a><a href="${esc(d.schema.access.primary_url)}" target="_blank" rel="noopener noreferrer">Source &#8599;</a></span>`
     : `<span class="label-hint">click to compare or open</span>`;
   label.innerHTML = `
+    ${pin ? `<button type="button" class="label-close" aria-label="Close">\u00d7</button>` : ""}
     <b>${fmtBio(d.title)}</b>
     <span>${fmtBio(c.organism)} \u00b7 ${who}</span>
     <span>${esc(d.cov.join(" and "))}${d.scale_detail ? `: ${esc(d.scale_detail)}` : ""}${span} \u00b7 ${esc(kinds)}</span>
     ${actions}`;
   label.classList.toggle("is-pinned", Boolean(pin));
-  chart?.querySelectorAll(".mk").forEach((b) => { if (b.getAttribute("data-id") === d.dataset_id) b.classList.add("is-hot"); });
   if (mk) placeLabel(label, mk, pin);
+}
+
+// Hovering or focusing a mark shows only its name, in one line above it. The tip
+// lets the pointer through, so the marks around it stay easy to reach.
+function showTip(d, mk) {
+  const tip = document.getElementById("map-tip");
+  const chart = document.getElementById("map-chart");
+  if (!tip || !chart) return;
+  if (!d || !mk) {
+    tip.hidden = true;
+    return;
+  }
+  tip.innerHTML = fmtBio(d.title);
+  tip.hidden = false;
+  const cr = chart.getBoundingClientRect();
+  const mr = mk.getBoundingClientRect();
+  const w = tip.offsetWidth;
+  const h = tip.offsetHeight;
+  const head = chart.querySelector(".map-row.map-head");
+  const minTop = head ? head.getBoundingClientRect().bottom : cr.top;
+  const left = Math.max(0, Math.min(mr.left - cr.left + mr.width / 2 - w / 2, cr.width - w));
+  let top = mr.top - cr.top - h - 5;
+  if (mr.top - h - 5 < minTop) top = mr.bottom - cr.top + 5;
+  tip.style.left = `${Math.round(left)}px`;
+  tip.style.top = `${Math.round(top)}px`;
+}
+
+// The open dataset and the one under the pointer light up wherever they appear.
+function markHot(ids) {
+  document.querySelectorAll("#map-chart .mk").forEach((b) => b.classList.toggle("is-hot", ids.includes(b.getAttribute("data-id"))));
 }
 
 // Below the mark, or above it when there is no room below in the window and
@@ -1171,10 +1206,33 @@ function wireEvents() {
   const byId = (id) => state.datasets.find((d) => d.dataset_id === id);
   const noHover = Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
   let pinnedId = null;
+  let hoverId = null;
+  const hot = () => markHot([pinnedId, hoverId].filter(Boolean));
+  const hoverOn = (mk) => {
+    hoverId = mk.getAttribute("data-id");
+    showTip(hoverId === pinnedId ? null : byId(hoverId), mk);
+    hot();
+  };
+  const hoverOff = () => {
+    hoverId = null;
+    showTip(null);
+    hot();
+  };
+  const unpin = () => {
+    pinnedId = null;
+    showInfo(null);
+    hot();
+  };
   const mapEl = document.getElementById("map");
   mapEl?.addEventListener("mouseover", (e) => {
     const mk = e.target.closest(".mk");
-    if (mk && !pinnedId) showInfo(byId(mk.getAttribute("data-id")), mk.getAttribute("data-scale"), false, mk);
+    if (mk) hoverOn(mk);
+  });
+  mapEl?.addEventListener("mouseout", (e) => {
+    if (e.target.closest(".mk") && !e.relatedTarget?.closest?.(".mk")) hoverOff();
+  });
+  mapEl?.addEventListener("focusout", (e) => {
+    if (e.target.closest(".mk")) hoverOff();
   });
   mapEl?.addEventListener("focusin", (e) => {
     const mk = e.target.closest(".mk");
@@ -1185,16 +1243,11 @@ function wireEvents() {
       const gap = mk.getBoundingClientRect().top - head.getBoundingClientRect().bottom;
       if (gap < 4) window.scrollBy({ top: gap - 12, behavior: "instant" });
     }
-    if (!pinnedId) showInfo(byId(mk.getAttribute("data-id")), mk.getAttribute("data-scale"), false, mk);
+    hoverOn(mk);
   });
-  document.getElementById("map-chart")?.addEventListener("mouseleave", () => {
-    if (!pinnedId) showInfo(null);
-  });
+  document.getElementById("map-chart")?.addEventListener("mouseleave", hoverOff);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && pinnedId) {
-      pinnedId = null;
-      showInfo(null);
-    }
+    if (e.key === "Escape" && pinnedId) unpin();
   });
   document.addEventListener("click", (e) => {
     const pick = e.target.closest(".pick-btn, .card-pick, .cmp-remove");
@@ -1215,23 +1268,19 @@ function wireEvents() {
     }
     const copy = e.target.closest(".cmp-copy");
     if (copy) return copyPicks(copy);
-    if (pinnedId && !e.target.closest("#map")) {
-      pinnedId = null;
-      showInfo(null);
-    }
+    if (pinnedId && !e.target.closest("#map")) unpin();
   });
   mapEl?.addEventListener("click", (e) => {
+    if (e.target.closest(".label-close")) return unpin();
     const mk = e.target.closest(".mk");
     if (mk) {
       const id = mk.getAttribute("data-id");
       // A click or tap keeps the dataset's details open; a second click on the same mark closes them.
-      if (pinnedId === id) {
-        pinnedId = null;
-        showInfo(null);
-        return;
-      }
+      showTip(null);
+      if (pinnedId === id) return unpin();
       pinnedId = id;
       showInfo(byId(id), mk.getAttribute("data-scale"), true, mk);
+      hot();
       return;
     }
     const rowBtn = e.target.closest(".row-label[data-row]");
@@ -1261,10 +1310,7 @@ function wireEvents() {
     }
     const add = e.target.closest(".add");
     if (add) return openAddForm(add.getAttribute("data-row"), add.getAttribute("data-scale"));
-    if (pinnedId && !e.target.closest("#map-label, #map-info, #compare")) {
-      pinnedId = null;
-      showInfo(null);
-    }
+    if (pinnedId && !e.target.closest("#map-label, #map-info, #compare")) unpin();
   });
 
   document.getElementById("active-filters")?.addEventListener("click", (e) => {
