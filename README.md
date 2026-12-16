@@ -1,8 +1,8 @@
 # Public datasets that pair microbial cell measurements with tank data
 
-We've been collecting public datasets where researchers measured cells and recorded the culture conditions in the same experiment. A few sets have no tank or culture data, and we mark them as such. We need both to build a model of how microbes behave in production tanks. The data can be hard to piece together sometimes, so we tried to fix that too.
+We've been collecting public datasets where researchers measured cells and recorded the culture conditions in the same experiment. Sets that have no tank or culture data are indicated too. The data can be hard to piece together sometimes, so we tried to fix that.
 
-We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :) Open the [interactive map](https://ritaachour.github.io/cells-and-tanks/map/) to see where public datasets sit across organisms and scales, and where the gaps are. Its [scale lines view](https://ritaachour.github.io/cells-and-tanks/map/?view=lines) tracks which organisms have data from flask to plant.
+We're sharing the list because more people are building virtual cells (computer models that predict how cells behave) and trying to reproduce each other's results. We think one of the most useful tests for these models is whether they can predict what happens at larger scales, for example in biofermentation tanks :) The [map](https://ritaachour.github.io/cells-and-tanks/map/) shows where public datasets sit across organisms and scales, from flask to plant, and where the gaps are.
 
 Human and mouse cell data took this path first. Labs pooled single-cell data in places like CZ CELLxGENE, and scGPT was trained on more than 33 million cells from that collection ([Nature Methods, 2024](https://www.nature.com/articles/s41592-024-02201-0)). Data on microbes in tanks is scattered across papers and repositories, with no common list of what exists or what each set can be used for.
 
@@ -10,11 +10,11 @@ For each dataset, we describe what it contains and what it's good for. We note w
 
 If you have a dataset like this or know of one we missed, we'd like to add it. The gaps are listed below, and you can [submit a link through the dataset form](#add-yours). The same list is in [`datasets.csv`](datasets.csv).
 
+To hear when new datasets are added, follow the [RSS feed](https://ritaachour.github.io/cells-and-tanks/feed.xml).
+
 ## What the list covers
 
-[![Map of public datasets by organism and scale](assets/map.svg)](https://ritaachour.github.io/cells-and-tanks/map/)
-
-[Interactive version](https://ritaachour.github.io/cells-and-tanks/map/). The map is redrawn from `datasets.csv` whenever the list changes.
+[![Map of public datasets by organism and scale](assets/map.png)](https://ritaachour.github.io/cells-and-tanks/map/)
 
 | Organism | Single cell | Gene activity | Proteins or metabolites | Community sequencing | Tank side only | Pilot or plant scale | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -588,7 +588,7 @@ Send a link, not files. If your data isn't in a public repository yet, Zenodo is
 
 To send it, [open an issue with the form](https://github.com/ritaachour/cells-and-tanks/issues/new/choose), or open a pull request that adds a row to `datasets.csv`. Issues and pull requests are public, so only send what can be public. Fill in what you know and leave the rest blank. We check every submission by hand before it goes on the list.
 
-When a dataset is accepted, its row needs `date_added`: the day it joined the list, written `YYYY-MM-DD`. The Recently added section and the [RSS feed](feed.xml) read that column, so a new row shows up on its own. The form asks for this date. If you open the pull request yourself, set it on the new row, then run `python3 scripts/make_feed.py` to refresh `feed.xml` (the GitHub Action does the same when the CSV changes on main). Leave a date that is already filled in as it is when you only correct a description.
+When a dataset is accepted, its row needs `date_added`: the day it joined the list, written `YYYY-MM-DD`. The site marks recent rows as new on the map and on their cards, and the [RSS feed](feed.xml) reads that column too, so a new row shows up on its own. The form asks for this date. If you open the pull request yourself, set it on the new row, then run `python3 scripts/make_feed.py` to refresh `feed.xml` (the GitHub Action does the same when the CSV changes on main). Leave a date that is already filled in as it is when you only correct a description.
 
 Each dataset has a stable link, `https://ritaachour.github.io/cells-and-tanks/#ds-<dataset_id>`. `dataset_id` is a slug in `datasets.csv` (lowercase letters, numbers, and hyphens). The `#` on a card copies that link. Set `dataset_id` when you add a row, and leave it as it is afterwards.
 
@@ -608,9 +608,7 @@ The list itself (the descriptions and `datasets.csv`) is shared under [CC BY 4.0
 
 ## Files
 
-- `datasets.csv`: the list. Columns after `data` (`organism_group`, `scale`, `pilot_or_plant`, `single_cell`, `scale_detail`) feed the map. `scale` is one of flask or plate, bench, pilot, plant or field, not stated. Three more columns describe scale in more detail: `scale_span` (single scale, multi-scale in one set, scale-down (mimics large tanks at bench), no tank data, or not stated), `scale_line` (a name shared by sets that follow one organism or process across scales, blank if none) and `scales_covered` (the scale columns a set spans, separated by semicolons, usually the same as `scale`). Leave them blank on a new row and the map guesses from the text, so check the guess. `date_added` is the day the row joined this list (`YYYY-MM-DD`). It does not feed the map. Set it when you add a row. `dataset_id` is the slug in the card link `#ds-<dataset_id>`. `paper_citation` and `paper_doi` are the paper shown on the card. None of these feed the map.
-- `scripts/make_map.py`: redraws `assets/map.svg` and the PNGs from `datasets.csv`. Run `pip install cairosvg` then `python scripts/make_map.py`.
-- `.github/workflows/update-map.yml`: runs the script on every change to `datasets.csv`.
+- `datasets.csv`: the list. Columns after `data` (`organism_group`, `scale`, `pilot_or_plant`, `single_cell`, `scale_detail`) feed the map. `scale` is one of flask or plate, bench, pilot, plant or field, not stated. Three more columns describe scale in more detail: `scale_span` (single scale, multi-scale in one set, scale-down (mimics large tanks at bench), no tank data, or not stated), `scale_line` (a name shared by sets that follow one organism or process across scales, blank if none) and `scales_covered` (the scale columns a set spans, separated by semicolons, usually the same as `scale`). Leave them blank on a new row and the map guesses from the text, so check the guess. `date_added` is the day the row joined this list (`YYYY-MM-DD`). The map marks recent rows as new. Set it when you add a row. `dataset_id` is the slug in the card link `#ds-<dataset_id>`. `paper_citation` and `paper_doi` are the paper shown on the card. None of these feed the map.
 - `scripts/make_feed.py`: writes `feed.xml` from `datasets.csv`. Each item links to `#ds-<dataset_id>`. Run `python3 scripts/make_feed.py` after you add or change a row.
 - `.github/workflows/update-feed.yml`: runs that script when `datasets.csv` changes on main and commits `feed.xml` if it changed.
-- `map/index.html`: the interactive map. It reads `../datasets.csv`, so it needs no build step.
+- `map/index.html`: the map on its own page. It uses the same code as the list page (`site/app.js`) and reads `../datasets.csv`, so it needs no build step.
