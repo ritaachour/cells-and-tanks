@@ -1225,7 +1225,7 @@
         "organism": "Komagataella phaffii (Pichia pastoris)",
         "strain_id": "9 single-copy human serum albumin (HSA) clones (CV5, CV14, CV15, etc.)",
         "medium_composition": "Standard methanol-induced culture medium",
-        "scale_and_vessel": "Plate / small-scale screening cultivations",
+        "scale_and_vessel": "250 mL baffled shake flasks, 24 h in methanol-containing medium (no bioreactor)",
         "operating_mode": "Batch"
       },
       "perturbations": {
@@ -1237,7 +1237,7 @@
       },
       "readouts": {
         "cell_state_modality": "Microarray transcriptomics",
-        "tank_signals": "None (plate scale)",
+        "tank_signals": "None (shake-flask scale; the study has no bioreactor data)",
         "outcome_variables": "Specific HSA productivity (in paper only)",
         "pairing_and_clock": "Condition-level single snapshot per clone"
       },
@@ -1247,7 +1247,7 @@
         "normalization_state": "ArrayExpress / BioStudies microarray files"
       },
       "access": {
-        "accession_or_url": "ArrayExpress E-MTAB-5124",
+        "accession_or_url": "ArrayExpress E-MTAB-5124; array design A-MTAB-602",
         "primary_url": "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5124",
         "paper": "Aw, Barton and Leak 2017, Applied Microbiology and Biotechnology 101:5045-5058",
         "where_outcome_lives": "Paper text / figures (not in SDRF record)",
