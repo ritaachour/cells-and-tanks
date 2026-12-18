@@ -224,7 +224,7 @@ Data: https://doi.org/10.5281/zenodo.14264619
 
 ### Nine clones with one copy of the same gene
 
-- **What it is:** Plate-scale batch cultures of nine single-copy *K. phaffii* clones producing human serum albumin at different rates, measuring microarray transcriptomes alongside clone-level productivity.
+- **What it is:** Shake-flask cultures (250 mL baffled flasks, 24 h on methanol) of nine single-copy *K. phaffii* clones producing human serum albumin at different rates, measuring microarray transcriptomes alongside clone-level productivity.
 - **Good for:** The productivity spread comes from the clone, so you can look for what explains it.
 
 Data: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-5124
