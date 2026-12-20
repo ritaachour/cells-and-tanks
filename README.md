@@ -312,7 +312,7 @@ Data: https://github.com/JBEI/KineticLearning
 
 ### *Zymomonas mobilis* 2,3-butanediol campaign (NREL)
 
-- **What it is:** 194 bench and pilot fermentations of engineered *Zymomonas mobilis* making 2,3-butanediol, measuring at-line and in-line near-infrared spectra alongside per-sample HPLC chemistry. The NREL data catalog was offline for maintenance on 8 Dec 2026 and still offline on 16 Dec 2026, so the data cannot be downloaded at the moment; the analysis code, which is not the data, is at https://github.com/NatLabRockies/nirbdoms.
+- **What it is:** 194 bench and pilot fermentations of engineered *Zymomonas mobilis* making 2,3-butanediol, measuring at-line and in-line near-infrared spectra alongside per-sample HPLC chemistry. The data are on the NLR Data Catalog (formerly NREL, checked 20 Dec 2026): https://data.nlr.gov/submissions/285; the analysis code, which is not the data, is at https://github.com/NatLabRockies/nirbdoms.
 - **Good for:** A large set pairing spectra with measured chemistry.
 
 Data: https://doi.org/10.7799/2572585
@@ -570,7 +570,7 @@ Data: https://doi.org/10.3390/data9110126
 
 ### ATP3 outdoor algae raceways at 5 US sites
 
-- **What it is:** Seasonal outdoor microalgae raceway runs across 5 US sites from 2013 to 2015, measuring coarse biomass composition alongside pond operations and harvest productivity. The NREL data catalog was offline for maintenance on 8 Dec 2026 and still offline on 16 Dec 2026. The seven field studies are also on OpenEI: https://openei.org/wiki/ATP3_Data
+- **What it is:** Seasonal outdoor microalgae raceway runs across 5 US sites from 2013 to 2015, measuring coarse biomass composition alongside pond operations and harvest productivity. The CSVs are on the NLR Data Catalog (formerly NREL, checked 20 Dec 2026): https://data.nlr.gov/submissions/76. The seven field studies are also on OpenEI: https://openei.org/wiki/ATP3_Data
 - **Good for:** Large multi-site outdoor data with state and productivity.
 
 Data: https://doi.org/10.1038/sdata.2018.267
