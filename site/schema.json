@@ -1848,12 +1848,12 @@
         "normalization_state": "Raw NIR spectra and HPLC tables (GitHub NatLabRockies/nirbdoms)"
       },
       "access": {
-        "accession_or_url": "DOI 10.7799/2572585 (NREL Data Catalog 285); analysis code, not the data, at GitHub NatLabRockies/nirbdoms",
+        "accession_or_url": "DOI 10.7799/2572585 (NLR Data Catalog 285, formerly NREL); analysis code, not the data, at GitHub NatLabRockies/nirbdoms",
         "primary_url": "https://doi.org/10.7799/2572585",
         "paper": "Tillman et al. 2025, Biotechnology for Biofuels and Bioproducts 18:60",
-        "where_outcome_lives": "Deposit table (NREL catalog)",
-        "licence": "Check NREL Data Catalog licence link",
-        "disclosure_or_restrictions": "NREL catalog offline for maintenance on 8 Dec 2026 and still offline on 16 Dec 2026, so the data cannot be downloaded at the moment; the GitHub repo holds the analysis code only and points back at data.nrel.gov for the data; most spectra are cell-free broth."
+        "where_outcome_lives": "Deposit table (NLR Data Catalog)",
+        "licence": "Check NLR Data Catalog licence link",
+        "disclosure_or_restrictions": "Data on the NLR Data Catalog (formerly NREL), https://data.nlr.gov/submissions/285, checked 20 Dec 2026; the GitHub repo holds the analysis code only; most spectra are cell-free broth."
       }
     }
   },
@@ -3655,15 +3655,15 @@
       "controls": {
         "within_study_control": "Unified cross-site protocol across 5 US facilities",
         "cross_study_anchor": "Unified 5-site internal standard (microalgae only)",
-        "normalization_state": "Tabulated CSV deposits on NREL Data Catalog"
+        "normalization_state": "Tabulated CSV deposits on NLR Data Catalog"
       },
       "access": {
-        "accession_or_url": "DOI 10.1038/sdata.2018.267; NREL Data Catalog 76 (DOI 10.7799/1400389)",
+        "accession_or_url": "DOI 10.1038/sdata.2018.267; NLR Data Catalog 76, formerly NREL (DOI 10.7799/1400389)",
         "primary_url": "https://doi.org/10.1038/sdata.2018.267",
         "paper": "Knoshaug et al. 2018, Scientific Data 5:180267",
-        "where_outcome_lives": "Deposit table (NREL Data Catalog CSVs)",
-        "licence": "CC0 metadata; check NREL licence link",
-        "disclosure_or_restrictions": "NREL data catalog offline for maintenance on 8 Dec 2026 and still offline on 16 Dec 2026; the seven field studies are also on OpenEI (https://openei.org/wiki/ATP3_Data), checked 16 Dec 2026; coarse composition."
+        "where_outcome_lives": "Deposit table (NLR Data Catalog CSVs)",
+        "licence": "CC0 metadata; check NLR licence link",
+        "disclosure_or_restrictions": "CSVs on the NLR Data Catalog (formerly NREL), https://data.nlr.gov/submissions/76, checked 20 Dec 2026; the seven field studies are also on OpenEI (https://openei.org/wiki/ATP3_Data), checked 16 Dec 2026; coarse composition."
       }
     }
   },
