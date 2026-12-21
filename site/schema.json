@@ -74,8 +74,8 @@
       "perturbations": {
         "study_type": "Interventional perturbation",
         "perturbation_variables": "Pre-culture age, aeration, temperature, wort gravity and scale (0.7 L vs 10 L)",
-        "n_runs": "52 (48 at 0.7 L, 4 at 10 L)",
-        "n_conditions": "12 parallel experiments plus pilot runs",
+        "n_runs": "52 runs from 16 experiments (12 x 4 parallel reactors at 0.7 L, 4 single runs at 10 L)",
+        "n_conditions": "12 parallel experiments at 0.7 L plus 4 single runs at 10 L",
         "replicates_per_condition": "Up to 4 parallel reactors per experiment"
       },
       "readouts": {
@@ -95,7 +95,7 @@
         "paper": "Uhlendorff et al. 2026",
         "where_outcome_lives": "Deposit table",
         "licence": "CC BY 4.0",
-        "disclosure_or_restrictions": "No single-cell data; complex wort medium only."
+        "disclosure_or_restrictions": "No single-cell data; complex wort medium only. Parallel reactors belong to the same experiment, so hold out whole experiments, not single runs, when testing a model."
       }
     }
   },
@@ -3061,7 +3061,7 @@
       }
     }
   },
-  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928": {
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA315559": {
     "slug": "fischer-2019-german-biogas-ammonia",
     "organism_group": "Mixed communities",
     "organism_tags": [
@@ -3092,7 +3092,7 @@
         "replicates_per_condition": "Monthly sampling over 587 days"
       },
       "readouts": {
-        "cell_state_modality": "Monthly 16S (SRS2630618-SRS2630660) plus metagenomes and 6 metatranscriptomes (PRJNA301928)",
+        "cell_state_modality": "Monthly 16S amplicons and 6 metatranscriptomes (days 82, 174, 226, 253, 553 and 587)",
         "tank_signals": "Per-sample physicochemical parameters in main-text Table 1",
         "outcome_variables": "Ammonia inhibition and reduced methanogenic potential (days 450 to 526)",
         "pairing_and_clock": "Table S3 maps monthly chemistry to 16S and metatranscriptome accessions"
@@ -3103,12 +3103,12 @@
         "normalization_state": "Raw reads split across SRA accessions"
       },
       "access": {
-        "accession_or_url": "NCBI PRJNA301928; SRA SRS2630618-SRS2630660",
-        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928",
+        "accession_or_url": "SRA SRS2630618-SRS2630660 except SRS2630622 (BioProject PRJNA315559)",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA315559",
         "paper": "Fischer et al. 2019, Microbial Biotechnology, DOI 10.1111/1751-7915.13313",
         "where_outcome_lives": "Paper Table 1 and Table S3",
         "licence": "CC BY 4.0 (article)",
-        "disclosure_or_restrictions": "BioProject mixes unrelated rumen/elephant samples; 16S and deep sequencing sit under different accessions."
+        "disclosure_or_restrictions": "The BioProject mixes in samples from other studies; Table S3 maps this plant's samples. Metagenomes of the same reactor come from an earlier study (PRJNA301928)."
       }
     }
   },
@@ -3136,7 +3136,7 @@
       },
       "perturbations": {
         "study_type": "Time course",
-        "perturbation_variables": "Hydraulic retention time changes (including transient lactate buildup at 2-day HRT)",
+        "perturbation_variables": "Hydraulic retention time changes (including transient lactate accumulation at 2-day HRT)",
         "n_runs": "2",
         "n_conditions": "59 time points per reactor",
         "replicates_per_condition": "2 reactors"
@@ -3159,6 +3159,56 @@
         "where_outcome_lives": "SI table (Additional file 10 and Additional file 8)",
         "licence": "CC BY 4.0",
         "disclosure_or_restrictions": "Only 2 reactors and no labelled failure events."
+      }
+    }
+  },
+  "https://www.ebi.ac.uk/ena/browser/view/PRJEB39808": {
+    "slug": "liu-2023-chain-elongation-ph",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 10 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Mixed lactate and xylan-fed chain-elongating community",
+        "strain_id": "Mixed community",
+        "medium_composition": "Mineral medium with lactate and xylan",
+        "scale_and_vessel": "2 x 1 L lab-scale bioreactors",
+        "operating_mode": "Continuous (daily feeding, 4-day HRT, 238 days)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "pH raised from 5.5 to 6.0 to 6.5: days 42 and 112 in reactor A, days 145 and 215 in reactor B",
+        "n_runs": "2",
+        "n_conditions": "3 pH levels",
+        "replicates_per_condition": "2 reactors on different pH schedules"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicons (136 samples)",
+        "tank_signals": "pH, daily gas production and composition, lactate, xylan, OD600",
+        "outcome_variables": "Caproate (C6), caprylate (C8) and other carboxylates",
+        "pairing_and_clock": "Samples taken twice a week, 68 per reactor, on a shared day count"
+      },
+      "controls": {
+        "within_study_control": "pH 5.5 period in both reactors before the change",
+        "cross_study_anchor": "Same community and feed as the 2022 hydraulic retention time study (PRJEB38353)",
+        "normalization_state": "Raw reads on ENA; ASV table and process table in the supplement (XLSX)"
+      },
+      "access": {
+        "accession_or_url": "ENA PRJEB39808",
+        "primary_url": "https://www.ebi.ac.uk/ena/browser/view/PRJEB39808",
+        "paper": "Liu et al. 2023, Environmental Science & Technology 57:18350, DOI 10.1021/acs.est.2c09573",
+        "where_outcome_lives": "SI table (process parameters and ASV table, XLSX)",
+        "licence": "CC BY (article)",
+        "disclosure_or_restrictions": "Only 2 reactors. Fluctuations after the first pH step recovered, so there is no failure event."
       }
     }
   },
@@ -3515,6 +3565,56 @@
       }
     }
   },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1177406": {
+    "slug": "schafer-2026-cellulose-xylan-enrichments",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Community sequencing"
+    ],
+    "scale_tier": "Micro / flask (< 0.25 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Cellulose- and xylan-degrading communities",
+        "strain_id": "Enrichments from marshland soil, cow manure and compost with digestate",
+        "medium_composition": "Mineral medium with 5 g/L Avicel, amorphous cellulose or xylan",
+        "scale_and_vessel": "200 mL serum bottles with 100 mL of medium",
+        "operating_mode": "Serial batch (transfers every 7 to 15 days)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Inoculum source and substrate",
+        "n_runs": "27 bottles per transfer",
+        "n_conditions": "3 inocula x 3 substrates",
+        "replicates_per_condition": "2 biological replicates and 1 substrate-free control"
+      },
+      "readouts": {
+        "cell_state_modality": "16S amplicons (220 samples) and 8 shotgun metagenomes from the last stable cultures",
+        "tank_signals": "pH, adjusted by hand (5.5 for marshland soil, 7.2 for the others); headspace gas",
+        "outcome_variables": "Organic acids, alcohols, gas composition and protein per transfer",
+        "pairing_and_clock": "Samples line up by culture and transfer number; no online readings"
+      },
+      "controls": {
+        "within_study_control": "Substrate-free bottles for each inoculum and substrate",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw reads on SRA; main products are plotted while minor compounds and genome abundances are in the supplementary datasets"
+      },
+      "access": {
+        "accession_or_url": "NCBI PRJNA1177406",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1177406",
+        "paper": "Schäfer et al. 2026, npj Biofilms and Microbiomes 12, DOI 10.1038/s41522-026-01072-x",
+        "where_outcome_lives": "Paper figures and supplementary datasets",
+        "licence": "Open access article; licence of the data not stated",
+        "disclosure_or_restrictions": "Bottle cultures, not a stirred reactor. The metagenomes cover the end of the enrichments only."
+      }
+    }
+  },
   "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA230567": {
     "slug": "delogu-2023-activated-sludge-foam",
     "organism_group": "Mixed communities",
@@ -3667,6 +3767,56 @@
       }
     }
   },
+  "https://doi.org/10.25984/1866103": {
+    "slug": "huesemann-2024-discovr-algae-ponds",
+    "organism_group": "Microalgae",
+    "organism_tags": [
+      "Microalgae"
+    ],
+    "data_types": [
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Industrial / full-scale",
+    "pilot_or_plant": true,
+    "has_failure": true,
+    "shared_timeline": true,
+    "has_tank_logs": true,
+    "schema": {
+      "contexts": {
+        "organism": "Nannochloropsis oceanica; Scenedesmus obliquus; Monoraphidium minutum; Desmodesmus sp.; Desmodesmus armatus; Picochlorum celeri; Tetraselmis striata",
+        "strain_id": "N. oceanica KA32; S. obliquus UTEX393 (LRB-0401 in the 2018 files); M. minutum 26BAM; Desmodesmus sp. C046; D. armatus; P. celeri TG2; T. striata LANL1001",
+        "medium_composition": "Outdoor pond medium (recipe not in the data files)",
+        "scale_and_vessel": "Outdoor open ponds at one testbed site (AzCATI, Mesa, Arizona)",
+        "operating_mode": "Batch and semi-continuous outdoor runs through the seasons"
+      },
+      "perturbations": {
+        "study_type": "Observational panel",
+        "perturbation_variables": "Strain, season and pond depth",
+        "n_runs": "23 experiment IDs across the 4 yearly files",
+        "n_conditions": "7 strains across seasons",
+        "replicates_per_condition": "Several ponds per experiment"
+      },
+      "readouts": {
+        "cell_state_modality": "Coarse biomass composition: carbohydrate, protein, FAME and ash (591 rows with values)",
+        "tank_signals": "Pond pH, temperature, conductivity, dissolved oxygen and salinity, plus a weather file per year",
+        "outcome_variables": "Biomass at harvest and harvested volume; crashes and contamination in free-text notes",
+        "pairing_and_clock": "Composition and water chemistry files share experiment ID, pond ID and date and time"
+      },
+      "controls": {
+        "within_study_control": "Protocols shared across all runs at the site",
+        "cross_study_anchor": "Same protocols as the ATP3 field studies",
+        "normalization_state": "12 CSV files, one each per year for cultivation, water chemistry and weather"
+      },
+      "access": {
+        "accession_or_url": "DOI 10.25984/1866103 (https://data.openei.org/submissions/5693)",
+        "primary_url": "https://doi.org/10.25984/1866103",
+        "paper": "Huesemann et al. 2024, Algal Research 79:102961 (project overview), DOI 10.1016/j.algal.2022.102961",
+        "where_outcome_lives": "Deposit tables (cultivation and composition CSVs)",
+        "licence": "CC BY 4.0",
+        "disclosure_or_restrictions": "The Pond.Crash column is empty, so crashes have to be read from the notes column. Pond names are written differently between some files (SPW10 and SPW 10)."
+      }
+    }
+  },
   "https://zenodo.org/records/17453611": {
     "slug": "delvenne-2026-segregostat-scale-down",
     "organism_group": "Multi-organism",
@@ -3765,6 +3915,57 @@
         "where_outcome_lives": "GitHub (code_lis_210406/all.csv and parameters/*.csv) and PNAS SI tables (Appendix section S3)",
         "licence": "CC BY-NC-ND 4.0 (article); FlowRepository licence not seen",
         "disclosure_or_restrictions": "One connected system, so the reactors are not independent. Combined cytometry gate and parameter tables are on GitHub (ufzshuangli/mc_masstransfer)."
+      }
+    }
+  },
+  "https://zenodo.org/records/24311917": {
+    "slug": "gao-2026-looped-reactors-318d",
+    "organism_group": "Mixed communities",
+    "organism_tags": [
+      "Mixed communities"
+    ],
+    "data_types": [
+      "Single cell",
+      "Community sequencing"
+    ],
+    "scale_tier": "Bench (0.25 to 10 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Wastewater microbial community",
+        "strain_id": "Wastewater community plus added strains",
+        "medium_composition": "Not described in the main text",
+        "scale_and_vessel": "6 connected lab-scale continuous bioreactors (5 local, 1 regional pool)",
+        "operating_mode": "Continuous (318 days in 3 rounds)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Flow from the shared pool (none, 10% or 50%) and added strains",
+        "n_runs": "1 connected system of 6 reactors",
+        "n_conditions": "Unconnected and connected phases in each of 3 rounds",
+        "replicates_per_condition": "5 parallel reactors"
+      },
+      "readouts": {
+        "cell_state_modality": "Flow cytometry (1,226 samples, 48 gates) and 56 metagenomes",
+        "tank_signals": "pH, OD and conductivity per sample; dissolved oxygen in rounds 2 and 3",
+        "outcome_variables": "COD, nitrogen and phosphorus removal",
+        "pairing_and_clock": "Samples share a day count across the 6 reactors; metagenomes come from the end of each phase in rounds 2 and 3"
+      },
+      "controls": {
+        "within_study_control": "Unconnected phases before and after the connected ones",
+        "cross_study_anchor": "Round 1 comes from the Li 2022 experiment (365 samples counted here, 448 in the Li 2022 paper)",
+        "normalization_state": "Raw FCS files, gate tables and measured data tables on Zenodo"
+      },
+      "access": {
+        "accession_or_url": "Zenodo 24311917; NCBI PRJNA1494921",
+        "primary_url": "https://zenodo.org/records/24311917",
+        "paper": "Gao et al. 2026, bioRxiv, DOI 10.64898/2026.11.17.767327",
+        "where_outcome_lives": "Deposit tables (Datasets.rar, supplementary datasets 3, 4 and 6 to 8)",
+        "licence": "CC BY 4.0 (Zenodo record)",
+        "disclosure_or_restrictions": "One connected system, so the reactors are not independent. Do not count the first 110 days twice if you also use Li 2022. The archives total 7.0 GB."
       }
     }
   },

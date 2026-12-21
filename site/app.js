@@ -875,7 +875,7 @@ function permalinkId(d) {
 }
 
 function isPreprintDoi(doi) {
-  return /^10\.1101\//.test(doi) || /^10\.20944\/preprints/.test(doi);
+  return /^10\.1101\//.test(doi) || /^10\.20944\/preprints/.test(doi) || /^10\.64898\//.test(doi);
 }
 
 function renderPaper(d) {
