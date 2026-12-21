@@ -21,8 +21,8 @@ To hear when new datasets are added, follow the [RSS feed](https://ritaachour.gi
 | Bacteria | 1 | 12 | 12 | 0 | 2 | 1 | 24 |
 | Yeasts | 3 | 8 | 4 | 1 | 5 | 3 | 18 |
 | Filamentous fungi | 1 | 5 | 0 | 0 | 0 | 0 | 6 |
-| Mixed communities | 6 | 3 | 3 | 20 | 0 | 8 | 20 |
-| Microalgae | 0 | 0 | 1 | 0 | 1 | 2 | 2 |
+| Mixed communities | 7 | 3 | 3 | 23 | 0 | 8 | 23 |
+| Microalgae | 0 | 0 | 2 | 0 | 1 | 3 | 3 |
 | Multi-organism | 5 | 0 | 1 | 0 | 1 | 0 | 6 |
 
 ## Where we started: public runs with the tank's readings
@@ -36,7 +36,7 @@ Paper: Sehrt et al., mSystems 2026, [doi:10.1128/msystems.00768-26](https://doi.
 
 ### Brewing yeast cultivations with inline and offline data
 
-- **What it is:** 52 batch cultivations (48 at 0.7 L in four parallel reactors, 4 at 10 L) of *Saccharomyces cerevisiae* and *S. pastorianus* over 72 to 76 hours, measuring inline dielectric signals and offline viability alongside 30 online variables every 30 seconds and 13 offline variables.
+- **What it is:** 52 batch cultivations from 16 experiments (12 at 0.7 L with four parallel reactors each, 4 single runs at 10 L) of *Saccharomyces cerevisiae* and *S. pastorianus* over 72 to 76 hours, measuring inline dielectric signals and offline viability alongside 30 online variables every 30 seconds and 13 offline variables.
 - **Good for:** A clean, time-aligned set of tank readings across many runs with different settings.
 
 Data: https://zenodo.org/records/19690248
@@ -126,6 +126,13 @@ Paper: Delvenne et al., Microbial Biotechnology 2026, [doi:10.1111/1751-7915.703
 - **Good for:** Watching five communities that started the same drift apart, then line up once they're connected.
 
 Data: https://pmc.ncbi.nlm.nih.gov/articles/PMC9169928
+
+### Six connected reactors with a wastewater community, 318 days (Gao 2026)
+
+- **What it is:** Six connected continuous bioreactors (five in parallel and one shared pool) running a wastewater community over 318 days in three rounds, with the flow between them switched on and off and new strains added, measuring 1,226 flow cytometry samples and 56 metagenomes alongside pH, OD, conductivity, oxygen and nutrient removal. The first 110 days (round 1) come from the Li 2022 dataset in this list (Six connected reactors with a wastewater community, 110 days).
+- **Good for:** Extends the Li 2022 110-day series to 318 days for checking whether connected communities resist newcomers and return to an earlier state.
+
+Data: https://zenodo.org/records/24311917
 
 ## Yeasts
 
@@ -491,10 +498,10 @@ Data: https://doi.org/10.1186/s13068-018-1195-8
 
 ### German biogas plant through an ammonia crisis
 
-- **What it is:** One full-scale German biogas plant monitored monthly for 587 days through an ammonia crisis, measuring 16S amplicons, metagenomes and metatranscriptomes alongside per-sample chemistry. The linked BioProject also holds unrelated rumen and elephant samples.
+- **What it is:** One full-scale German biogas plant monitored monthly for 587 days through an ammonia crisis, measuring 16S amplicons and 6 metatranscriptomes alongside per-sample chemistry. The linked BioProject also holds samples from other studies; the ones from this plant are SRS2630618 to SRS2630660, except SRS2630622.
 - **Good for:** A long full-scale series through an inhibition event.
 
-Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928
+Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA315559
 
 ### Two chain-elongation reactors with machine-learning prediction
 
@@ -502,6 +509,13 @@ Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928
 - **Good for:** A worked example of predicting productivity from community data.
 
 Data: https://www.ebi.ac.uk/ena/browser/view/PRJEB38353
+
+### Two chain-elongation reactors with stepped pH
+
+- **What it is:** Two 1 L chain-elongation reactors fed lactate and xylan over 238 days, with pH raised from 5.5 to 6.0 to 6.5 on two different schedules, measuring 136 16S samples (68 per reactor) alongside gas, carboxylates, lactate, xylan and biomass.
+- **Good for:** Seeing whether a community shifts the same way when the same pH change comes at a different time.
+
+Data: https://www.ebi.ac.uk/ena/browser/view/PRJEB39808
 
 ### Digesters across 10 doses of ammonia and phenol
 
@@ -552,6 +566,13 @@ Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA983118
 
 Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA814689
 
+### Cellulose and xylan enrichment bottles, transfer by transfer
+
+- **What it is:** Serial batch enrichments in 200 mL serum bottles with 100 mL of medium, from three inocula (marshland soil, cow manure, compost with digestate) on two kinds of cellulose and on xylan, measuring 220 16S samples and 8 metagenomes alongside organic acids, alcohols, gas and protein.
+- **Good for:** Watching a community settle on one substrate, with genome-scale metabolic models built from the same cultures.
+
+Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1177406
+
 ### Activated-sludge foam community
 
 - **What it is:** One full-scale wastewater plant activated-sludge foam community sampled weekly for 14 months (51 samples) plus 21 samples taken each June from 2012 to 2016, 72 in all, measuring metagenomes, metatranscriptomes (189 SRA runs) and metaproteomes alongside plant sensor data.
@@ -574,6 +595,13 @@ Data: https://doi.org/10.3390/data9110126
 - **Good for:** Large multi-site outdoor data with state and productivity.
 
 Data: https://doi.org/10.1038/sdata.2018.267
+
+### DISCOVR outdoor algae ponds in Arizona, 2018 to 2021
+
+- **What it is:** Outdoor open ponds at one Arizona site growing seven microalgae strains in seasonal rotation (four yearly files for 2018 to 2021, with earliest records from late 2016), measuring biomass composition (carbohydrate, protein, lipid as FAME, ash) alongside pond water chemistry, weather and harvests. Crashes and contamination are written in the notes column. The linked paper is an overview of the DISCOVR project and does not describe these runs one by one.
+- **Good for:** Four years at one site, a follow-on to the ATP3 field studies, with crashes noted.
+
+Data: https://doi.org/10.25984/1866103
 
 ## Add yours
 

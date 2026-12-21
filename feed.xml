@@ -5,8 +5,36 @@
     <link>https://ritaachour.github.io/cells-and-tanks/</link>
     <description>Public datasets added to the cells and tanks list, newest first.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://ritaachour.github.io/cells-and-tanks/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Six connected reactors with a wastewater community, 318 days (Gao 2026)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-gao-2026-looped-reactors-318d</link>
+      <guid isPermaLink="false">https://zenodo.org/records/24311917</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Extends the Li 2022 110-day series to 318 days for checking whether connected communities resist newcomers and return to an earlier state.</description>
+    </item>
+    <item>
+      <title>Two chain-elongation reactors with stepped pH</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-liu-2023-chain-elongation-ph</link>
+      <guid isPermaLink="false">https://www.ebi.ac.uk/ena/browser/view/PRJEB39808</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing whether a community shifts the same way when the same pH change comes at a different time.</description>
+    </item>
+    <item>
+      <title>Cellulose and xylan enrichment bottles, transfer by transfer</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-schafer-2026-cellulose-xylan-enrichments</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1177406</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Watching a community settle on one substrate, with genome-scale metabolic models built from the same cultures.</description>
+    </item>
+    <item>
+      <title>DISCOVR outdoor algae ponds in Arizona, 2018 to 2021</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-huesemann-2024-discovr-algae-ponds</link>
+      <guid isPermaLink="false">https://doi.org/10.25984/1866103</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Four years at one site, a follow-on to the ATP3 field studies, with crashes noted.</description>
+    </item>
     <item>
       <title>Pseudomonas putida in continuous culture with benzoate (Sehrt 2026, Delvigne lab)</title>
       <link>https://ritaachour.github.io/cells-and-tanks/#ds-sehrt-2026-p-putida-continuous</link>
@@ -458,7 +486,7 @@
     <item>
       <title>German biogas plant through an ammonia crisis</title>
       <link>https://ritaachour.github.io/cells-and-tanks/#ds-fischer-2019-german-biogas-ammonia</link>
-      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA301928</guid>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA315559</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>A long full-scale series through an inhibition event.</description>
     </item>
