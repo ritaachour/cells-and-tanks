@@ -5,8 +5,36 @@
     <link>https://ritaachour.github.io/cells-and-tanks/</link>
     <description>Public datasets added to the cells and tanks list, newest first.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://ritaachour.github.io/cells-and-tanks/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Anaerobic yeast ethanol, batch vs glucose-controlled fed-batch (Liu 2026)</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-liu-2026-yeast-ethanol-glucose-control</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1335294</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Comparing cell state under two feeding regimes at two growth phases, with a clear difference in ethanol outcome.</description>
+    </item>
+    <item>
+      <title>Progesterone yeast in a high-cell-density fed-batch, 5 L time course</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-fan-2027-yeast-progesterone-fedbatch</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308919</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Following gene activity over one high-cell-density fed-batch as the strain makes progesterone.</description>
+    </item>
+    <item>
+      <title>Pichia pastoris 40 L fermentation across five process phases</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-zhang-2016-pichia-40l-process-phases</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56873</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing gene activity at pilot scale across the standard glycerol-to-methanol phases of a Pichia process.</description>
+    </item>
+    <item>
+      <title>C. glutamicum at three dissolved oxygen levels in 5 L bioreactors</title>
+      <link>https://ritaachour.github.io/cells-and-tanks/#ds-sun-2016-cglutamicum-dissolved-oxygen</link>
+      <guid isPermaLink="false">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77502</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Seeing how oxygen level changes gene activity in a 5 L tank, with and without making a foreign protein.</description>
+    </item>
     <item>
       <title>Six connected reactors with a wastewater community, 318 days (Gao 2026)</title>
       <link>https://ritaachour.github.io/cells-and-tanks/#ds-gao-2026-looped-reactors-318d</link>

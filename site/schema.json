@@ -4018,5 +4018,206 @@
         "disclosure_or_restrictions": "Three conditions and one RNA-seq time point. We didn't open the deposited files."
       }
     }
+  },
+  "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1335294": {
+    "slug": "liu-2026-yeast-ethanol-glucose-control",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Gene activity",
+      "Proteins or metabolites"
+    ],
+    "scale_tier": "Bench (0.25 to 10 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae",
+        "strain_id": "CEN.PK 113-7D",
+        "medium_composition": "Anaerobic medium, 285 g/L total glucose in both processes",
+        "scale_and_vessel": "5 L anaerobic bioreactor (3 L working volume); glucose-control strategy also run at 50 L (scale-up only, no omics)",
+        "operating_mode": "Batch (B285) vs glucose-controlled fed-batch (FB30, Raman feedback)"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Feeding regime: batch starting at 285 g/L glucose vs fed-batch holding glucose at 30 g/L",
+        "n_runs": "2 processes sampled at 2 time points, 3 replicates each (12 RNA-seq runs)",
+        "n_conditions": "2 processes x 2 growth phases (7 h and 25 h)",
+        "replicates_per_condition": "3 biological replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (12 runs, PRJNA1335294) and proteomics (PRIDE PXD068901, raw files only)",
+        "tank_signals": "No continuous sensor traces or Raman traces deposited",
+        "outcome_variables": "End-of-run ethanol, glycerol, biomass and productivity (reported in the paper)",
+        "pairing_and_clock": "Omics sampled at 7 h and 25 h in both processes; outcome values only in the paper text and figures"
+      },
+      "controls": {
+        "within_study_control": "Batch process (B285) as the control for the glucose-controlled fed-batch",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Raw RNA-seq reads on SRA; PRIDE raw files with no processed protein table"
+      },
+      "access": {
+        "accession_or_url": "NCBI BioProject PRJNA1335294; PRIDE PXD068901",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1335294",
+        "paper": "Liu et al., Synthetic and Systems Biotechnology 2026, PMC12648720",
+        "where_outcome_lives": "Paper text and figures (Fig. 1, Fig. S1, Fig. S2)",
+        "licence": "CC BY-NC-ND (article); NCBI and PRIDE terms for the data",
+        "disclosure_or_restrictions": "Only 2 processes and 2 time points. The PRIDE design file does not map files to conditions, and the 50 L scale-up has no omics samples."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308919": {
+    "slug": "fan-2027-yeast-progesterone-fedbatch",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 10 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Saccharomyces cerevisiae",
+        "strain_id": "BY4742-derived PG-PANC-AC (makes progesterone)",
+        "medium_composition": "High-cell-density fed-batch, glucose feed switched to ethanol with galactose induction",
+        "scale_and_vessel": "5 L fed-batch bioreactor (1.8 L working volume)",
+        "operating_mode": "High-cell-density fed-batch"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Time along one high-cell-density fed-batch (30, 60, 90 and 156 h)",
+        "n_runs": "1 fermentation sampled at 4 time points, 3 replicates each",
+        "n_conditions": "4 time points",
+        "replicates_per_condition": "3 replicates"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (12 samples, FPKM tables on GEO)",
+        "tank_signals": "No continuous sensor traces deposited",
+        "outcome_variables": "Progesterone production over the run (in the paper)",
+        "pairing_and_clock": "4 sampling times along one run; outcomes in the paper"
+      },
+      "controls": {
+        "within_study_control": "Earlier time points of the same run (30 h)",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "FPKM values on GEO"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE308919 (BioProject PRJNA1333401)",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308919",
+        "paper": "Fan et al., Metabolic Engineering 2027",
+        "where_outcome_lives": "Paper",
+        "licence": "GEO terms; article not open access in Europe PMC",
+        "disclosure_or_restrictions": "One strain and one run design with 4 time points. The 5 L scale comes from the GEO protocol."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56873": {
+    "slug": "zhang-2016-pichia-40l-process-phases",
+    "organism_group": "Yeasts",
+    "organism_tags": [
+      "Yeasts"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Pilot (>10 to 1,000 L)",
+    "pilot_or_plant": true,
+    "has_failure": false,
+    "shared_timeline": true,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Komagataella phaffii (Pichia pastoris)",
+        "strain_id": "Pichia pastoris producing recombinant human serum albumin",
+        "medium_composition": "Glycerol growth and feed, then methanol induction",
+        "scale_and_vessel": "40 L Bioflo-510 fermentor (3 parallel fermentors)",
+        "operating_mode": "Fed-batch (glycerol, then methanol)"
+      },
+      "perturbations": {
+        "study_type": "Time course",
+        "perturbation_variables": "Five process phases: logarithmic growth, end of glycerol feed, adapted to methanol, peak albumin production, end of fermentation",
+        "n_runs": "3 parallel fermentors sampled at 5 phases (15 arrays)",
+        "n_conditions": "5 process phases",
+        "replicates_per_condition": "3 fermentors per phase"
+      },
+      "readouts": {
+        "cell_state_modality": "Expression microarray (15 arrays)",
+        "tank_signals": "No continuous sensor traces deposited; phase timing given in the GEO record (12, 30, 48, 86 and 110 h)",
+        "outcome_variables": "Recombinant albumin production (in the paper)",
+        "pairing_and_clock": "5 phase time points across 3 fermentors; outcomes in the paper"
+      },
+      "controls": {
+        "within_study_control": "Logarithmic growth phase as the baseline",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "Processed microarray signal on GEO"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE56873",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56873",
+        "paper": "Zhang et al., PLoS ONE 2016",
+        "where_outcome_lives": "Paper",
+        "licence": "CC BY (PLoS ONE article); GEO terms",
+        "disclosure_or_restrictions": "Older microarray platform; outcomes not deposited as tables."
+      }
+    }
+  },
+  "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77502": {
+    "slug": "sun-2016-cglutamicum-dissolved-oxygen",
+    "organism_group": "Bacteria",
+    "organism_tags": [
+      "Bacteria"
+    ],
+    "data_types": [
+      "Gene activity"
+    ],
+    "scale_tier": "Bench (0.25 to 10 L)",
+    "pilot_or_plant": false,
+    "has_failure": false,
+    "shared_timeline": false,
+    "has_tank_logs": false,
+    "schema": {
+      "contexts": {
+        "organism": "Corynebacterium glutamicum",
+        "strain_id": "ATCC 13032 wild type (GSE77502) and a strain expressing eGFP (GSE87077)",
+        "medium_composition": "Glucose and corn syrup medium",
+        "scale_and_vessel": "5 L Applikon EZ-control bioreactor",
+        "operating_mode": "Batch"
+      },
+      "perturbations": {
+        "study_type": "Interventional perturbation",
+        "perturbation_variables": "Dissolved oxygen held at 50%, 30% or 0%",
+        "n_runs": "3 oxygen levels x 3 replicates per strain (9 + 9 RNA-seq samples)",
+        "n_conditions": "3 oxygen levels x 2 strains",
+        "replicates_per_condition": "3 independent batches"
+      },
+      "readouts": {
+        "cell_state_modality": "RNA-seq (18 samples across GSE77502 and GSE87077)",
+        "tank_signals": "Dissolved oxygen set point per batch; no continuous sensor traces deposited",
+        "outcome_variables": "Growth and metabolism under each oxygen level (in the papers)",
+        "pairing_and_clock": "Single harvest at 20 h per batch"
+      },
+      "controls": {
+        "within_study_control": "50% dissolved oxygen as the high-oxygen reference",
+        "cross_study_anchor": "None across labs",
+        "normalization_state": "GEO RNA-seq deposit"
+      },
+      "access": {
+        "accession_or_url": "GEO GSE77502 and GSE87077",
+        "primary_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77502",
+        "paper": "Sun et al., PLoS ONE 2016; Sun et al., PLoS ONE 2017",
+        "where_outcome_lives": "Papers",
+        "licence": "CC BY (PLoS ONE articles); GEO terms",
+        "disclosure_or_restrictions": "One time point per batch. The second series, GSE87077, is linked from the description."
+      }
+    }
   }
 }

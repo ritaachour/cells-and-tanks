@@ -18,8 +18,8 @@ To hear when new datasets are added, follow the [RSS feed](https://ritaachour.gi
 
 | Organism | Single cell | Gene activity | Proteins or metabolites | Community sequencing | Tank side only | Pilot or plant scale | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Bacteria | 1 | 12 | 12 | 0 | 2 | 1 | 24 |
-| Yeasts | 3 | 8 | 4 | 1 | 5 | 3 | 18 |
+| Bacteria | 1 | 13 | 12 | 0 | 2 | 1 | 25 |
+| Yeasts | 3 | 11 | 5 | 1 | 5 | 4 | 21 |
 | Filamentous fungi | 1 | 5 | 0 | 0 | 0 | 0 | 6 |
 | Mixed communities | 7 | 3 | 3 | 23 | 0 | 8 | 23 |
 | Microalgae | 0 | 0 | 2 | 0 | 1 | 3 | 3 |
@@ -199,6 +199,20 @@ Data: https://doi.org/10.57745/MUFRM9
 
 Data: https://pmc.ncbi.nlm.nih.gov/articles/PMC5774694
 
+### Anaerobic yeast ethanol, batch vs glucose-controlled fed-batch (Liu 2026)
+
+- **What it is:** Anaerobic 5 L bioreactor runs (3 L working volume) of *S. cerevisiae* CEN.PK 113-7D in batch (starting at 285 g/L glucose) and Raman-fed fed-batch (glucose held at 30 g/L), measuring 12 RNA-seq samples and proteomics at 7 h and 25 h (3 replicates each) alongside end-of-run ethanol, glycerol and biomass reported in the paper. The glucose-controlled strategy was also run at 50 L, without omics samples.
+- **Good for:** Comparing cell state under two feeding regimes at two growth phases, with a clear difference in ethanol outcome.
+
+Data: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1335294
+
+### Progesterone yeast in a high-cell-density fed-batch, 5 L time course
+
+- **What it is:** High-cell-density fed-batch fermentation of the engineered *S. cerevisiae* BY4742 strain PG-PANC-AC (which makes progesterone) in a 5 L bioreactor (1.8 L working volume), measuring 12 RNA-seq samples at 30, 60, 90 and 156 h (3 replicates each).
+- **Good for:** Following gene activity over one high-cell-density fed-batch as the strain makes progesterone.
+
+Data: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308919
+
 ## *Komagataella phaffii* (*Pichia pastoris*)
 
 ### Protein burden in chemostats (6 strains)
@@ -263,6 +277,13 @@ Data: https://doi.org/10.5281/zenodo.20157668
 - **Good for:** A clean multi-batch set for testing soft sensors (models that infer a hard-to-measure value from easy ones).
 
 Data: https://doi.org/10.5281/zenodo.17540316
+
+### *Pichia pastoris* 40 L fermentation across five process phases
+
+- **What it is:** Three parallel 40 L fermentor runs of *Pichia pastoris* (*Komagataella pastoris*) producing recombinant human serum albumin, measuring 15 microarrays across five process phases (logarithmic growth, end of glycerol feed, adapted to methanol, peak albumin production, end of fermentation) sampled from each fermentor.
+- **Good for:** Seeing gene activity at pilot scale across the standard glycerol-to-methanol phases of a Pichia process.
+
+Data: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56873
 
 ## *E. coli*
 
@@ -393,6 +414,13 @@ Data: https://pmc.ncbi.nlm.nih.gov/articles/PMC3878961/
 - **Good for:** Seeing how extra hydrogen changes the cell's proteins.
 
 Data: https://link.springer.com/10.1186/s13068-024-02554-w
+
+### *C. glutamicum* at three dissolved oxygen levels in 5 L bioreactors
+
+- **What it is:** 5 L bioreactor batches of *C. glutamicum* ATCC 13032 held at 50%, 30% or 0% dissolved oxygen, measuring RNA-seq at 20 h with 3 replicates per level: 9 samples of the wild type (GSE77502) and 9 samples of a strain expressing eGFP (GSE87077).
+- **Good for:** Seeing how oxygen level changes gene activity in a 5 L tank, with and without making a foreign protein.
+
+Data: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77502
 
 ## Fungi and *Streptomyces*
 
