@@ -576,7 +576,7 @@ function buildMap() {
       if (sets.length) return `<span class="cell" style="grid-column:${i + 2}">${sets.map((d) => markHTML(d, sc, row.sets.length === 1)).join("")}</span>`;
       if (sc === "not stated") return `<span class="cell" style="grid-column:${i + 2}"></span>`;
       const between = i > first && i < last;
-      return `<span class="cell" style="grid-column:${i + 2}"><button type="button" class="add ${between ? "is-gap" : ""}" data-row="${esc(row.label)}" data-scale="${esc(sc)}" aria-label="No dataset yet for ${esc(row.label)} at ${esc(sc)}. Add one.">${between ? "none" : "+"}</button></span>`;
+      return `<span class="cell" style="grid-column:${i + 2}"><button type="button" class="add ${between ? "is-gap" : ""}" data-row="${esc(row.label)}" data-scale="${esc(sc)}" aria-label="None in the atlas yet for ${esc(row.label)} at ${esc(sc)}. Add one.">${between ? "none" : "+"}</button></span>`;
     }).join("");
     // Dotted between separate studies; solid when one dataset holds both scales.
     const line = last > first ? `<i class="row-line ${row.sets.length === 1 ? "is-solid" : ""}" style="grid-column:${first + 2} / ${last + 3}; --n:${last - first + 1}"></i>` : "";
